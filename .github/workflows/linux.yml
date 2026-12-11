@@ -86,17 +86,17 @@ jobs:
             arch: x86_64
             os: ubuntu-24.04
             image: debian:trixie
-            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1
+            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1 libegl1
           - name: Ubuntu 24.04
             arch: x86_64
             os: ubuntu-24.04
             image: ubuntu:24.04
-            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1
+            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1 libegl1
           - name: Fedora
             arch: x86_64
             os: ubuntu-24.04
             image: fedora:latest
-            deps: dnf install -y -q --setopt=install_weak_deps=False libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx tar gzip findutils
+            deps: dnf install -y -q --setopt=install_weak_deps=False libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx libglvnd-egl tar gzip findutils
           - name: openSUSE Tumbleweed
             arch: x86_64
             os: ubuntu-24.04
@@ -106,12 +106,12 @@ jobs:
             arch: aarch64
             os: ubuntu-24.04-arm
             image: debian:trixie
-            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1
+            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1 libegl1
           - name: Fedora
             arch: aarch64
             os: ubuntu-24.04-arm
             image: fedora:latest
-            deps: dnf install -y -q --setopt=install_weak_deps=False libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx tar gzip findutils
+            deps: dnf install -y -q --setopt=install_weak_deps=False libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx libglvnd-egl tar gzip findutils
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:

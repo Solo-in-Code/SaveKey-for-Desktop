@@ -51,16 +51,16 @@ deps_hint() {
         *arch*|*manjaro*|*endeavouros*)
             echo "  sudo pacman -S --needed libx11 libxext libxi libxrender libxtst freetype2 harfbuzz fontconfig libglvnd" ;;
         *debian*|*ubuntu*)
-            echo "  sudo apt install libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1" ;;
+            echo "  sudo apt install libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1 libegl1" ;;
         *fedora*|*rhel*|*centos*)
-            echo "  sudo dnf install libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx" ;;
+            echo "  sudo dnf install libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx libglvnd-egl" ;;
         *suse*)
             echo "  sudo zypper install libX11-6 libXext6 libXi6 libXrender1 libXtst6 libfreetype6 libharfbuzz0 fontconfig libglvnd" ;;
         *alpine*)
             echo "  SaveKey needs glibc; on Alpine use the Flatpak (SaveKey.flatpak)." ;;
         *)
-            echo "  Install libX11, libXext, libXi, libXrender, libXtst, FreeType, HarfBuzz, Fontconfig and"
-            echo "  libGL with your package manager, or use the Flatpak (SaveKey.flatpak)." ;;
+            echo "  Install libX11, libXext, libXi, libXrender, libXtst, FreeType, HarfBuzz, Fontconfig, libGL"
+            echo "  and libEGL with your package manager, or use the Flatpak (SaveKey.flatpak)." ;;
     esac
 }
 # (The runtime finds its own libraries in its folders, so ldd looks there too.)

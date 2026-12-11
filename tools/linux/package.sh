@@ -16,6 +16,17 @@ id=io.github.soloincode.SaveKey
 rm -rf "$out" "dist/$name.tar.gz"
 mkdir -p "$out/share/applications" "$out/share/metainfo" "$out/share/icons/hicolor/scalable/apps"
 cp -a "$src" "$out/app"
+# jpackage lists the jars in the launcher's settings in the order the file system gives them. Keep
+# the app's own jar and the main class first, and sort the rest, so the file is the same everywhere.
+cfg="$out/app/lib/app/SaveKey.cfg"
+sed -n 2p "$cfg" | grep -q '^app.classpath=\$APPDIR/app-' && sed -n 3p "$cfg" | grep -q '^app.mainclass=' \
+    || { echo "Unexpected layout of $cfg" >&2; exit 1; }
+{
+    sed -n '1,3p' "$cfg"
+    sed -n '4,$p' "$cfg" | grep '^app.classpath=' | LC_ALL=C sort
+    sed -n '4,$p' "$cfg" | grep -v '^app.classpath='
+} > "$cfg.sorted"
+mv "$cfg.sorted" "$cfg"
 cp packaging/linux/$id.desktop "$out/share/applications/"
 cp packaging/linux/$id.metainfo.xml "$out/share/metainfo/"
 cp branding/savekey-icon.svg "$out/share/icons/hicolor/scalable/apps/$id.svg"
