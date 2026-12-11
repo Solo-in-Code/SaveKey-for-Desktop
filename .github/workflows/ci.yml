@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Builds SaveKey and runs the tests (the 71 of the KeePass engine and the app's own) on Linux,
-# Windows and macOS, and checks that core/ is still SaveKey for Android's engine, unchanged.
+# Windows and macOS, checks that core/ is still SaveKey for Android's engine, unchanged, and that
+# every text is translated.
 name: CI
 
 on:
@@ -51,12 +52,14 @@ jobs:
           path: "*/build/reports/tests/"
 
   core:
-    name: core/ is SaveKey for Android's engine
+    name: Engine and texts match SaveKey for Android
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: Compare with the Android commit in tools/core-sync/UPSTREAM
+      - name: core/ and tools/localization/from-android/ are the Android commit's
         run: sh tools/core-sync/sync.sh --check
+      - name: Every text is translated, and the translations are up to date
+        run: python3 tools/localization/make_strings.py --check

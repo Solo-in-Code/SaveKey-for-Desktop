@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Norwegian of the texts in desktop_strings.py (and of any other desktop text that Android's
+# android_nordic.py doesn't have), by resource name. N(name, nb=Bokmål, nn=Nynorsk).
+# Terms as on Android: hovednøkkel / hovudnøkkel, oppføring, gruppe, papirkurv / papirkorg,
+# utklippstavle.
+
+N("databases_footer",
+  "Databasene blir liggende der de er (på denne datamaskinen, i en Syncthing- eller Nextcloud-mappe …). SaveKey åpner og lagrer dem der.",
+  "Databasane blir liggjande der dei er (på denne datamaskina, i ei Syncthing- eller Nextcloud-mappe …). SaveKey opnar og lagrar dei der.")

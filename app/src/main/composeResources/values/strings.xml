@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!-- English texts. Where a text is the same as in SaveKey for Android it keeps Android's name, and
+     its translations come from there or from the iPhone app (tools/localization/make_strings.py).
+     The other languages' files are generated: don't edit them by hand. -->
+<resources>
+    <string name="app_name">SaveKey</string>
+
+    <!-- Common -->
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove">Remove</string>
+    <string name="lock">Lock</string>
+    <string name="choose">Choose</string>
+    <string name="clear_search">Clear search</string>
+    <string name="ok">OK</string>
+
+    <!-- Database list -->
+    <string name="databases">Databases</string>
+    <string name="no_databases_yet">No databases yet</string>
+    <string name="no_databases_text">Open an existing KeePass database (.kdbx).</string>
+    <string name="open_existing_database">Open existing database</string>
+    <string name="databases_footer">Databases stay where they are (on this computer, in a Syncthing or Nextcloud folder…). SaveKey opens and saves them in place.</string>
+    <string name="remove_from_list">Remove</string>
+    <string name="remove_from_list_question">Remove database?</string>
+    <string name="remove_from_list_text">“%1$s” will be removed from SaveKey. The file itself is not deleted.</string>
+    <string name="not_a_keepass_file">This file is not a KeePass database.</string>
+    <string name="file_unreachable">SaveKey can no longer open this file. Remove it from the list and open it again.</string>
+
+    <!-- Unlock -->
+    <string name="unlock">Unlock</string>
+    <string name="unlocking">Unlocking…</string>
+    <string name="master_key">Master key</string>
+    <string name="password">Password</string>
+    <string name="show_password">Show password</string>
+    <string name="hide_password">Hide password</string>
+    <string name="key_file">Key file</string>
+    <string name="no_key_file">No key file</string>
+    <string name="remove_key_file">Remove key file</string>
+
+    <!-- Groups and search -->
+    <string name="groups">Groups</string>
+    <string name="entries">Entries</string>
+    <string name="this_group_is_empty">This group is empty</string>
+    <string name="recycle_bin_is_empty">The Recycle Bin is empty</string>
+    <string name="search_all_entries">Search all entries</string>
+    <string name="no_matching_entries">No matching entries</string>
+    <string name="one_result">1 result</string>
+    <string name="n_results">%1$d results</string>
+    <string name="no_title">(untitled)</string>
+    <string name="unnamed">(unnamed)</string>
+    <string name="copy_username">Copy username</string>
+    <string name="copy_password">Copy password</string>
+
+    <!-- Entry -->
+    <string name="username">Username</string>
+    <string name="url">URL</string>
+    <string name="notes">Notes</string>
+    <string name="fields">Fields</string>
+    <string name="attachments">Attachments</string>
+    <string name="details">Details</string>
+    <string name="created">Created</string>
+    <string name="modified">Modified</string>
+    <string name="expires">Expires</string>
+    <string name="history">History</string>
+    <string name="entry_expired">This entry expired %1$s.</string>
+    <string name="copy_named">Copy %1$s</string>
+    <string name="show_named">Show %1$s</string>
+    <string name="hide_named">Hide %1$s</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="strength_very_weak">Very weak</string>
+    <string name="strength_weak">Weak</string>
+    <string name="strength_fair">Fair</string>
+    <string name="strength_strong">Strong</string>
+    <string name="strength_very_strong">Very strong</string>
+    <string name="strength_bits">%1$s · %2$d bits</string>
+
+    <!-- Copying -->
+    <string name="copied">%1$s copied</string>
+    <string name="copied_clears_in">%1$s copied · clears in %2$s</string>
+    <string name="duration_seconds">%1$d s</string>
+    <string name="duration_minutes">%1$d min</string>
+    <string name="clear_now">Clear now</string>
+</resources>
