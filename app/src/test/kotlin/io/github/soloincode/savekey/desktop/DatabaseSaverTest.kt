@@ -22,6 +22,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.nio.file.FileSystems
 import java.nio.file.Files
 import java.nio.file.attribute.PosixFilePermissions
 import java.util.concurrent.Executors
@@ -34,6 +35,9 @@ class DatabaseSaverTest {
     private val main: ExecutorCoroutineDispatcher = thread.asCoroutineDispatcher()
     private val key = CompositeKey.of("secret", null)
     private val fast = DatabaseSettings(kdf = KdfParameters.Argon2(Argon2Variant.ID, ByteArray(32) { 7 }, 1, 1L shl 20, 1))
+
+    /** Linux and macOS: file permissions are kept and checked. */
+    private val posix = "posix" in FileSystems.getDefault().supportedFileAttributeViews()
 
     @After
     fun close() = main.close()
@@ -82,16 +86,19 @@ class DatabaseSaverTest {
     fun savesAndKeepsTheVersionBefore() {
         val (file, db) = open()
         val before = file.readBytes()
-        Files.setPosixFilePermissions(file.toPath(), PosixFilePermissions.fromString("rw-------"))
+        if (posix) Files.setPosixFilePermissions(file.toPath(), PosixFilePermissions.fromString("rw-------"))
         db.createEntry(db.root).title = "Bank"
         run { saver.save() }
 
         assertEquals(SaveState.Idle, saver.state)
         assertEquals(listOf("Bank", "Mail"), titles(file))
-        assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(file.toPath())))
         val backup = backups.listFiles()!!.single()
         assertArrayEquals(before, backup.readBytes())
-        assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(backup.toPath())))
+        if (posix) {
+            assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(file.toPath())))
+            assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(backup.toPath())))
+            assertEquals("rwx------", PosixFilePermissions.toString(Files.getPosixFilePermissions(backups.toPath())))
+        }
         assertTrue("no temporary files are left", file.parentFile.listFiles()!!.none { it.name.endsWith(".savekey-tmp") })
     }
 
