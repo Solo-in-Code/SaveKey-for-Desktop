@@ -1,0 +1,97 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package io.github.soloincode.savekey.desktop.data
+
+import androidx.compose.runtime.mutableStateListOf
+import io.github.soloincode.savekey.core.Kdbx
+import java.io.File
+import java.io.IOException
+import java.util.Properties
+
+/** A database the user opened before, and the key file to use with it, if remembered. */
+data class DatabaseRef(
+    val path: String,
+    val keyFilePath: String? = null,
+    /** When it was last unlocked (milliseconds since 1970). */
+    val lastOpened: Long? = null,
+) {
+    val file: File get() = File(path)
+
+    /** The name shown in lists: the file name without ".kdbx". */
+    val displayName: String
+        get() = file.name.removeSuffix(".kdbx").removeSuffix(".KDBX").ifEmpty { file.name }
+}
+
+/**
+ * The list of databases on the start screen, newest first, as on Android. Databases stay where they
+ * are: only their paths are kept, in databases.properties in [AppDirs.config].
+ */
+class DatabaseStore(private val dir: File = AppDirs.config) {
+    private val file get() = File(dir, "databases.properties")
+
+    /** Observed by the start screen. */
+    val databases = mutableStateListOf<DatabaseRef>().apply { addAll(load()) }
+
+    fun find(path: String): DatabaseRef? = databases.firstOrNull { it.path == path }
+
+    /** Adds a chosen file. Returns null when it is not a KeePass database (or can't be read). */
+    fun add(file: File): DatabaseRef? {
+        val head = try {
+            file.inputStream().use { it.readNBytes(12) }
+        } catch (_: IOException) {
+            return null
+        }
+        if (!Kdbx.isKeePassFile(head)) return null
+        val path = file.absoluteFile.normalize().path
+        find(path)?.let { return it }
+        val ref = DatabaseRef(path)
+        databases.add(0, ref)
+        persist()
+        return ref
+    }
+
+    fun remove(ref: DatabaseRef) {
+        databases.removeAll { it.path == ref.path }
+        persist()
+    }
+
+    /** After a successful unlock: remembers the key file (or none) and moves the database to the top. */
+    fun unlocked(ref: DatabaseRef, keyFilePath: String?, now: Long = System.currentTimeMillis()): DatabaseRef {
+        val updated = ref.copy(keyFilePath = keyFilePath, lastOpened = now)
+        databases.removeAll { it.path == ref.path }
+        databases.add(0, updated)
+        persist()
+        return updated
+    }
+
+    private fun load(): List<DatabaseRef> {
+        if (!file.isFile) return emptyList()
+        val p = Properties()
+        try {
+            file.reader(Charsets.UTF_8).use { p.load(it) }
+        } catch (_: IOException) {
+            return emptyList()
+        }
+        val count = p.getProperty("count")?.toIntOrNull() ?: 0
+        return (0 until count).mapNotNull { i ->
+            val path = p.getProperty("$i.path") ?: return@mapNotNull null
+            DatabaseRef(path, p.getProperty("$i.keyFile"), p.getProperty("$i.lastOpened")?.toLongOrNull())
+        }
+    }
+
+    private fun persist() {
+        val p = Properties()
+        p.setProperty("count", databases.size.toString())
+        databases.forEachIndexed { i, ref ->
+            p.setProperty("$i.path", ref.path)
+            ref.keyFilePath?.let { p.setProperty("$i.keyFile", it) }
+            ref.lastOpened?.let { p.setProperty("$i.lastOpened", it.toString()) }
+        }
+        dir.mkdirs()
+        val tmp = File(dir, "databases.properties.tmp")
+        tmp.writer(Charsets.UTF_8).use { p.store(it, "SaveKey: databases on the start screen") }
+        if (!tmp.renameTo(file)) {
+            file.delete()
+            tmp.renameTo(file)
+        }
+    }
+}
