@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop
 
+import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -17,20 +18,24 @@ import io.github.soloincode.savekey.core.DatabaseSettings
 import io.github.soloincode.savekey.core.Kdbx
 import io.github.soloincode.savekey.core.KdfParameters
 import io.github.soloincode.savekey.desktop.data.AppState
+import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
+import io.github.soloincode.savekey.desktop.data.SaveState
 import io.github.soloincode.savekey.desktop.data.Screen
 import io.github.soloincode.savekey.desktop.data.SecureClipboard
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.asCoroutineDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.util.Locale
+import java.util.concurrent.Executors
 
 /** The whole way through the window: list → unlock → find an entry → copy its password → lock. */
 @OptIn(ExperimentalTestApi::class)
@@ -41,8 +46,14 @@ class AppUiTest {
     @Before
     fun english() = Locale.setDefault(Locale.ENGLISH)
 
+    /** Stands in for the window's thread, which the saver and the clipboard work on. */
+    private val windowThread = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
+
     @After
-    fun restore() = Locale.setDefault(original)
+    fun restore() {
+        Locale.setDefault(original)
+        windowThread.close()
+    }
 
     /** A small database that opens quickly (Argon2id with 1 MiB). */
     private fun database(): File {
@@ -54,12 +65,71 @@ class AppUiTest {
         return tmp.newFile("Home.kdbx").apply { writeBytes(Kdbx.save(db, CompositeKey.of("secret", null))) }
     }
 
+    private fun ComposeUiTest.state(store: DatabaseStore, fake: FakeClipboard = FakeClipboard()): AppState {
+        val window = CoroutineScope(windowThread)
+        return AppState(store, SecureClipboard(window, fake), DatabaseSaver(window, backups = tmp.newFolder("backups")))
+    }
+
+    private fun ComposeUiTest.unlock(state: AppState) {
+        onNodeWithText("Home").performClick()
+        onNodeWithTag("password").performTextInput("secret")
+        onNodeWithText("Unlock").performClick()
+        waitUntil(timeoutMillis = 5000) { state.screen is Screen.Open }
+    }
+
+    /** Waits until the change is in the file. */
+    private fun ComposeUiTest.saved(state: AppState) {
+        waitUntil(timeoutMillis = 10_000) { !state.saver.isBusy && state.saver.state == SaveState.Idle }
+    }
+
+    private fun reopen(file: File) = Kdbx.open(file.readBytes(), CompositeKey.of("secret", null))
+
+    @Test
+    fun newEditDelete() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        val file = database()
+        store.add(file)!!
+        val state = state(store)
+        setContent { App(state) }
+        unlock(state)
+
+        // A new entry in the database's top group, with a generated password.
+        onNodeWithText("New entry").performClick()
+        onNodeWithTag("edit title").performTextInput("Phone")
+        onNodeWithTag("edit username").performTextClearance()
+        onNodeWithTag("edit username").performTextInput("bob")
+        onNodeWithTag("generate").performClick()
+        onNodeWithTag("save").performClick()
+        saved(state)
+        val phone = reopen(file).root.entries.single { it.title == "Phone" }
+        assertEquals("bob", phone.userName)
+        assertEquals(20, phone.password.length)
+
+        // Edited: a change, then Cancel asks before discarding it.
+        onNodeWithTag("edit entry").performClick()
+        onNodeWithTag("edit notes").performTextInput("PIN in the drawer")
+        onNodeWithText("Cancel").performClick()
+        onNodeWithText("Keep editing").performClick()
+        onNodeWithTag("save").performClick()
+        saved(state)
+        assertEquals("PIN in the drawer", reopen(file).root.entries.single { it.title == "Phone" }.notes)
+
+        // Deleted: moved to the Recycle Bin.
+        onNodeWithTag("delete entry").performClick()
+        onNodeWithTag("confirm").performClick()
+        saved(state)
+        val after = reopen(file)
+        assertTrue(after.root.entries.none { it.title == "Phone" })
+        assertTrue(after.recycleBin!!.entries.any { it.title == "Phone" })
+        onNodeWithText("Lock").performClick()
+    }
+
     @Test
     fun unlockFindCopyLock() = runComposeUiTest {
         val fake = FakeClipboard()
         val store = DatabaseStore(tmp.newFolder("config"))
         store.add(database())!!
-        val state = AppState(store, SecureClipboard(CoroutineScope(Dispatchers.Default), fake))
+        val state = state(store, fake)
         setContent { App(state) }
 
         onNodeWithText("Home").performClick()
