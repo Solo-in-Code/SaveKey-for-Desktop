@@ -61,6 +61,10 @@ jobs:
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp dist/SaveKey-linux-x86_64.tar.gz dist/SaveKey-linux-x86_64.tar.gz.sha256 "$GITHUB_WORKSPACE/out/"
 
+      - name: If a download failed, what Maven Central answers now
+        if: failure()
+        run: sh tools/ci/maven-central-status.sh
+
       - uses: actions/upload-artifact@v7
         with:
           name: package-${{ matrix.os }}

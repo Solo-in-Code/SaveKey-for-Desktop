@@ -45,6 +45,10 @@ jobs:
       - name: Build and test
         run: ./gradlew --no-daemon check
 
+      - name: If a download failed, what Maven Central answers now
+        if: failure()
+        run: sh tools/ci/maven-central-status.sh
+
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
