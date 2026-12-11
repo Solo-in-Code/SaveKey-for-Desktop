@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=SaveKey
+GenericName=Password Manager
+Comment=KeePass password manager
+Exec=savekey %f
+Icon=io.github.soloincode.SaveKey
+Terminal=false
+Categories=Utility;Security;
+Keywords=password;passwords;keepass;kdbx;
+MimeType=application/x-keepass2;
+StartupNotify=true
