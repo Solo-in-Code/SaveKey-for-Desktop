@@ -48,15 +48,15 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Check the runtime JDK is the pinned one
-        run: sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
+      - name: Check the runtime JDK is the pinned one, and use it for every Gradle step
+        run: |
+          sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
+          echo "SAVEKEY_RUNTIME_JDK=${{ steps.runtime.outputs.path }}" >> "$GITHUB_ENV"
 
       - name: Check the Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
 
       - name: Build the app folder
-        env:
-          SAVEKEY_RUNTIME_JDK: ${{ steps.runtime.outputs.path }}
         run: ./gradlew --no-daemon --no-build-cache :app:createDistributable
 
       - name: Package
