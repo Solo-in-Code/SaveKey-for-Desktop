@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds the universal Linux package, like InLines: one archive for every distribution, with
+# install.sh. The app brings its own Java runtime (the exact JDK in tools/jdk-version.txt).
+#   savekey-linux-x86_64    SaveKey-linux-x86_64.tar.gz
+#   savekey-linux-aarch64   SaveKey-linux-aarch64.tar.gz
+# Each one is installed and run in clean containers of several distributions before it counts.
+name: Linux
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: Universal package (${{ matrix.arch }})
+    strategy:
+      matrix:
+        include:
+          - arch: x86_64
+            os: ubuntu-24.04
+          - arch: aarch64
+            os: ubuntu-24.04-arm
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: JDK for the app's bundled runtime
+        id: runtime
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 27
+
+      - name: JDK for Gradle
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the runtime JDK is the pinned one
+        run: sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
+
+      - name: Check the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Build the app folder
+        env:
+          SAVEKEY_RUNTIME_JDK: ${{ steps.runtime.outputs.path }}
+        run: ./gradlew --no-daemon --no-build-cache :app:createDistributable
+
+      - name: Package
+        run: sh tools/linux/package.sh ${{ matrix.arch }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: savekey-linux-${{ matrix.arch }}
+          path: |
+            dist/SaveKey-linux-${{ matrix.arch }}.tar.gz
+            dist/SaveKey-linux-${{ matrix.arch }}.tar.gz.sha256
+          if-no-files-found: error
+
+  distros:
+    name: Runs on ${{ matrix.name }} (${{ matrix.arch }})
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Arch Linux
+            arch: x86_64
+            os: ubuntu-24.04
+            image: archlinux:latest
+            deps: pacman -Syu --noconfirm --needed libx11 libxext libxi libxrender libxtst freetype2 harfbuzz fontconfig libglvnd
+          - name: Debian 13
+            arch: x86_64
+            os: ubuntu-24.04
+            image: debian:trixie
+            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1
+          - name: Ubuntu 24.04
+            arch: x86_64
+            os: ubuntu-24.04
+            image: ubuntu:24.04
+            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1
+          - name: Fedora
+            arch: x86_64
+            os: ubuntu-24.04
+            image: fedora:latest
+            deps: dnf install -y -q --setopt=install_weak_deps=False libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx tar gzip findutils
+          - name: openSUSE Tumbleweed
+            arch: x86_64
+            os: ubuntu-24.04
+            image: opensuse/tumbleweed
+            deps: zypper -n -q install libX11-6 libXext6 libXi6 libXrender1 libXtst6 libfreetype6 libharfbuzz0 fontconfig libglvnd tar gzip
+          - name: Debian 13
+            arch: aarch64
+            os: ubuntu-24.04-arm
+            image: debian:trixie
+            deps: apt-get update -q && apt-get install -y -q libx11-6 libxext6 libxi6 libxrender1 libxtst6 libfreetype6 libharfbuzz0b libfontconfig1 libgl1
+          - name: Fedora
+            arch: aarch64
+            os: ubuntu-24.04-arm
+            image: fedora:latest
+            deps: dnf install -y -q --setopt=install_weak_deps=False libX11 libXext libXi libXrender libXtst freetype harfbuzz fontconfig libglvnd-glx tar gzip findutils
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v7
+        with:
+          name: savekey-linux-${{ matrix.arch }}
+      - name: Install and run in a clean ${{ matrix.name }}
+        run: |
+          cp packaging/linux/test-package.sh .
+          docker run --rm -v "$PWD:/work" "${{ matrix.image }}" \
+            sh -c '${{ matrix.deps }} >/dev/null && sh /work/test-package.sh'

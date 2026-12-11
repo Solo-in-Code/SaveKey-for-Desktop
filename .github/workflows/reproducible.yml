@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds the universal Linux package twice, on two Ubuntu versions and in two folders, and checks
+# that both archives are byte for byte the same: anyone who builds SaveKey from this source with the
+# pinned JDK gets exactly the published package.
+name: Reproducible build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Package (${{ matrix.os }}, ${{ matrix.where }})
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-24.04
+            where: checkout folder
+            dir: ""
+          - os: ubuntu-22.04
+            where: another folder
+            dir: /tmp/somewhere/else/savekey
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: JDK for the app's bundled runtime
+        id: runtime
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 27
+
+      - name: JDK for Gradle
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the runtime JDK is the pinned one
+        run: sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
+
+      - name: Build and package
+        env:
+          SAVEKEY_RUNTIME_JDK: ${{ steps.runtime.outputs.path }}
+        run: |
+          dir="${{ matrix.dir }}"
+          if [ -n "$dir" ]; then
+            mkdir -p "$dir"
+            cp -a . "$dir"
+            cd "$dir"
+          fi
+          ./gradlew --no-daemon --no-build-cache :app:createDistributable
+          sh tools/linux/package.sh x86_64
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp dist/SaveKey-linux-x86_64.tar.gz dist/SaveKey-linux-x86_64.tar.gz.sha256 "$GITHUB_WORKSPACE/out/"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package-${{ matrix.os }}
+          path: out/*
+          if-no-files-found: error
+
+  compare:
+    name: Both builds are identical
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: builds
+
+      - name: Compare
+        run: |
+          cd builds
+          cat */SaveKey-linux-x86_64.tar.gz.sha256
+          a=$(cut -d' ' -f1 package-ubuntu-24.04/SaveKey-linux-x86_64.tar.gz.sha256)
+          b=$(cut -d' ' -f1 package-ubuntu-22.04/SaveKey-linux-x86_64.tar.gz.sha256)
+          if [ "$a" = "$b" ]; then
+            echo "Reproducible: both packages have SHA-256 $a"
+            echo "### Reproducible ✅" >> "$GITHUB_STEP_SUMMARY"
+            echo "Both universal packages have SHA-256 \`$a\`." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          echo "::error::The two packages differ."
+          sudo apt-get update -qq && sudo apt-get install -y -qq diffoscope > /dev/null
+          diffoscope --max-report-size 200000 --text - \
+            package-ubuntu-24.04/SaveKey-linux-x86_64.tar.gz \
+            package-ubuntu-22.04/SaveKey-linux-x86_64.tar.gz | head -c 100000 || true
+          exit 1
