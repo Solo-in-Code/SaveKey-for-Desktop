@@ -60,3 +60,57 @@ compose.desktop {
         }
     }
 }
+
+// The universal Linux package (tools/linux/package.sh): the app folder from createDistributable,
+// with install.sh, the menu entry, AppStream metadata and the icon, as dist/SaveKey-linux-<arch>.tar.gz.
+// Gradle writes the archive, not the system's tar and gzip, so it comes out the same everywhere.
+val appFolder = layout.buildDirectory.dir("compose/binaries/main/app/SaveKey")
+val linuxArch = providers.gradleProperty("savekey.linuxArch").orElse(
+    providers.systemProperty("os.arch").map { if (it == "amd64") "x86_64" else it },
+)
+
+// jpackage lists the jars in the launcher's settings in the order the file system gives them. Keep
+// the app's own jar and the main class first and sort the rest, so the file is the same everywhere.
+val launcherSettings = tasks.register("linuxLauncherSettings") {
+    dependsOn("createDistributable")
+    val input = appFolder.map { it.file("lib/app/SaveKey.cfg") }
+    val output = layout.buildDirectory.file("linux-package/SaveKey.cfg")
+    inputs.file(input)
+    outputs.file(output)
+    doLast {
+        val lines = input.get().asFile.readLines()
+        check(lines[1].startsWith("app.classpath=\$APPDIR/app-") && lines[2].startsWith("app.mainclass=")) {
+            "Unexpected layout of SaveKey.cfg"
+        }
+        val (jars, other) = lines.drop(3).partition { it.startsWith("app.classpath=") }
+        output.get().asFile.writeText((lines.take(3) + jars.sorted() + other).joinToString("\n", postfix = "\n"))
+    }
+}
+
+tasks.register<Tar>("linuxPackage") {
+    dependsOn("createDistributable")
+    val name = linuxArch.map { "SaveKey-linux-$it" }
+    archiveFileName.set(name.map { "$it.tar.gz" })
+    destinationDirectory.set(rootProject.layout.projectDirectory.dir("dist"))
+    compression = Compression.GZIP
+    val id = "io.github.soloincode.SaveKey"
+    val linux = rootProject.layout.projectDirectory.dir("packaging/linux")
+    into(name) {
+        from(appFolder) {
+            into("app")
+            exclude("lib/app/SaveKey.cfg")
+        }
+        from(launcherSettings) { into("app/lib/app") }
+        from(linux.file("$id.desktop")) { into("share/applications") }
+        from(linux.file("$id.metainfo.xml")) { into("share/metainfo") }
+        from(rootProject.file("branding/savekey-icon.svg")) {
+            into("share/icons/hicolor/scalable/apps")
+            rename { "$id.svg" }
+        }
+        from(linux.file("install.sh"), rootProject.file("LICENSE"))
+        from(rootProject.file("branding/README.md")) { rename { "LOGO.md" } }
+    }
+    // Programs keep their execute permission; nothing depends on the checkout's umask.
+    eachFile { permissions { unix(if (file.canExecute()) "rwxr-xr-x" else "rw-r--r--") } }
+    dirPermissions { unix("rwxr-xr-x") }
+}
