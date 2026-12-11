@@ -7,7 +7,9 @@
 name: Linux
 
 on:
+  # Branches are checked by their pull request; pushes only on main, so a change runs once.
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -52,6 +54,19 @@ jobs:
         run: |
           sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
           echo "SAVEKEY_RUNTIME_JDK=${{ steps.runtime.outputs.path }}" >> "$GITHUB_ENV"
+
+      # Downloaded dependencies and the Gradle distribution only, so Maven Central's rate limits
+      # rarely matter. Every file is still checked against gradle/verification-metadata.xml, and
+      # the key changes with it. Gradle's processed files and build caches are not kept.
+      - name: Keep downloaded dependencies between runs
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
 
       - name: Check the Gradle wrapper
         uses: gradle/actions/wrapper-validation@v6
