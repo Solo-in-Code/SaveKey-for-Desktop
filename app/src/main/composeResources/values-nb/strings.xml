@@ -28,6 +28,7 @@
     <string name="key_file">Nøkkelfil</string>
     <string name="no_key_file">Ingen nøkkelfil</string>
     <string name="remove_key_file">Fjern nøkkelfil</string>
+    <string name="wrong_password_or_key_file">Feil passord eller nøkkelfil.</string>
     <string name="groups">Grupper</string>
     <string name="entries">Oppføringer</string>
     <string name="this_group_is_empty">Denne gruppen er tom</string>

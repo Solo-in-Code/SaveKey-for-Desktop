@@ -37,6 +37,7 @@
     <string name="key_file">Key file</string>
     <string name="no_key_file">No key file</string>
     <string name="remove_key_file">Remove key file</string>
+    <string name="wrong_password_or_key_file">Wrong password or key file.</string>
 
     <!-- Groups and search -->
     <string name="groups">Groups</string>

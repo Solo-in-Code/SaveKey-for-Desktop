@@ -25,6 +25,7 @@ dependencies {
     implementation(libs.compose.material3)
     implementation(libs.compose.resources)
     testImplementation(libs.junit)
+    testImplementation(libs.compose.ui.test)
 }
 
 // Every operating system's Compose libraries (Skia is native code), never used in this build: they

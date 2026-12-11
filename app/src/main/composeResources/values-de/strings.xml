@@ -28,6 +28,7 @@
     <string name="key_file">Schlüsseldatei</string>
     <string name="no_key_file">Keine Schlüsseldatei</string>
     <string name="remove_key_file">Schlüsseldatei entfernen</string>
+    <string name="wrong_password_or_key_file">Falsches Passwort oder falsche Schlüsseldatei.</string>
     <string name="groups">Gruppen</string>
     <string name="entries">Einträge</string>
     <string name="this_group_is_empty">Diese Gruppe ist leer</string>

@@ -28,6 +28,7 @@
     <string name="key_file">Fichier clé</string>
     <string name="no_key_file">Aucun fichier clé</string>
     <string name="remove_key_file">Retirer le fichier clé</string>
+    <string name="wrong_password_or_key_file">Mot de passe ou fichier clé incorrect.</string>
     <string name="groups">Groupes</string>
     <string name="entries">Entrées</string>
     <string name="this_group_is_empty">Ce groupe est vide</string>

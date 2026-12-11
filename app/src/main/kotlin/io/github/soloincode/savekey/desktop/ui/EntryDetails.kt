@@ -1,0 +1,154 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package io.github.soloincode.savekey.desktop.ui
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import io.github.soloincode.savekey.core.KPEntry
+import io.github.soloincode.savekey.desktop.data.SecureClipboard
+import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.copy_named
+import io.github.soloincode.savekey.desktop.resources.created
+import io.github.soloincode.savekey.desktop.resources.details
+import io.github.soloincode.savekey.desktop.resources.entry_expired
+import io.github.soloincode.savekey.desktop.resources.expires
+import io.github.soloincode.savekey.desktop.resources.fields
+import io.github.soloincode.savekey.desktop.resources.hide_named
+import io.github.soloincode.savekey.desktop.resources.modified
+import io.github.soloincode.savekey.desktop.resources.no_title
+import io.github.soloincode.savekey.desktop.resources.notes
+import io.github.soloincode.savekey.desktop.resources.open_in_browser
+import io.github.soloincode.savekey.desktop.resources.password
+import io.github.soloincode.savekey.desktop.resources.show_named
+import io.github.soloincode.savekey.desktop.resources.url
+import io.github.soloincode.savekey.desktop.resources.username
+import org.jetbrains.compose.resources.stringResource
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
+import java.util.Locale
+
+/** One entry, read-only for now: its fields, with copy and show buttons, notes and dates. */
+@Composable
+fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard) {
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
+        Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold)
+        if (entry.times.isExpired) {
+            Text(stringResource(Res.string.entry_expired, formatDate(entry.times.expiry)), color = SK.colors.red)
+        }
+        Spacer(Modifier.height(16.dp))
+        Section {
+            val rows = buildList {
+                if (entry.userName.isNotEmpty()) add(Field(stringResource(Res.string.username), entry.userName, false))
+                if (entry.password.isNotEmpty()) add(Field(stringResource(Res.string.password), entry.password, true))
+                if (entry.url.isNotEmpty()) add(Field(stringResource(Res.string.url), entry.url, false, isUrl = true))
+            }
+            rows.forEachIndexed { i, f ->
+                FieldRow(f, clipboard, entry)
+                if (i < rows.lastIndex) HorizontalDivider(color = SK.colors.separator)
+            }
+        }
+        val custom = entry.customFields
+        if (custom.isNotEmpty()) {
+            Heading(stringResource(Res.string.fields))
+            Section {
+                custom.forEachIndexed { i, f ->
+                    FieldRow(Field(f.key, f.value, f.isProtected), clipboard, entry)
+                    if (i < custom.lastIndex) HorizontalDivider(color = SK.colors.separator)
+                }
+            }
+        }
+        if (entry.notes.isNotBlank()) {
+            Heading(stringResource(Res.string.notes))
+            Section { SelectionContainer { Text(entry.notes, modifier = Modifier.padding(12.dp)) } }
+        }
+        Heading(stringResource(Res.string.details))
+        Section {
+            DateRow(stringResource(Res.string.created), entry.times.creation)
+            HorizontalDivider(color = SK.colors.separator)
+            DateRow(stringResource(Res.string.modified), entry.times.lastModification)
+            if (entry.times.expires) {
+                HorizontalDivider(color = SK.colors.separator)
+                DateRow(stringResource(Res.string.expires), entry.times.expiry)
+            }
+        }
+    }
+}
+
+private data class Field(val label: String, val value: String, val hidden: Boolean, val isUrl: Boolean = false)
+
+@Composable
+private fun FieldRow(f: Field, clipboard: SecureClipboard, entry: KPEntry) {
+    var shown by remember(entry.uuid, f.label) { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f)) {
+            Text(f.label, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+            if (f.hidden && !shown) {
+                Text("•".repeat(minOf(f.value.length, 12)))
+            } else {
+                SelectionContainer {
+                    Text(f.value, fontFamily = if (f.hidden) FontFamily.Monospace else FontFamily.Default)
+                }
+            }
+        }
+        if (f.isUrl) TextButton(onClick = { openInBrowser(f.value) }) { Text(stringResource(Res.string.open_in_browser)) }
+        if (f.hidden) {
+            TextButton(onClick = { shown = !shown }) {
+                Text(stringResource(if (shown) Res.string.hide_named else Res.string.show_named, f.label))
+            }
+        }
+        TextButton(onClick = { clipboard.copy(f.value, f.label) }, modifier = Modifier.testTag("copy ${f.label}")) {
+            Text(stringResource(Res.string.copy_named, f.label))
+        }
+    }
+}
+
+@Composable
+private fun DateRow(label: String, time: Instant) {
+    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
+        Text(label, modifier = Modifier.weight(1f))
+        Text(formatDate(time), color = SK.colors.secondaryText)
+    }
+}
+
+@Composable
+private fun Heading(text: String) {
+    Text(text, style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
+        modifier = Modifier.padding(top = 20.dp, bottom = 6.dp))
+}
+
+@Composable
+private fun Section(content: @Composable () -> Unit) {
+    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(SK.colors.row)) { content() }
+}
+
+fun formatDate(time: Instant): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
+        .withLocale(Locale.getDefault()).withZone(ZoneId.systemDefault()).format(time)

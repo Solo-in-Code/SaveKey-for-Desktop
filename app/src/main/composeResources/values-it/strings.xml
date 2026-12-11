@@ -28,6 +28,7 @@
     <string name="key_file">File chiave</string>
     <string name="no_key_file">Nessun file chiave</string>
     <string name="remove_key_file">Rimuovi file chiave</string>
+    <string name="wrong_password_or_key_file">Password o file chiave errati.</string>
     <string name="groups">Gruppi</string>
     <string name="entries">Voci</string>
     <string name="this_group_is_empty">Questo gruppo è vuoto</string>
