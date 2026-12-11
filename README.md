@@ -6,11 +6,53 @@ and opens the same database on every device.
 
 Work in progress: nothing is released yet.
 
-- **Engine:** the KeePass engine of SaveKey for Android (`:core`, plain Kotlin), unchanged.
+- **Engine:** the KeePass engine of SaveKey for Android (`core/`, plain Kotlin), copied unchanged.
 - **App:** Kotlin and Compose for Desktop, with its own Java runtime inside.
-- **Linux:** a universal package for every distribution, and a Flatpak.
+- **Linux:** a universal package for every distribution, like InLines.
+
+## Test builds from GitHub
+
+Every push builds the Linux app on GitHub (Actions › **Linux**). Download
+**`savekey-linux-x86_64`** (or **`savekey-linux-aarch64`**), then:
+
+```sh
+tar xzf SaveKey-linux-x86_64.tar.gz && cd SaveKey-linux-x86_64 && sh install.sh
+```
+
+It installs into `~/.local`, with an entry in your applications menu; `sh install.sh --remove`
+uninstalls it (your databases and settings are kept). The package brings its own Java runtime, so
+it runs on any x86-64 or ARM64 distribution with glibc. From the system it needs only the X11, font
+and OpenGL libraries that every desktop has; if one is missing, `install.sh` prints the command for
+your distribution. Every build is installed and run in clean Arch, Debian, Ubuntu, Fedora and
+openSUSE systems before it counts.
+
+## Build it yourself
+
+You need JDK 21 to run Gradle. The package bundles the JDK named in
+[`tools/jdk-version.txt`](tools/jdk-version.txt) (Eclipse Temurin); point `SAVEKEY_RUNTIME_JDK` at it.
+
+```sh
+./gradlew check                                   # build and run the tests
+./gradlew :app:run                                # start the app
+SAVEKEY_RUNTIME_JDK=/path/to/jdk-27 ./gradlew :app:createDistributable
+sh tools/linux/package.sh                         # dist/SaveKey-linux-<arch>.tar.gz
+```
+
+The package is reproducible: the same source and the same JDK give the same archive, byte for
+byte. GitHub checks it on every push (Actions › **Reproducible build**). Dependencies are checked
+against [`gradle/verification-metadata.xml`](gradle/verification-metadata.xml); after changing
+one, run `./gradlew --write-verification-metadata sha256 help check`.
+
+## The KeePass engine
+
+`core/` is SaveKey for Android's engine (KDBX 3.1 and 4.x, AES-256 and ChaCha20, Argon2 and
+AES-KDF, merging, one-time codes, the password generator), copied from the commit in
+[`tools/core-sync/UPSTREAM`](tools/core-sync/UPSTREAM). It is never edited here: changes go into
+the Android repo first, where its tests and the iPhone ↔ Android check run, and then
+`sh tools/core-sync/sync.sh <commit>` copies them. CI fails if `core/` differs from that commit.
 
 ## Licence
 
 SaveKey for Desktop is free software under the GNU Affero General Public License, version 3 or
-later ([LICENSE](LICENSE)). The SaveKey logo is not covered by that licence: all rights reserved.
+later ([LICENSE](LICENSE)). The SaveKey logo is not covered by that licence: all rights reserved
+(see [branding/README.md](branding/README.md)).

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds SaveKey and runs the tests (the 71 of the KeePass engine and the app's own) on Linux,
+# Windows and macOS, and checks that core/ is still SaveKey for Android's engine, unchanged.
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Build and test
+        run: ./gradlew --no-daemon check
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-reports-${{ matrix.os }}
+          path: "*/build/reports/tests/"
+
+  core:
+    name: core/ is SaveKey for Android's engine
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Compare with the Android commit in tools/core-sync/UPSTREAM
+        run: sh tools/core-sync/sync.sh --check

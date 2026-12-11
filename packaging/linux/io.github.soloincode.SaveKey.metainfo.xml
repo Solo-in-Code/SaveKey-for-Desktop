@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.soloincode.SaveKey</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <name>SaveKey</name>
+  <summary>KeePass password manager</summary>
+  <description>
+    <p>
+      SaveKey keeps your passwords, payment cards and notes in a KeePass (KDBX) database: the same
+      file opens in SaveKey for iPhone and Android and in KeePassXC.
+    </p>
+  </description>
+  <developer id="io.github.soloincode">
+    <name>Solo-in-Code</name>
+  </developer>
+  <launchable type="desktop-id">io.github.soloincode.SaveKey.desktop</launchable>
+  <url type="homepage">https://github.com/Solo-in-Code/SaveKey-for-Desktop</url>
+  <url type="bugtracker">https://github.com/Solo-in-Code/SaveKey-for-Desktop/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="1.0.0" type="development"/>
+  </releases>
+</component>

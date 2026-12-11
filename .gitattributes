@@ -11,3 +11,7 @@
 *.jar binary
 *.kdbx binary
 *.keyx binary
+*.key binary
+
+# core/ is a byte-for-byte copy of SaveKey for Android's core/: its test files stay as they are.
+core/src/test/resources/fixtures/** -text
