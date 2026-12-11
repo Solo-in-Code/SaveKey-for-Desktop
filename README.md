@@ -43,13 +43,19 @@ byte. GitHub checks it on every push (Actions › **Reproducible build**). Depen
 against [`gradle/verification-metadata.xml`](gradle/verification-metadata.xml); after changing
 one, run `./gradlew --write-verification-metadata sha256 help check`.
 
+## Languages
+
+English, German, Spanish, French, Italian, Norwegian (Bokmål, Nynorsk) and Portuguese (Brazil,
+Portugal), with the iPhone app's words: see [tools/localization](tools/localization/README.md).
+
 ## The KeePass engine
 
 `core/` is SaveKey for Android's engine (KDBX 3.1 and 4.x, AES-256 and ChaCha20, Argon2 and
 AES-KDF, merging, one-time codes, the password generator), copied from the commit in
 [`tools/core-sync/UPSTREAM`](tools/core-sync/UPSTREAM). It is never edited here: changes go into
 the Android repo first, where its tests and the iPhone ↔ Android check run, and then
-`sh tools/core-sync/sync.sh <commit>` copies them. CI fails if `core/` differs from that commit.
+`sh tools/core-sync/sync.sh <commit>` copies them, together with Android's translation tables
+(`tools/localization/from-android/`). CI fails if either differs from that commit.
 
 ## Licence
 
