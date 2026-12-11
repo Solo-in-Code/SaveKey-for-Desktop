@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 pluginManagement {
-    // Maven Central first: every plugin is there, and its files are the ones whose checksums are in
-    // gradle/verification-metadata.xml (the plugin portal serves other copies of some of them).
+    // Plugins come from Maven Central only, not the Gradle plugin portal: every plugin this build
+    // uses is there, and the portal serves different copies of some files (plugin markers, the
+    // Compose plugin), which gradle/verification-metadata.xml would reject.
     repositories {
         mavenCentral()
         google()
-        gradlePluginPortal()
     }
 }
 
