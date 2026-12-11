@@ -58,11 +58,14 @@ class SecureClipboard(
             return
         }
         copied = Copied(label, timeout)
+        // Waits before each change: a countdown stopped by clearNow() or a new copy ends at its
+        // wait and changes nothing after that.
         job = scope.launch {
-            for (left in timeout downTo 1) {
-                copied = Copied(label, left)
+            for (left in timeout - 1 downTo 1) {
                 delay(1000)
+                copied = Copied(label, left)
             }
+            delay(1000)
             clearNow()
         }
     }
