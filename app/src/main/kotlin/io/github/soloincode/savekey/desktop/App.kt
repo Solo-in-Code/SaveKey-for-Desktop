@@ -1,28 +1,29 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop
 
-import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import io.github.soloincode.savekey.desktop.resources.Res
-import io.github.soloincode.savekey.desktop.resources.app_name
-import org.jetbrains.compose.resources.stringResource
+import androidx.compose.foundation.layout.fillMaxSize
+import io.github.soloincode.savekey.desktop.data.AppState
+import io.github.soloincode.savekey.desktop.data.Screen
+import io.github.soloincode.savekey.desktop.ui.DatabaseScreen
+import io.github.soloincode.savekey.desktop.ui.DatabasesScreen
+import io.github.soloincode.savekey.desktop.ui.SaveKeyTheme
+import io.github.soloincode.savekey.desktop.ui.UnlockScreen
 
-/** The main window's content. For now only the name: the screens come next. */
+/** The main window's content. */
 @Composable
-fun App() {
-    MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
+fun App(state: AppState) {
+    SaveKeyTheme {
         Surface(Modifier.fillMaxSize()) {
-            Box(contentAlignment = Alignment.Center) {
-                Text(stringResource(Res.string.app_name), style = MaterialTheme.typography.displaySmall)
+            when (val screen = state.screen) {
+                Screen.Databases -> DatabasesScreen(state)
+                is Screen.Unlock -> UnlockScreen(state, screen.ref)
+                is Screen.Open -> {
+                    val db = state.database
+                    if (db == null) DatabasesScreen(state) else DatabaseScreen(state, screen.ref, db)
+                }
             }
         }
     }

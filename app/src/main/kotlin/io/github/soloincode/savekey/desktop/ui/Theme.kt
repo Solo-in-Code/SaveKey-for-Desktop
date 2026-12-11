@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+package io.github.soloincode.savekey.desktop.ui
+
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.graphics.Color
+
+/**
+ * The SaveKey colours, as in the iPhone and Android apps: the logo's slate, orange and ivory; in
+ * light mode the iPhone's light grey background with white rows; the iPhone's blue accent.
+ */
+@Immutable
+data class SaveKeyPalette(
+    val background: Color,
+    val row: Color,
+    val text: Color,
+    val secondaryText: Color,
+    val separator: Color,
+    val selected: Color,
+    val accent: Color,
+    val red: Color,
+    val isDark: Boolean,
+)
+
+object SaveKeyColors {
+    val Slate = Color(0xFF283438)
+    val SlateRow = Color(0xFF334247)
+    val Orange = Color(0xFFF15A30)
+    val Ivory = Color(0xFFFFFFF0)
+
+    val Light = SaveKeyPalette(
+        background = Color(0xFFF2F2F7),
+        row = Color.White,
+        text = Color.Black,
+        secondaryText = Color(0x993C3C43),
+        separator = Color(0x4A3C3C43),
+        selected = Color(0x26336BC7),
+        accent = Color(0xFF336BC7),
+        red = Color(0xFFFF3B30),
+        isDark = false,
+    )
+
+    val Dark = SaveKeyPalette(
+        background = Slate,
+        row = SlateRow,
+        text = Ivory,
+        secondaryText = Color(0x99FFFFF0),
+        separator = Color(0x33FFFFFF),
+        selected = Color(0x40669EF5),
+        accent = Color(0xFF669EF5),
+        red = Color(0xFFFF453A),
+        isDark = true,
+    )
+}
+
+val LocalPalette = staticCompositionLocalOf { SaveKeyColors.Light }
+
+/** The current SaveKey colours: `SK.colors.row`, `SK.colors.accent`… */
+object SK {
+    val colors: SaveKeyPalette
+        @Composable get() = LocalPalette.current
+}
+
+@Composable
+fun SaveKeyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+    val p = if (dark) SaveKeyColors.Dark else SaveKeyColors.Light
+    // Material components (buttons, text fields, dialogs) pick up the same colours.
+    val scheme = if (dark) {
+        darkColorScheme(
+            primary = p.accent, onPrimary = Color.White, background = p.background, onBackground = p.text,
+            surface = p.background, onSurface = p.text, surfaceVariant = p.row, onSurfaceVariant = p.secondaryText,
+            surfaceContainerHigh = p.row, outline = p.separator, error = p.red,
+        )
+    } else {
+        lightColorScheme(
+            primary = p.accent, onPrimary = Color.White, background = p.background, onBackground = p.text,
+            surface = p.background, onSurface = p.text, surfaceVariant = p.row, onSurfaceVariant = p.secondaryText,
+            surfaceContainerHigh = p.row, outline = p.separator, error = p.red,
+        )
+    }
+    CompositionLocalProvider(LocalPalette provides p) {
+        MaterialTheme(colorScheme = scheme, content = content)
+    }
+}
