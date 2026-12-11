@@ -20,6 +20,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,36 +33,120 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import io.github.soloincode.savekey.core.Database
-import io.github.soloincode.savekey.core.KPEntry
+import io.github.soloincode.savekey.core.EntryDraft
 import io.github.soloincode.savekey.core.KPGroup
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseRef
 import io.github.soloincode.savekey.desktop.resources.Res
 import io.github.soloincode.savekey.desktop.resources.clear_search
+import io.github.soloincode.savekey.desktop.resources.delete
+import io.github.soloincode.savekey.desktop.resources.delete_entry_permanent
+import io.github.soloincode.savekey.desktop.resources.delete_entry_title
+import io.github.soloincode.savekey.desktop.resources.delete_entry_to_bin
+import io.github.soloincode.savekey.desktop.resources.delete_group_permanent
+import io.github.soloincode.savekey.desktop.resources.delete_group_title
+import io.github.soloincode.savekey.desktop.resources.delete_group_to_bin
+import io.github.soloincode.savekey.desktop.resources.discard_changes
+import io.github.soloincode.savekey.desktop.resources.discard_changes_title
+import io.github.soloincode.savekey.desktop.resources.edit
+import io.github.soloincode.savekey.desktop.resources.edit_entry
+import io.github.soloincode.savekey.desktop.resources.empty_recycle_bin
+import io.github.soloincode.savekey.desktop.resources.empty_recycle_bin_text
+import io.github.soloincode.savekey.desktop.resources.empty_recycle_bin_title
 import io.github.soloincode.savekey.desktop.resources.entries
+import io.github.soloincode.savekey.desktop.resources.group_name
 import io.github.soloincode.savekey.desktop.resources.groups
+import io.github.soloincode.savekey.desktop.resources.keep_editing
 import io.github.soloincode.savekey.desktop.resources.lock
 import io.github.soloincode.savekey.desktop.resources.n_results
+import io.github.soloincode.savekey.desktop.resources.new_entry
+import io.github.soloincode.savekey.desktop.resources.new_group
 import io.github.soloincode.savekey.desktop.resources.no_matching_entries
 import io.github.soloincode.savekey.desktop.resources.no_title
 import io.github.soloincode.savekey.desktop.resources.one_result
 import io.github.soloincode.savekey.desktop.resources.recycle_bin_is_empty
+import io.github.soloincode.savekey.desktop.resources.rename
+import io.github.soloincode.savekey.desktop.resources.rename_group
+import io.github.soloincode.savekey.desktop.resources.save
 import io.github.soloincode.savekey.desktop.resources.search_all_entries
 import io.github.soloincode.savekey.desktop.resources.this_group_is_empty
 import io.github.soloincode.savekey.desktop.resources.unnamed
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import java.util.UUID
+
+/** What the right pane is editing: an existing entry, or a new one in a group. */
+private sealed interface Editing {
+    data class Entry(val uuid: UUID) : Editing
+    data class New(val group: UUID) : Editing
+}
+
+/** A question waiting for an answer. */
+private sealed interface Ask {
+    data class DeleteEntry(val uuid: UUID) : Ask
+    data class DeleteGroup(val uuid: UUID) : Ask
+    data object EmptyBin : Ask
+    data class NewGroup(val parent: UUID) : Ask
+    data class RenameGroup(val uuid: UUID) : Ask
+    class Discard(val then: () -> Unit) : Ask
+}
 
 /** The open database: groups, the entries of the chosen group (or of a search), and an entry. */
 @Composable
 fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
+    @Suppress("UNUSED_VARIABLE") val changes = state.changes // read so every change redraws this screen
     var groupId by remember(db) { mutableStateOf(db.root.uuid) }
     var entryId by remember(db) { mutableStateOf<UUID?>(null) }
     var query by remember(db) { mutableStateOf("") }
+    var editing by remember(db) { mutableStateOf<Editing?>(null) }
+    var original by remember(db) { mutableStateOf<EntryDraft?>(null) }
+    var draft by remember(db) { mutableStateOf<EntryDraft?>(null) }
+    var ask by remember(db) { mutableStateOf<Ask?>(null) }
     val group = db.group(groupId) ?: db.root
     val searching = query.isNotBlank()
     val entries = if (searching) db.search(query) else group.entries.sortedBy { it.title.lowercase() }
     val entry = entryId?.let { db.entry(it) }
+    val writable = state.isWritable
+
+    SideEffect { state.editing = editing != null }
+    // Changes saved elsewhere (another device, a sync app) are looked for every few seconds.
+    LaunchedEffect(db) {
+        while (true) {
+            delay(3000)
+            state.saver.check(paused = state.editing)
+        }
+    }
+
+    /** Leaves the editor first, asking if there are unsaved changes. */
+    fun leaving(then: () -> Unit) {
+        val d = draft
+        val o = original
+        if (editing != null && d != null && o != null && !d.sameAs(o)) {
+            ask = Ask.Discard { editing = null; draft = null; then() }
+        } else {
+            editing = null
+            draft = null
+            then()
+        }
+    }
+
+    fun startEditing(target: Editing, start: EntryDraft) {
+        editing = target
+        original = start
+        draft = start
+    }
+
+    fun saveDraft() {
+        val d = draft ?: return
+        when (val target = editing) {
+            is Editing.Entry -> db.entry(target.uuid)?.let { d.saveEdit(it, db) }
+            is Editing.New -> entryId = d.saveNew(db.group(target.group) ?: db.root, db).uuid
+            null -> return
+        }
+        editing = null
+        draft = null
+        state.commit()
+    }
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -68,7 +154,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
             OutlinedTextField(
                 value = query,
-                onValueChange = { query = it; entryId = null },
+                onValueChange = { q -> leaving { query = q; entryId = null } },
                 placeholder = { Text(stringResource(Res.string.search_all_entries)) },
                 singleLine = true,
                 trailingIcon = if (searching) {
@@ -79,14 +165,32 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             Spacer(Modifier.width(12.dp))
             TextButton(onClick = state::lock) { Text(stringResource(Res.string.lock)) }
         }
+        SaveBar(state)
         Row(Modifier.weight(1f).fillMaxWidth()) {
             Pane(stringResource(Res.string.groups), Modifier.width(240.dp)) {
-                val rows = remember(db, state.database) { flatten(db.root, 0) }
-                LazyColumn {
+                val rows = flatten(db.root, 0)
+                LazyColumn(Modifier.weight(1f)) {
                     items(rows, key = { it.first.uuid }) { (g, depth) ->
-                        ListRow(selected = !searching && g.uuid == group.uuid, onClick = { groupId = g.uuid; query = ""; entryId = null }) {
+                        ListRow(selected = !searching && g.uuid == group.uuid,
+                            onClick = { leaving { groupId = g.uuid; query = ""; entryId = null } }) {
                             Text(groupName(g, db), modifier = Modifier.padding(start = (depth * 16).dp), maxLines = 1,
                                 overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
+                if (writable && !searching) {
+                    Row(Modifier.padding(horizontal = 8.dp)) {
+                        TextButton(onClick = { ask = Ask.NewGroup(group.uuid) }) { Text(stringResource(Res.string.new_group)) }
+                        if (group !== db.root && group !== db.recycleBin) {
+                            TextButton(onClick = { ask = Ask.RenameGroup(group.uuid) }) { Text(stringResource(Res.string.rename)) }
+                            TextButton(onClick = { ask = Ask.DeleteGroup(group.uuid) }) {
+                                Text(stringResource(Res.string.delete), color = SK.colors.red)
+                            }
+                        }
+                        if (group === db.recycleBin && (group.entries.isNotEmpty() || group.groups.isNotEmpty())) {
+                            TextButton(onClick = { ask = Ask.EmptyBin }) {
+                                Text(stringResource(Res.string.empty_recycle_bin), color = SK.colors.red)
+                            }
                         }
                     }
                 }
@@ -102,11 +206,11 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         db.isInRecycleBin(group) -> Res.string.recycle_bin_is_empty
                         else -> Res.string.this_group_is_empty
                     }
-                    Text(stringResource(empty), color = SK.colors.secondaryText, modifier = Modifier.padding(16.dp))
+                    Text(stringResource(empty), color = SK.colors.secondaryText, modifier = Modifier.padding(16.dp).weight(1f))
                 } else {
-                    LazyColumn(Modifier.testTag("entries")) {
+                    LazyColumn(Modifier.weight(1f).testTag("entries")) {
                         items(entries, key = { it.uuid }) { e ->
-                            ListRow(selected = e.uuid == entryId, onClick = { entryId = e.uuid }) {
+                            ListRow(selected = e.uuid == entryId, onClick = { leaving { entryId = e.uuid } }) {
                                 Column {
                                     Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.SemiBold,
                                         maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -119,13 +223,86 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         }
                     }
                 }
+                if (writable && !searching && !db.isInRecycleBin(group)) {
+                    TextButton(onClick = { leaving { startEditing(Editing.New(group.uuid), EntryDraft.new(db)) } },
+                        modifier = Modifier.padding(horizontal = 8.dp)) { Text(stringResource(Res.string.new_entry)) }
+                }
             }
             VerticalDivider(color = SK.colors.separator)
             Box(Modifier.weight(1f).fillMaxHeight()) {
-                if (entry != null) EntryDetails(entry, state.clipboard)
+                val d = draft
+                val target = editing
+                if (target != null && d != null) {
+                    EntryEditor(
+                        heading = stringResource(if (target is Editing.New) Res.string.new_entry else Res.string.edit_entry),
+                        draft = d,
+                        onChange = { draft = it },
+                        onSave = ::saveDraft,
+                        onCancel = { leaving {} },
+                    )
+                } else if (entry != null) {
+                    Column {
+                        if (writable) {
+                            Row(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+                                TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
+                                    modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
+                                TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
+                                    Text(stringResource(Res.string.delete), color = SK.colors.red)
+                                }
+                            }
+                        }
+                        EntryDetails(entry, state.clipboard)
+                    }
+                }
             }
         }
         ClipboardBar(state.clipboard)
+    }
+
+    when (val a = ask) {
+        is Ask.DeleteEntry -> db.entry(a.uuid)?.let { e ->
+            val permanent = !db.meta.recycleBinEnabled || db.isInRecycleBin(e)
+            ConfirmDialog(
+                stringResource(Res.string.delete_entry_title, e.title.ifBlank { stringResource(Res.string.no_title) }),
+                stringResource(if (permanent) Res.string.delete_entry_permanent else Res.string.delete_entry_to_bin),
+                stringResource(Res.string.delete), destructive = true,
+                onConfirm = { db.delete(e); entryId = null; state.commit() },
+                onDismiss = { ask = null },
+            )
+        }
+        is Ask.DeleteGroup -> db.group(a.uuid)?.let { g ->
+            val permanent = !db.meta.recycleBinEnabled || db.isInRecycleBin(g)
+            ConfirmDialog(
+                stringResource(Res.string.delete_group_title, groupName(g, db)),
+                stringResource(if (permanent) Res.string.delete_group_permanent else Res.string.delete_group_to_bin),
+                stringResource(Res.string.delete), destructive = true,
+                onConfirm = { groupId = g.parent?.uuid ?: db.root.uuid; db.delete(g); entryId = null; state.commit() },
+                onDismiss = { ask = null },
+            )
+        }
+        Ask.EmptyBin -> ConfirmDialog(
+            stringResource(Res.string.empty_recycle_bin_title), stringResource(Res.string.empty_recycle_bin_text),
+            stringResource(Res.string.empty_recycle_bin), destructive = true,
+            onConfirm = { db.emptyRecycleBin(); entryId = null; state.commit() },
+            onDismiss = { ask = null },
+        )
+        is Ask.NewGroup -> NameDialog(
+            stringResource(Res.string.new_group), stringResource(Res.string.group_name), "", stringResource(Res.string.save),
+            onSave = { name -> db.group(a.parent)?.let { groupId = db.createGroup(name, it).uuid; state.commit() } },
+            onDismiss = { ask = null },
+        )
+        is Ask.RenameGroup -> db.group(a.uuid)?.let { g ->
+            NameDialog(
+                stringResource(Res.string.rename_group), stringResource(Res.string.group_name), g.name, stringResource(Res.string.save),
+                onSave = { name -> g.name = name; g.times.touch(modified = true); state.commit() },
+                onDismiss = { ask = null },
+            )
+        }
+        is Ask.Discard -> ConfirmDialog(
+            stringResource(Res.string.discard_changes_title), null, stringResource(Res.string.discard_changes), destructive = true,
+            onConfirm = a.then, onDismiss = { ask = null }, dismiss = stringResource(Res.string.keep_editing),
+        )
+        null -> {}
     }
 }
 
@@ -138,7 +315,7 @@ private fun groupName(g: KPGroup, db: Database): String =
     g.name.ifBlank { if (g === db.root) db.meta.databaseName.ifBlank { stringResource(Res.string.unnamed) } else stringResource(Res.string.unnamed) }
 
 @Composable
-private fun Pane(title: String, modifier: Modifier, content: @Composable () -> Unit) {
+private fun Pane(title: String, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
     Column(modifier.fillMaxHeight()) {
         Text(title, style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))

@@ -7,8 +7,11 @@ import io.github.soloincode.savekey.core.Kdbx
 import io.github.soloincode.savekey.core.KdbxException
 import java.io.File
 
-/** A database just opened, with the key that opened it (kept in memory to save changes later). */
-class Unlocked(val database: Database, val key: CompositeKey)
+/**
+ * A database just opened, with the key that opened it (kept in memory to save changes later) and
+ * the hash of the file as read (to notice changes saved elsewhere).
+ */
+class Unlocked(val database: Database, val key: CompositeKey, val fileHash: ByteArray = ByteArray(0))
 
 /** Why a database didn't open. The app shows [Wrong] and [Unreachable] in its own words. */
 sealed interface UnlockError {
@@ -41,7 +44,9 @@ object Unlocker {
     /** Reads the files and opens the database; the error, if it doesn't open. */
     fun open(file: File, password: String, keyFile: File?): Result<Unlocked> =
         try {
-            Result.success(open(file.readBytes(), password, keyFile?.readBytes()))
+            val data = file.readBytes()
+            val opened = open(data, password, keyFile?.readBytes())
+            Result.success(Unlocked(opened.database, opened.key, DatabaseFile.sha256(data)))
         } catch (e: Exception) {
             Result.failure(UnlockFailure(describe(e)))
         } catch (e: OutOfMemoryError) {

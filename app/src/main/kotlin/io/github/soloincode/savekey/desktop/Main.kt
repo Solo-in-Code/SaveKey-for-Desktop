@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
 import io.github.soloincode.savekey.desktop.data.AppState
+import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
 import io.github.soloincode.savekey.desktop.data.SecureClipboard
 import androidx.compose.ui.window.Window
@@ -24,7 +25,7 @@ fun main(args: Array<String>) {
 
     application {
         val scope = rememberCoroutineScope()
-        val state = remember { AppState(DatabaseStore(), SecureClipboard(scope)) }
+        val state = remember { AppState(DatabaseStore(), SecureClipboard(scope), DatabaseSaver(scope)) }
         Window(
             // Closing the window locks: the database and a copied password don't outlive it.
             onCloseRequest = { state.lock(); exitApplication() },

@@ -33,7 +33,7 @@ mv "$tmp/out/app/src/main/res/values/strings.xml" "$tmp/out/tools/localization/a
 l10n="$root/tools/localization/from-android"
 
 if [ "$mode" = check ]; then
-    if diff -r "$tmp/out/core" "$root/core" && diff -r "$tmp/out/l10n" "$l10n"; then
+    if diff -r -x build -x .gradle "$tmp/out/core" "$root/core" && diff -r "$tmp/out/l10n" "$l10n"; then
         echo "core/ and tools/localization/from-android/ are identical to SaveKey for Android at $full."
     else
         echo "They differ from SaveKey for Android at $full (see above)." >&2
