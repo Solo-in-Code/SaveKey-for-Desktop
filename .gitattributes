@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# The same bytes on every checkout (Windows included), so everyone builds the same app.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Byte-exact files: never converted.
+*.png binary
+*.ico binary
+*.icns binary
+*.jar binary
+*.kdbx binary
+*.keyx binary
