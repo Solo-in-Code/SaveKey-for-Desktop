@@ -1,0 +1,19 @@
+# Gradle and the IDE
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+
+# Packages made by tools/linux/package.sh
+/dist/
+
+# Signing keys never go in the repository
+*.jks
+*.keystore
+*.p12
+*.key.asc
+
+# macOS
+.DS_Store
