@@ -1,19 +1,27 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+
+// Each library comes from exactly one place, so its files always have the checksums in
+// gradle/verification-metadata.xml: androidx from Google's Maven, everything else from Maven
+// Central. Some files exist in both places (or on the Gradle plugin portal) with other bytes; with
+// a fallback, a moment when Maven Central does not answer would fail the check.
 pluginManagement {
-    // Plugins come from Maven Central only, not the Gradle plugin portal: every plugin this build
-    // uses is there, and the portal serves different copies of some files (plugin markers, the
-    // Compose plugin), which gradle/verification-metadata.xml would reject.
     repositories {
+        exclusiveContent {
+            forRepository { google() }
+            filter { includeGroupByRegex("androidx\\..*") }
+        }
         mavenCentral()
-        google()
     }
 }
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
+        exclusiveContent {
+            forRepository { google() }
+            filter { includeGroupByRegex("androidx\\..*") }
+        }
         mavenCentral()
-        google()
     }
 }
 
