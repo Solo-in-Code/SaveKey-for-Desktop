@@ -199,4 +199,19 @@
     <string name="gen_every_group">Bruk kvar vald gruppe</string>
     <string name="gen_also_include">Ta òg med</string>
     <string name="gen_exclude">Utelat</string>
+    <string name="open">Opne</string>
+    <string name="save_to">Lagre i …</string>
+    <string name="attachment_saved">Lagra %1$s</string>
+    <string name="attachment_not_saved">Kunne ikkje lagre %1$s</string>
+    <string name="no_app_opens_desktop">Ingen app på denne datamaskina opnar %1$s. Bruk Lagre i … i staden.</string>
+    <string name="add_attachment">Legg til vedlegg</string>
+    <string name="remove_attachment">Fjern %1$s</string>
+    <string name="attachment_unreadable">Ei fil kunne ikkje lesast.</string>
+    <string name="attachment_name_twice">Det finst to vedlegg med namnet «%1$s».</string>
+    <string name="icon">Ikon</string>
+    <string name="change_icon">Endre ikon</string>
+    <string name="custom_icons">Eigne ikon</string>
+    <string name="standard_icons">Standardikon</string>
+    <string name="add_icon_from_picture">Legg til eige ikon frå eit bilete</string>
+    <string name="image_unreadable">Biletet kunne ikkje lesast.</string>
 </resources>

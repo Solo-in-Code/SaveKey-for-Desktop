@@ -199,4 +199,19 @@
     <string name="gen_every_group">Utiliser chaque groupe choisi</string>
     <string name="gen_also_include">Inclure aussi</string>
     <string name="gen_exclude">Exclure</string>
+    <string name="open">Ouvrir</string>
+    <string name="save_to">Enregistrer dans…</string>
+    <string name="attachment_saved">%1$s enregistré</string>
+    <string name="attachment_not_saved">Impossible d'enregistrer %1$s</string>
+    <string name="no_app_opens_desktop">Aucune app de cet ordinateur n’ouvre %1$s. Utilisez plutôt « Enregistrer dans… ».</string>
+    <string name="add_attachment">Ajouter une pièce jointe</string>
+    <string name="remove_attachment">Supprimer %1$s</string>
+    <string name="attachment_unreadable">Un fichier n'a pas pu être lu.</string>
+    <string name="attachment_name_twice">Deux pièces jointes portent le nom « %1$s ».</string>
+    <string name="icon">Icône</string>
+    <string name="change_icon">Changer d'icône</string>
+    <string name="custom_icons">Icônes personnalisées</string>
+    <string name="standard_icons">Icônes standard</string>
+    <string name="add_icon_from_picture">Ajouter une icône depuis une image</string>
+    <string name="image_unreadable">Impossible de lire l'image.</string>
 </resources>

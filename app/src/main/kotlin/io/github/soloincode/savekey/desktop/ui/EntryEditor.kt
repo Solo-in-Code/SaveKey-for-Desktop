@@ -64,6 +64,24 @@ import io.github.soloincode.savekey.desktop.resources.title
 import io.github.soloincode.savekey.desktop.resources.url
 import io.github.soloincode.savekey.desktop.resources.username
 import io.github.soloincode.savekey.desktop.resources.value
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.style.TextOverflow
+import io.github.soloincode.savekey.desktop.resources.add_attachment
+import io.github.soloincode.savekey.desktop.resources.add_icon_from_picture
+import io.github.soloincode.savekey.desktop.resources.attachment_name_twice
+import io.github.soloincode.savekey.desktop.resources.attachment_unreadable
+import io.github.soloincode.savekey.desktop.resources.attachments
+import io.github.soloincode.savekey.desktop.resources.ok
+import io.github.soloincode.savekey.desktop.resources.remove_attachment
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -84,8 +102,14 @@ fun EntryEditor(
     var showPassword by remember { mutableStateOf(showByDefault) }
     var generating by remember { mutableStateOf(false) }
     var settingUpOtp by remember { mutableStateOf(false) }
+    var pickingIcon by remember { mutableStateOf(false) }
+    var unreadable by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
+    val db = state.database
     val problem = draft.problem()
     val pictureTitle = stringResource(Res.string.otp_choose_picture)
+    val addTitle = stringResource(Res.string.add_attachment)
+    val iconPictureTitle = stringResource(Res.string.add_icon_from_picture)
     // The title with Cancel and Save stays in place; the fields scroll under it.
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -94,7 +118,15 @@ fun EntryEditor(
             Button(onClick = onSave, enabled = problem == null, modifier = Modifier.testTag("save")) { Text(stringResource(Res.string.save)) }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
-            Field(stringResource(Res.string.title), draft.title, "edit title") { onChange(draft.copy(title = it)) }
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.clip(RoundedCornerShape(10.dp)).clickable { pickingIcon = true }.padding(4.dp).testTag("change icon")) {
+                    KeePassIcon(draft.iconID, db?.meta?.customIcon(draft.customIconUUID), size = 44.dp)
+                }
+                Spacer(Modifier.width(12.dp))
+                Box(Modifier.weight(1f)) {
+                    Field(stringResource(Res.string.title), draft.title, "edit title") { onChange(draft.copy(title = it)) }
+                }
+            }
             Field(stringResource(Res.string.username), draft.userName, "edit username") { onChange(draft.copy(userName = it)) }
             OutlinedTextField(
                 draft.password, { onChange(draft.copy(password = it)) },
@@ -162,11 +194,37 @@ fun EntryEditor(
                         EntryDraft.Problem.FieldWithoutName -> stringResource(Res.string.field_needs_name)
                         is EntryDraft.Problem.ReservedName -> stringResource(Res.string.field_name_reserved, it.name)
                         is EntryDraft.Problem.DuplicateName -> stringResource(Res.string.field_name_twice, it.name)
-                        is EntryDraft.Problem.DuplicateAttachment -> stringResource(Res.string.field_name_twice, it.name)
+                        is EntryDraft.Problem.DuplicateAttachment -> stringResource(Res.string.attachment_name_twice, it.name)
                     },
                     color = SK.colors.red,
                 )
             }
+
+            Text(stringResource(Res.string.attachments), style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
+                modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+            draft.attachments.forEach { a ->
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                        Text(a.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(fileSize(a.data.size.toLong()), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                    }
+                    TextButton(onClick = { onChange(draft.copy(attachments = draft.attachments.filter { it !== a })) }) {
+                        Text(stringResource(Res.string.remove_attachment, a.name), color = SK.colors.red)
+                    }
+                }
+            }
+            TextButton(onClick = {
+                val files = chooseFiles(addTitle)
+                if (files.isEmpty()) return@TextButton
+                scope.launch {
+                    var d = draft
+                    for (f in files) {
+                        val data = withContext(Dispatchers.IO) { runCatching { f.readBytes() }.getOrNull() }
+                        if (data == null) unreadable = true else d = d.withAttachment(f.name, data)
+                    }
+                    onChange(d)
+                }
+            }, modifier = Modifier.testTag("add attachment")) { Text(addTitle) }
 
             OutlinedTextField(draft.notes, { onChange(draft.copy(notes = it)) }, label = { Text(stringResource(Res.string.notes)) },
                 minLines = 4, modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag("edit notes"))
@@ -178,6 +236,20 @@ fun EntryEditor(
             showPassword = true
             generating = false
         }
+    }
+    if (pickingIcon && db != null) {
+        IconPickerDialog(db, draft.iconID, draft.customIconUUID, choosePicture = { chooseFile(iconPictureTitle) },
+            onDismiss = { pickingIcon = false }) { id, custom ->
+            onChange(draft.copy(iconID = id, customIconUUID = custom))
+            pickingIcon = false
+        }
+    }
+    if (unreadable) {
+        AlertDialog(
+            onDismissRequest = { unreadable = false },
+            text = { Text(stringResource(Res.string.attachment_unreadable)) },
+            confirmButton = { TextButton(onClick = { unreadable = false }) { Text(stringResource(Res.string.ok)) } },
+        )
     }
     if (settingUpOtp) {
         OtpSetupDialog(

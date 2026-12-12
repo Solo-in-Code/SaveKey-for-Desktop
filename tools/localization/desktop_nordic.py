@@ -16,3 +16,7 @@ N("lock_in_background_footer",
   "SaveKey er i bakgrunnen når ingen av vindauga er det aktive.")
 N("same_as_computer", "Samme som datamaskinen", "Same som datamaskina")
 N("language_footer_desktop", "Endrer bare språket i SaveKey.", "Endrar berre språket i SaveKey.")
+N("no_app_opens_desktop",
+  "Ingen app på denne datamaskinen åpner %1$s. Bruk Lagre i … i stedet.",
+  "Ingen app på denne datamaskina opnar %1$s. Bruk Lagre i … i staden.")
+N("add_icon_from_picture", "Legg til eget ikon fra et bilde", "Legg til eige ikon frå eit bilete")

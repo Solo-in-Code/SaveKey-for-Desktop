@@ -10,6 +10,7 @@ import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
 import io.github.soloincode.savekey.desktop.data.SecureClipboard
+import io.github.soloincode.savekey.desktop.data.TemporaryFiles
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
@@ -27,6 +28,8 @@ fun main(args: Array<String>) {
         "--self-test" in args -> exitProcess(if (SelfTest.run(::println)) 0 else 1)
     }
 
+    // Attachments left from a run that didn't end normally.
+    TemporaryFiles.clear()
     application {
         val scope = rememberCoroutineScope()
         val state = remember { AppState(DatabaseStore(), SecureClipboard(scope), DatabaseSaver(scope), AppSettings(), scope) }

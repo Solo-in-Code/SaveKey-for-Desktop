@@ -44,6 +44,9 @@ import java.time.Instant
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.performTextReplacement
+import io.github.soloincode.savekey.core.Attachment
+import io.github.soloincode.savekey.desktop.data.TemporaryFiles
+import androidx.compose.ui.test.performScrollTo
 import java.util.Locale
 import java.util.concurrent.Executors
 
@@ -54,7 +57,10 @@ class AppUiTest {
     private val original = Locale.getDefault()
 
     @Before
-    fun english() = Locale.setDefault(Locale.ENGLISH)
+    fun english() {
+        Locale.setDefault(Locale.ENGLISH)
+        TemporaryFiles.override = File(tmp.root, "attachments")
+    }
 
     /** Stands in for the window's thread, which the saver and the clipboard work on. */
     private val windowThread = Executors.newSingleThreadExecutor().asCoroutineDispatcher()
@@ -63,6 +69,7 @@ class AppUiTest {
     fun restore() {
         Locale.setDefault(original)
         windowThread.close()
+        TemporaryFiles.override = null
     }
 
     /** A small database that opens quickly (Argon2id with 1 MiB). */
@@ -239,6 +246,42 @@ class AppUiTest {
         onNodeWithTag("confirm").performClick()
         saved(state)
         onNodeWithText("Banking and cards").assertExists()
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun iconsAndAttachments() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        val file = database { db ->
+            db.createEntry(db.root).apply {
+                title = "Passport"
+                attachments.add(Attachment("scan.pdf", ByteArray(12_400) { 1 }))
+                attachments.add(Attachment("photo.jpg", ByteArray(800) { 2 }))
+            }
+        }
+        store.add(file)!!
+        val state = state(store)
+        setContent { App(state) }
+        unlock(state)
+
+        onNodeWithText("Passport").performClick()
+        onNodeWithText("scan.pdf").assertExists()
+        onNodeWithText("12.4 KB").assertExists()
+        onNodeWithText("800 B").assertExists()
+
+        // A standard icon chosen, and one attachment removed.
+        onNodeWithTag("edit entry").performClick()
+        onNodeWithTag("change icon").performClick()
+        onNodeWithTag("icon 19").performClick()
+        onNodeWithText("Remove photo.jpg").performScrollTo().performClick()
+        onNodeWithTag("save").performClick()
+        saved(state)
+
+        val entry = reopen(file).root.entries.single { it.title == "Passport" }
+        assertEquals(19, entry.iconID)
+        assertEquals(listOf("scan.pdf"), entry.attachments.map { it.name })
+        assertEquals(12_400, entry.attachments.single().data.size)
+        onNodeWithText("photo.jpg").assertDoesNotExist()
         onNodeWithText("Lock").performClick()
     }
 

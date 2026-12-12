@@ -13,6 +13,7 @@ import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
 import io.github.soloincode.savekey.desktop.data.Screen
 import io.github.soloincode.savekey.desktop.data.SecureClipboard
+import io.github.soloincode.savekey.desktop.data.TemporaryFiles
 import io.github.soloincode.savekey.desktop.data.Unlocker
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
@@ -34,7 +35,15 @@ class AppStateTest {
     private val clipboard = FakeClipboard()
 
     @After
-    fun close() = thread.shutdownNow().let { }
+    fun close() {
+        thread.shutdownNow()
+        TemporaryFiles.override = null
+    }
+
+    @org.junit.Before
+    fun privateTemporaryFiles() {
+        TemporaryFiles.override = java.io.File(tmp.root, "attachments")
+    }
 
     private fun <T> onWindow(block: () -> T): T = thread.submit(block).get()
 
@@ -95,6 +104,14 @@ class AppStateTest {
         assertEquals("m4il", clipboard.get())
         onWindow { state.quit() }
         assertEquals("quitting always clears it", "", clipboard.get())
+    }
+
+    @Test
+    fun lockingRemovesOpenedAttachments() {
+        val state = opened()
+        val file = TemporaryFiles.write("scan.pdf", byteArrayOf(1))
+        onWindow { state.lock() }
+        assertEquals(false, file.exists())
     }
 
     @Test

@@ -199,4 +199,19 @@
     <string name="gen_every_group">Usar todos los grupos elegidos</string>
     <string name="gen_also_include">Incluir también</string>
     <string name="gen_exclude">Excluir</string>
+    <string name="open">Abrir</string>
+    <string name="save_to">Guardar en…</string>
+    <string name="attachment_saved">%1$s guardado</string>
+    <string name="attachment_not_saved">No se pudo guardar %1$s</string>
+    <string name="no_app_opens_desktop">Ninguna app de este ordenador abre %1$s. Usa «Guardar en…».</string>
+    <string name="add_attachment">Añadir adjunto</string>
+    <string name="remove_attachment">Quitar %1$s</string>
+    <string name="attachment_unreadable">No se pudo leer un archivo.</string>
+    <string name="attachment_name_twice">Hay dos adjuntos llamados «%1$s».</string>
+    <string name="icon">Icono</string>
+    <string name="change_icon">Cambiar icono</string>
+    <string name="custom_icons">Iconos personalizados</string>
+    <string name="standard_icons">Iconos estándar</string>
+    <string name="add_icon_from_picture">Añadir icono personalizado desde una imagen</string>
+    <string name="image_unreadable">No se pudo leer la imagen.</string>
 </resources>
