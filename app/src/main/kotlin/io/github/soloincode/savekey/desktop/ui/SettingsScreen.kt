@@ -173,66 +173,6 @@ private fun duration(seconds: Int): String = when {
     else -> stringResource(Res.string.duration_hours, seconds / 3600)
 }
 
-/** A titled group of rows on a rounded card, as in the iPhone's Settings. */
-@Composable
-private fun Section(title: String, rows: @Composable ColumnScope.() -> Unit) {
-    Text(title, style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
-        modifier = Modifier.padding(start = 16.dp, top = 24.dp, bottom = 6.dp))
-    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(SK.colors.row), content = rows)
-}
-
-@Composable
-private fun Footer(text: String) {
-    Text(text, style = MaterialTheme.typography.bodySmall, color = SK.colors.secondaryText,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 6.dp))
-}
-
-@Composable
-private fun Line(onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 48.dp)
-            .let { if (onClick != null) it.clickable(onClick = onClick) else it }
-            .padding(horizontal = 16.dp, vertical = 4.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) { content() }
-}
-
-@Composable
-private fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Line(onClick = { onChange(!checked) }, modifier = Modifier.testTag(label)) {
-        Text(label, modifier = Modifier.weight(1f))
-        Switch(checked, onCheckedChange = onChange)
-    }
-}
-
-/** The current choice; clicking opens the list of choices (like an iOS menu picker). */
-@Composable
-private fun <T> Picker(label: String, tag: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
-    var open by remember { mutableStateOf(false) }
-    Box {
-        Line(onClick = { open = true }, modifier = Modifier.testTag(tag)) {
-            Text(label, modifier = Modifier.weight(1f))
-            Text(options.firstOrNull { it.first == selected }?.second.orEmpty(), color = SK.colors.secondaryText)
-            Text("  ▾", color = SK.colors.secondaryText)
-        }
-        // Anchored at the row's bottom right, so the choices open under the current one.
-        Box(Modifier.align(Alignment.BottomEnd)) {
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                for ((value, text) in options) {
-                    DropdownMenuItem(
-                        text = { Text(text) },
-                        leadingIcon = { Text(if (value == selected) "✓" else "", modifier = Modifier.width(16.dp)) },
-                        onClick = {
-                            open = false
-                            onSelect(value)
-                        },
-                    )
-                }
-            }
-        }
-    }
-}
-
 @Composable
 private fun Link(label: String, url: String) {
     Line(onClick = { openInBrowser(url) }) {
