@@ -5,7 +5,9 @@
 name: Reproducible build
 
 on:
+  # Branches are checked by their pull request; pushes only on main, so a change runs once.
   push:
+    branches: [main]
   pull_request:
 
 permissions:
@@ -48,6 +50,19 @@ jobs:
           sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
           echo "SAVEKEY_RUNTIME_JDK=${{ steps.runtime.outputs.path }}" >> "$GITHUB_ENV"
 
+      # Downloaded dependencies and the Gradle distribution only, so Maven Central's rate limits
+      # rarely matter. Every file is still checked against gradle/verification-metadata.xml, and
+      # the key changes with it. Gradle's processed files and build caches are not kept.
+      - name: Keep downloaded dependencies between runs
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+
       - name: Build and package
         run: |
           dir="${{ matrix.dir }}"
@@ -60,6 +75,10 @@ jobs:
           sh tools/linux/package.sh x86_64
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp dist/SaveKey-linux-x86_64.tar.gz dist/SaveKey-linux-x86_64.tar.gz.sha256 "$GITHUB_WORKSPACE/out/"
+
+      - name: If a download failed, what Maven Central answers now
+        if: failure()
+        run: sh tools/ci/maven-central-status.sh
 
       - uses: actions/upload-artifact@v7
         with:
