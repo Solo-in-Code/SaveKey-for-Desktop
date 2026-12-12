@@ -54,7 +54,7 @@ Android code and the Desktop code. It moves to the SaveKey for iPhone repository
 | | Attachments in a protected temporary folder wiped on lock | ✅ | ✅ | ✅ (also on quit and start) |
 | Screen protection | Block screenshots, screen recording, AI screen readers | ✅ | ✅ | ➖ Linux has no way to do it |
 | Desktop | Keyboard shortcuts (KeePassXC style) | ➖ | ➖ | ⭐ |
-| Releases | Published release | ✅ v1.0.0, v1.1.0 | ❌ | ❌ (1.0.0 planned) |
+| Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0 (v1.1.0 next) | ❌ (1.0.0 planned) |
 
 InLines is the family's sync tool, not a password manager, so it has no column here: the SaveKey
 apps open the `.kdbx` files it keeps in step (and InLines is not finished yet).
