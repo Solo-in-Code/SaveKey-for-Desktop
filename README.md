@@ -1,10 +1,13 @@
 # SaveKey for Desktop
 
 A KeePass (KDBX) password manager for Linux, Windows and macOS. It joins
-[SaveKey for Android](https://github.com/Solo-in-Code/SaveKey-for-Android) and SaveKey for iPhone,
-and opens the same database on every device.
+[SaveKey for iPhone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) and
+[SaveKey for Android](https://github.com/Solo-in-Code/SaveKey-for-Android), and opens the same
+database on every device; [InLines](https://github.com/Solo-in-Code/InLines) can keep that database
+in step between your own devices.
 
-Work in progress: nothing is released yet.
+Work in progress: nothing is released yet. [FEATURES.md](FEATURES.md) shows what each SaveKey app
+has, with SaveKey for iPhone as the reference.
 
 - **Engine:** the KeePass engine of SaveKey for Android (`core/`, plain Kotlin), copied unchanged.
 - **App:** Kotlin and Compose for Desktop, with its own Java runtime inside.
