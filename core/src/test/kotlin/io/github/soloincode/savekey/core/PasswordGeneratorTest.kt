@@ -16,8 +16,13 @@ class PasswordGeneratorTest {
             assertTrue(p.any { it.isUpperCase() } && p.any { it.isLowerCase() } && p.any { it.isDigit() })
             assertTrue(p.all { it.isLetterOrDigit() })
         }
-        val phrase = PasswordGenerator.generatePassphrase(PassphraseOptions(wordCount = 6))
-        assertEquals(6, phrase.split("-").size)
+        // Counted with a space between words: four words in the list have a hyphen of their own
+        // (see hyphenatedWords), so splitting a "-" passphrase would sometimes count one word as two.
+        assertEquals("-", PassphraseOptions().separator)
+        repeat(500) {
+            val phrase = PasswordGenerator.generatePassphrase(PassphraseOptions(wordCount = 6, separator = " "))
+            assertEquals(6, phrase.split(" ").size)
+        }
         assertEquals(7776, PasswordGenerator.wordList.size)
         assertEquals(PasswordStrength.WEAK, PasswordStrength.of(PasswordStrength.estimateBits("password")))
         assertEquals(PasswordStrength.VERY_STRONG, PasswordStrength.of(PasswordStrength.estimateBits(PasswordGenerator.generate(PasswordOptions()))))
@@ -45,5 +50,12 @@ class PasswordGeneratorTest {
         assertEquals(4, words.size)
         assertTrue(words.all { it == it.uppercase() && it.lowercase() in PasswordGenerator.wordList })
         assertEquals(5 * 12.925, PasswordGenerator.entropy(PassphraseOptions(appendDigit = false)), 0.01)
+    }
+
+    /** The EFF list's own hyphenated words. Each is still one word, so the entropy is unchanged. */
+    @Test
+    fun hyphenatedWords() {
+        assertEquals(listOf("drop-down", "felt-tip", "t-shirt", "yo-yo"), PasswordGenerator.wordList.filter { '-' in it })
+        assertTrue(PasswordGenerator.wordList.none { it.any(Char::isWhitespace) })
     }
 }
