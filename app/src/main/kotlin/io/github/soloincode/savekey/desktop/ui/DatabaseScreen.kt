@@ -74,6 +74,16 @@ import io.github.soloincode.savekey.desktop.resources.this_group_is_empty
 import io.github.soloincode.savekey.desktop.resources.unnamed
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import io.github.soloincode.savekey.core.KPEntry
+import io.github.soloincode.savekey.core.OTPConfig
+import io.github.soloincode.savekey.desktop.resources.generator
+import io.github.soloincode.savekey.desktop.resources.one_time_code
+import io.github.soloincode.savekey.desktop.resources.password
+import io.github.soloincode.savekey.desktop.resources.username
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -108,6 +118,12 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     val entries = if (searching) db.search(query) else state.settings.sort(group.entries)
     val entry = entryId?.let { db.entry(it) }
     val writable = state.isWritable
+
+    var generating by remember { mutableStateOf(false) }
+    val search = remember { FocusRequester() }
+    val passwordLabel = stringResource(Res.string.password)
+    val usernameLabel = stringResource(Res.string.username)
+    val otpLabel = stringResource(Res.string.one_time_code)
 
     SideEffect { state.editing = editing != null }
     // Changes saved elsewhere (another device, a sync app) are looked for every few seconds.
@@ -149,6 +165,47 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         state.commit()
     }
 
+    /** HOTP: the next code; the counter is saved, keeping the previous version in the history, as on iPhone. */
+    fun advanceOtp(e: KPEntry) {
+        val otp = OTPConfig.from(e) ?: return
+        e.backupToHistory(db.meta.historyMaxItems, db.meta.historyMaxSize)
+        otp.advanced().applyTo(e)
+        e.times.touch(modified = true)
+        state.commit()
+    }
+
+    fun shortcut(s: Shortcut): Boolean {
+        val e = entry
+        if (ask != null || generating) return false
+        if (editing != null) {
+            when (s) {
+                Shortcut.Escape -> leaving {}
+                Shortcut.Lock -> state.lock()
+                else -> return false
+            }
+            return true
+        }
+        when (s) {
+            Shortcut.Search -> search.requestFocus()
+            Shortcut.Escape -> if (searching) query = "" else return false
+            Shortcut.Lock -> state.lock()
+            Shortcut.Generator -> generating = true
+            Shortcut.NewEntry -> if (writable && !searching && !db.isInRecycleBin(group)) startEditing(Editing.New(group.uuid), EntryDraft.new(db)) else return false
+            Shortcut.EditEntry -> if (writable && e != null) startEditing(Editing.Entry(e.uuid), EntryDraft.of(e)) else return false
+            Shortcut.CopyUsername -> if (e != null && e.userName.isNotEmpty()) state.clipboard.copy(e.userName, usernameLabel) else return false
+            Shortcut.CopyPassword -> if (e != null && e.password.isNotEmpty()) state.clipboard.copy(e.password, passwordLabel) else return false
+            Shortcut.CopyOtp -> OTPConfig.from(e ?: return false)?.let { state.clipboard.copy(it.code(), otpLabel) } ?: return false
+            Shortcut.OpenUrl -> if (e != null && e.url.isNotEmpty()) openInBrowser(e.url) else return false
+        }
+        return true
+    }
+    // Registered once; always calls the latest handler, which sees the screen as it is now.
+    val handler = rememberUpdatedState<(Shortcut) -> Boolean> { shortcut(it) }
+    DisposableEffect(state) {
+        state.shortcuts = { ev -> shortcutOf(ev)?.let { handler.value(it) } ?: false }
+        onDispose { state.shortcuts = null }
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(db.meta.databaseName.ifBlank { ref.displayName }, style = MaterialTheme.typography.titleLarge,
@@ -161,9 +218,10 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 trailingIcon = if (searching) {
                     { TextButton(onClick = { query = "" }) { Text(stringResource(Res.string.clear_search)) } }
                 } else null,
-                modifier = Modifier.width(360.dp).testTag("search"),
+                modifier = Modifier.width(360.dp).focusRequester(search).testTag("search"),
             )
             Spacer(Modifier.width(12.dp))
+            TextButton(onClick = { generating = true }) { Text(stringResource(Res.string.generator)) }
             TextButton(onClick = { leaving { state.showingSettings = true } }) { Text(stringResource(Res.string.settings)) }
             TextButton(onClick = { state.lock() }) { Text(stringResource(Res.string.lock)) }
         }
@@ -236,6 +294,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 val target = editing
                 if (target != null && d != null) {
                     EntryEditor(
+                        state = state,
                         showByDefault = state.settings.showPasswordsByDefault,
                         heading = stringResource(if (target is Editing.New) Res.string.new_entry else Res.string.edit_entry),
                         draft = d,
@@ -254,13 +313,16 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                 }
                             }
                         }
-                        EntryDetails(entry, state.clipboard, state.settings.showPasswordsByDefault)
+                        EntryDetails(entry, state.changes, state.clipboard, state.settings.showPasswordsByDefault,
+                            onAdvanceOtp = if (writable) ({ advanceOtp(entry) }) else null)
                     }
                 }
             }
         }
         ClipboardBar(state.clipboard)
     }
+
+    if (generating) GeneratorDialog(state.settings.generator, state.clipboard, onDismiss = { generating = false })
 
     when (val a = ask) {
         is Ask.DeleteEntry -> db.entry(a.uuid)?.let { e ->

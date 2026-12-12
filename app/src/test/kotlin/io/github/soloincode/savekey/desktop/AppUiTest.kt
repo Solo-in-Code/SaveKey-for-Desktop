@@ -35,6 +35,15 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsNodeInteraction
+import io.github.soloincode.savekey.core.Base32
+import io.github.soloincode.savekey.core.OTPConfig
+import java.time.Instant
+import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.performTextReplacement
 import java.util.Locale
 import java.util.concurrent.Executors
 
@@ -57,12 +66,13 @@ class AppUiTest {
     }
 
     /** A small database that opens quickly (Argon2id with 1 MiB). */
-    private fun database(): File {
+    private fun database(more: (Database) -> Unit = {}): File {
         val fast = DatabaseSettings(kdf = KdfParameters.Argon2(Argon2Variant.ID, ByteArray(32) { 7 }, 1, 1L shl 20, 1))
         val db = Database.create("Home", fast)
         val banking = db.root.groups.first { it.name == "Banking" }
         db.createEntry(banking).apply { title = "Bank"; userName = "alice"; password = "correct horse" }
         db.createEntry(db.root).apply { title = "Mail"; userName = "alice@example.org"; password = "m4il" }
+        more(db)
         return tmp.newFile("Home.kdbx").apply { writeBytes(Kdbx.save(db, CompositeKey.of("secret", null))) }
     }
 
@@ -101,6 +111,7 @@ class AppUiTest {
         onNodeWithTag("edit username").performTextClearance()
         onNodeWithTag("edit username").performTextInput("bob")
         onNodeWithTag("generate").performClick()
+        onNodeWithTag("use").performClick()
         onNodeWithTag("save").performClick()
         saved(state)
         val phone = reopen(file).root.entries.single { it.title == "Phone" }
@@ -152,6 +163,106 @@ class AppUiTest {
         unlock(state)
         onNodeWithText("Mail").performClick()
         onNodeWithText("m4il").assertExists()
+        onNodeWithText("Lock").performClick()
+    }
+
+    private fun SemanticsNodeInteraction.text() = fetchSemanticsNode().config[SemanticsProperties.Text].joinToString("")
+    private fun SemanticsNodeInteraction.typed() = fetchSemanticsNode().config[SemanticsProperties.EditableText].text
+
+    @Test
+    fun generatorOneTimePasswordAndShortcuts() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        val file = database()
+        store.add(file)!!
+        val fake = FakeClipboard()
+        val state = state(store, fake)
+        setContent { App(state) }
+        unlock(state)
+
+        // A new entry with a generated password.
+        onNodeWithText("New entry").performClick()
+        onNodeWithTag("edit title").performTextInput("GitHub")
+        onNodeWithTag("edit username").performTextClearance()
+        onNodeWithTag("edit username").performTextInput("alice")
+        onNodeWithTag("generate").performClick()
+        onNodeWithTag("regenerate").performClick()
+        val generated = onNodeWithTag("generated").text()
+        onNodeWithTag("use").performClick()
+
+        // A one-time password from an otpauth:// link pasted into the secret box.
+        onNodeWithTag("otp set up").performClick()
+        onNodeWithTag("otp secret").performTextInput("otpauth://totp/GitHub:alice?secret=JBSWY3DPEHPK3PXP&issuer=GitHub")
+        assertEquals("GitHub", onNodeWithTag("otp issuer").typed())
+        onNodeWithTag("otp save").performClick()
+        onNodeWithTag("save").performClick()
+        saved(state)
+
+        val entry = reopen(file).root.entries.single { it.title == "GitHub" }
+        assertEquals(generated, entry.password)
+        assertEquals(20, generated.length)
+        val otp = OTPConfig.from(entry)!!
+        assertEquals("GitHub", otp.issuer)
+        val codes = setOf(otp.code(), otp.code(Instant.now().minusSeconds(30)))
+        assertTrue(onNodeWithTag("otp code", useUnmergedTree = true).text().replace(" ", "") in codes)
+
+        // Shortcuts copy what the selected entry holds.
+        assertTrue(state.shortcuts!!(press(Key.B)))
+        assertEquals("alice", fake.get())
+        assertTrue(state.shortcuts!!(press(Key.C)))
+        assertEquals(generated, fake.get())
+        assertTrue(state.shortcuts!!(press(Key.T)))
+        assertTrue(fake.get() in codes + otp.code())
+        assertTrue(state.shortcuts!!(press(Key.L)))
+        waitUntil(timeoutMillis = 5000) { state.screen == Screen.Databases }
+    }
+
+    @Test
+    fun changesShowEverywhere() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        store.add(database())!!
+        val state = state(store)
+        setContent { App(state) }
+        unlock(state)
+
+        // A retitled entry: in the list and in its details.
+        onNodeWithText("Mail").performClick()
+        onNodeWithTag("edit entry").performClick()
+        onNodeWithTag("edit title").performTextReplacement("Mail (work)")
+        onNodeWithTag("save").performClick()
+        saved(state)
+        onAllNodesWithText("Mail (work)").assertCountEquals(2)
+
+        // A renamed group, in the groups list.
+        onNodeWithText("Banking").performClick()
+        onNodeWithText("Rename").performClick()
+        onNodeWithTag("name").performTextReplacement("Banking and cards")
+        onNodeWithTag("confirm").performClick()
+        saved(state)
+        onNodeWithText("Banking and cards").assertExists()
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun hotpNextSavesTheCounter() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        val file = database { db ->
+            val e = db.createEntry(db.root).apply { title = "Bank token" }
+            OTPConfig(Base32.decode("JBSWY3DPEHPK3PXP")!!, kind = OTPConfig.Kind.Hotp(0)).applyTo(e)
+        }
+        store.add(file)!!
+        val state = state(store)
+        setContent { App(state) }
+        unlock(state)
+        onNodeWithText("Bank token").performClick()
+        val first = onNodeWithTag("otp code", useUnmergedTree = true).text()
+        onNodeWithTag("otp next").performClick()
+        saved(state)
+
+        val entry = reopen(file).root.entries.single { it.title == "Bank token" }
+        assertEquals(OTPConfig.Kind.Hotp(1), OTPConfig.from(entry)!!.kind)
+        assertEquals("the version before is in the history", 1, entry.history.size)
+        waitForIdle()
+        assertTrue(first != onNodeWithTag("otp code", useUnmergedTree = true).text())
         onNodeWithText("Lock").performClick()
     }
 

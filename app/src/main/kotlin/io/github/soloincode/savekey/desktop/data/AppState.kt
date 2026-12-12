@@ -32,6 +32,9 @@ class AppState(
 ) {
     var screen by mutableStateOf<Screen>(Screen.Databases)
 
+    /** The open database's keyboard shortcuts; the window passes it keys no field used. */
+    var shortcuts: ((androidx.compose.ui.input.key.KeyEvent) -> Boolean)? = null
+
     /** Settings are shown over the current screen, which stays as it was. */
     var showingSettings by mutableStateOf(false)
 

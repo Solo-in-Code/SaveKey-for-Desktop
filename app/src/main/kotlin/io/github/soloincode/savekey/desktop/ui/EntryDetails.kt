@@ -30,6 +30,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.soloincode.savekey.core.KPEntry
+import io.github.soloincode.savekey.core.OTPConfig
 import io.github.soloincode.savekey.desktop.data.SecureClipboard
 import io.github.soloincode.savekey.desktop.resources.Res
 import io.github.soloincode.savekey.desktop.resources.copy_named
@@ -42,6 +43,7 @@ import io.github.soloincode.savekey.desktop.resources.hide_named
 import io.github.soloincode.savekey.desktop.resources.modified
 import io.github.soloincode.savekey.desktop.resources.no_title
 import io.github.soloincode.savekey.desktop.resources.notes
+import io.github.soloincode.savekey.desktop.resources.one_time_code
 import io.github.soloincode.savekey.desktop.resources.open_in_browser
 import io.github.soloincode.savekey.desktop.resources.password
 import io.github.soloincode.savekey.desktop.resources.show_named
@@ -54,9 +56,20 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
 
-/** One entry, read-only for now: its fields, with copy and show buttons, notes and dates. */
+/**
+ * One entry: its fields, with copy and show buttons, the one-time code, notes and dates.
+ * [version] is AppState.changes: an edited entry is the same object, so without it Compose would
+ * keep showing what it drew before. It must be used (here, to read the OTP settings again):
+ * Compose ignores unused parameters when deciding whether to redraw.
+ */
 @Composable
-fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard, showByDefault: Boolean = false) {
+fun EntryDetails(
+    entry: KPEntry,
+    version: Int,
+    clipboard: SecureClipboard,
+    showByDefault: Boolean = false,
+    onAdvanceOtp: (() -> Unit)? = null,
+) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
         Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold)
@@ -75,7 +88,13 @@ fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard, showByDefault: Bool
                 if (i < rows.lastIndex) HorizontalDivider(color = SK.colors.separator)
             }
         }
-        val custom = entry.customFields
+        val otpConfig = remember(entry, version) { OTPConfig.from(entry) }
+        otpConfig?.let { otp ->
+            val label = stringResource(Res.string.one_time_code)
+            Heading(label)
+            Section { OtpCode(otp, onCopy = { clipboard.copy(it, label) }, onAdvance = onAdvanceOtp) }
+        }
+        val custom = entry.customFields.filter { !OTPConfig.isOtpField(it.key) }
         if (custom.isNotEmpty()) {
             Heading(stringResource(Res.string.fields))
             Section {

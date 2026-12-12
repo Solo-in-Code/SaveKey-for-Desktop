@@ -31,9 +31,17 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import io.github.soloincode.savekey.core.EntryDraft
-import io.github.soloincode.savekey.core.PasswordGenerator
-import io.github.soloincode.savekey.core.PasswordOptions
+import io.github.soloincode.savekey.core.OTPConfig
+import io.github.soloincode.savekey.desktop.data.AppState
+import io.github.soloincode.savekey.desktop.data.SystemClipboard
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.otp_choose_picture
+import io.github.soloincode.savekey.desktop.resources.otp_summary_totp
+import io.github.soloincode.savekey.desktop.resources.otp_summary_hotp
+import io.github.soloincode.savekey.desktop.resources.otp_remove
+import io.github.soloincode.savekey.desktop.resources.otp_set_up
+import io.github.soloincode.savekey.desktop.resources.one_time_password
+import io.github.soloincode.savekey.desktop.resources.edit
 import io.github.soloincode.savekey.desktop.resources.add_field
 import io.github.soloincode.savekey.desktop.resources.cancel
 import io.github.soloincode.savekey.desktop.resources.custom_fields
@@ -65,6 +73,7 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun EntryEditor(
+    state: AppState,
     showByDefault: Boolean,
     heading: String,
     draft: EntryDraft,
@@ -73,77 +82,126 @@ fun EntryEditor(
     onCancel: () -> Unit,
 ) {
     var showPassword by remember { mutableStateOf(showByDefault) }
+    var generating by remember { mutableStateOf(false) }
+    var settingUpOtp by remember { mutableStateOf(false) }
     val problem = draft.problem()
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+    val pictureTitle = stringResource(Res.string.otp_choose_picture)
+    // The title with Cancel and Save stays in place; the fields scroll under it.
+    Column(Modifier.fillMaxSize()) {
+        Row(Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(heading, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
             Button(onClick = onSave, enabled = problem == null, modifier = Modifier.testTag("save")) { Text(stringResource(Res.string.save)) }
         }
-        Spacer(Modifier.height(16.dp))
-        Field(stringResource(Res.string.title), draft.title, "edit title") { onChange(draft.copy(title = it)) }
-        Field(stringResource(Res.string.username), draft.userName, "edit username") { onChange(draft.copy(userName = it)) }
-        OutlinedTextField(
-            draft.password, { onChange(draft.copy(password = it)) },
-            label = { Text(stringResource(Res.string.password)) }, singleLine = true,
-            visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
-            textStyle = TextStyle(fontFamily = if (showPassword) FontFamily.Monospace else FontFamily.Default),
-            trailingIcon = {
-                TextButton(onClick = { showPassword = !showPassword }) {
-                    Text(stringResource(if (showPassword) Res.string.hide else Res.string.show))
-                }
-            },
-            modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("edit password"),
-        )
-        TextButton(onClick = { onChange(draft.copy(password = PasswordGenerator.generate(PasswordOptions()))); showPassword = true },
-            modifier = Modifier.testTag("generate")) {
-            Text(stringResource(Res.string.generate_password))
-        }
-        Field(stringResource(Res.string.url), draft.url, "edit url") { onChange(draft.copy(url = it)) }
-        OutlinedTextField(draft.tags, { onChange(draft.copy(tags = it)) }, label = { Text(stringResource(Res.string.tags)) },
-            placeholder = { Text(stringResource(Res.string.tags_placeholder)) }, singleLine = true,
-            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
-
-        Text(stringResource(Res.string.custom_fields), style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
-            modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
-        draft.fields.forEach { f ->
-            fun update(changed: EntryDraft.Field) = onChange(draft.copy(fields = draft.fields.map { if (it.id == f.id) changed else it }))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
-                OutlinedTextField(f.key, { update(f.copy(key = it)) }, label = { Text(stringResource(Res.string.field_name)) },
-                    singleLine = true, modifier = Modifier.weight(1f))
-                OutlinedTextField(f.value, { update(f.copy(value = it)) }, label = { Text(stringResource(Res.string.value)) },
-                    singleLine = true, modifier = Modifier.weight(1.5f),
-                    visualTransformation = if (f.isProtected) PasswordVisualTransformation() else VisualTransformation.None)
-            }
-            Row {
-                TextButton(onClick = { update(f.copy(isProtected = !f.isProtected)) }) {
-                    Text(stringResource(if (f.isProtected) Res.string.protected_value else Res.string.not_protected_value))
-                }
-                TextButton(onClick = { onChange(draft.copy(fields = draft.fields.filter { it.id != f.id })) }) {
-                    Text(stringResource(Res.string.remove_field), color = SK.colors.red)
-                }
-            }
-        }
-        TextButton(onClick = { onChange(draft.withField()) }) { Text(stringResource(Res.string.add_field)) }
-        problem?.let {
-            Text(
-                when (it) {
-                    EntryDraft.Problem.FieldWithoutName -> stringResource(Res.string.field_needs_name)
-                    is EntryDraft.Problem.ReservedName -> stringResource(Res.string.field_name_reserved, it.name)
-                    is EntryDraft.Problem.DuplicateName -> stringResource(Res.string.field_name_twice, it.name)
-                    is EntryDraft.Problem.DuplicateAttachment -> stringResource(Res.string.field_name_twice, it.name)
+        Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
+            Field(stringResource(Res.string.title), draft.title, "edit title") { onChange(draft.copy(title = it)) }
+            Field(stringResource(Res.string.username), draft.userName, "edit username") { onChange(draft.copy(userName = it)) }
+            OutlinedTextField(
+                draft.password, { onChange(draft.copy(password = it)) },
+                label = { Text(stringResource(Res.string.password)) }, singleLine = true,
+                visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                textStyle = TextStyle(fontFamily = if (showPassword) FontFamily.Monospace else FontFamily.Default),
+                trailingIcon = {
+                    TextButton(onClick = { showPassword = !showPassword }) {
+                        Text(stringResource(if (showPassword) Res.string.hide else Res.string.show))
+                    }
                 },
-                color = SK.colors.red,
+                modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("edit password"),
             )
-        }
+            TextButton(onClick = { generating = true }, modifier = Modifier.testTag("generate")) {
+                Text(stringResource(Res.string.generate_password))
+            }
+            Field(stringResource(Res.string.url), draft.url, "edit url") { onChange(draft.copy(url = it)) }
+            OutlinedTextField(draft.tags, { onChange(draft.copy(tags = it)) }, label = { Text(stringResource(Res.string.tags)) },
+                placeholder = { Text(stringResource(Res.string.tags_placeholder)) }, singleLine = true,
+                modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
 
-        OutlinedTextField(draft.notes, { onChange(draft.copy(notes = it)) }, label = { Text(stringResource(Res.string.notes)) },
-            minLines = 4, modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag("edit notes"))
+            Text(stringResource(Res.string.one_time_password), style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
+                modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+            val otp = draft.otp
+            if (otp == null) {
+                TextButton(onClick = { settingUpOtp = true }, modifier = Modifier.testTag("otp set up")) { Text(stringResource(Res.string.otp_set_up)) }
+            } else {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                        Text(listOf(otp.issuer, otp.account).filter { it.isNotEmpty() }.joinToString(" · ")
+                            .ifEmpty { stringResource(Res.string.one_time_password) })
+                        Text(otpSummary(otp), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                    }
+                    TextButton(onClick = { settingUpOtp = true }) { Text(stringResource(Res.string.edit)) }
+                    TextButton(onClick = { onChange(draft.copy(otp = null)) }) {
+                        Text(stringResource(Res.string.otp_remove), color = SK.colors.red)
+                    }
+                }
+            }
+
+            Text(stringResource(Res.string.custom_fields), style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
+                modifier = Modifier.padding(top = 16.dp, bottom = 4.dp))
+            draft.fields.forEach { f ->
+                fun update(changed: EntryDraft.Field) = onChange(draft.copy(fields = draft.fields.map { if (it.id == f.id) changed else it }))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(top = 4.dp)) {
+                    OutlinedTextField(f.key, { update(f.copy(key = it)) }, label = { Text(stringResource(Res.string.field_name)) },
+                        singleLine = true, modifier = Modifier.weight(1f))
+                    OutlinedTextField(f.value, { update(f.copy(value = it)) }, label = { Text(stringResource(Res.string.value)) },
+                        singleLine = true, modifier = Modifier.weight(1.5f),
+                        visualTransformation = if (f.isProtected) PasswordVisualTransformation() else VisualTransformation.None)
+                }
+                Row {
+                    TextButton(onClick = { update(f.copy(isProtected = !f.isProtected)) }) {
+                        Text(stringResource(if (f.isProtected) Res.string.protected_value else Res.string.not_protected_value))
+                    }
+                    TextButton(onClick = { onChange(draft.copy(fields = draft.fields.filter { it.id != f.id })) }) {
+                        Text(stringResource(Res.string.remove_field), color = SK.colors.red)
+                    }
+                }
+            }
+            TextButton(onClick = { onChange(draft.withField()) }) { Text(stringResource(Res.string.add_field)) }
+            problem?.let {
+                Text(
+                    when (it) {
+                        EntryDraft.Problem.FieldWithoutName -> stringResource(Res.string.field_needs_name)
+                        is EntryDraft.Problem.ReservedName -> stringResource(Res.string.field_name_reserved, it.name)
+                        is EntryDraft.Problem.DuplicateName -> stringResource(Res.string.field_name_twice, it.name)
+                        is EntryDraft.Problem.DuplicateAttachment -> stringResource(Res.string.field_name_twice, it.name)
+                    },
+                    color = SK.colors.red,
+                )
+            }
+
+            OutlinedTextField(draft.notes, { onChange(draft.copy(notes = it)) }, label = { Text(stringResource(Res.string.notes)) },
+                minLines = 4, modifier = Modifier.fillMaxWidth().padding(top = 16.dp).testTag("edit notes"))
+        }
+    }
+    if (generating) {
+        GeneratorDialog(state.settings.generator, state.clipboard, onDismiss = { generating = false }) {
+            onChange(draft.copy(password = it))
+            showPassword = true
+            generating = false
+        }
+    }
+    if (settingUpOtp) {
+        OtpSetupDialog(
+            draft.otp, issuer = draft.title, account = draft.userName,
+            choosePicture = { chooseFile(pictureTitle) },
+            readClipboard = { SystemClipboard.get() },
+            onDismiss = { settingUpOtp = false },
+        ) {
+            onChange(draft.copy(otp = it))
+            settingUpOtp = false
+        }
     }
 }
+
 
 @Composable
 private fun Field(label: String, value: String, tag: String, onChange: (String) -> Unit) {
     OutlinedTextField(value, onChange, label = { Text(label) }, singleLine = true,
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp).testTag(tag))
+}
+
+@Composable
+private fun otpSummary(otp: OTPConfig): String = when (val k = otp.kind) {
+    OTPConfig.Kind.Steam -> "Steam"
+    is OTPConfig.Kind.Hotp -> stringResource(Res.string.otp_summary_hotp, otp.digits, k.counter)
+    OTPConfig.Kind.Totp -> stringResource(Res.string.otp_summary_totp, otp.digits, otp.period)
 }
