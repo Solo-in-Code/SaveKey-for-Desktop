@@ -31,11 +31,12 @@ object DatabaseFile {
         val dir = file.absoluteFile.parentFile
         val tmp = File.createTempFile(".${file.name}.", ".savekey-tmp", dir)
         try {
+            // Permissions first, so the data is never in a file others can read.
+            copyPermissions(file, tmp)
             FileOutputStream(tmp).use { out ->
                 out.write(data)
                 out.fd.sync()
             }
-            copyPermissions(file, tmp)
             try {
                 Files.move(tmp.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
             } catch (_: AtomicMoveNotSupportedException) {
@@ -46,10 +47,14 @@ object DatabaseFile {
         }
     }
 
+    /** The file keeps its permissions; a new file (a new database) is readable only by the user. */
     private fun copyPermissions(from: File, to: File) {
-        if (!from.exists()) return
-        val source = Files.getFileAttributeView(from.toPath(), PosixFileAttributeView::class.java) ?: return
         val target = Files.getFileAttributeView(to.toPath(), PosixFileAttributeView::class.java) ?: return
+        if (!from.exists()) {
+            target.setPermissions(PosixFilePermissions.fromString("rw-------"))
+            return
+        }
+        val source = Files.getFileAttributeView(from.toPath(), PosixFileAttributeView::class.java) ?: return
         target.setPermissions(source.readAttributes().permissions())
     }
 
