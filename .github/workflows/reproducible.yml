@@ -52,7 +52,8 @@ jobs:
 
       # Downloaded dependencies and the Gradle distribution only, so Maven Central's rate limits
       # rarely matter. Every file is still checked against gradle/verification-metadata.xml, and
-      # the key changes with it. Gradle's processed files and build caches are not kept.
+      # the key changes with it. Gradle's processed files and build caches are not kept. One
+      # cache per job, so each keeps exactly what it uses (packaging needs more than testing).
       - name: Keep downloaded dependencies between runs
         uses: actions/cache@v6
         with:
@@ -61,7 +62,10 @@ jobs:
             !~/.gradle/caches/modules-2/*.lock
             !~/.gradle/caches/modules-2/gc.properties
             ~/.gradle/wrapper/dists
-          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}-reproducible-${{ github.job }}
+          # A job without its own cache yet starts from another job's, for the same system and
+          # dependencies, and downloads only what that one lacks.
+          restore-keys: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
 
       - name: Build and package
         run: |
