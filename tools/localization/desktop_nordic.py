@@ -5,8 +5,8 @@
 # utklippstavle.
 
 N("databases_footer",
-  "Databasene blir liggende der de er (på denne datamaskinen, i en Syncthing- eller Nextcloud-mappe …). SaveKey åpner og lagrer dem der.",
-  "Databasane blir liggjande der dei er (på denne datamaskina, i ei Syncthing- eller Nextcloud-mappe …). SaveKey opnar og lagrar dei der.")
+  "Databasene blir liggende der de er (på denne datamaskinen, i en InLines-, Syncthing- eller skylagringsmappe …). SaveKey åpner og lagrer dem der.",
+  "Databasane blir liggjande der dei er (på denne datamaskina, i ei InLines-, Syncthing- eller skylagringsmappe …). SaveKey opnar og lagrar dei der.")
 N("wrong_password_or_key_file", "Feil passord eller nøkkelfil.", "Feil passord eller nøkkelfil.")
 N("protected_value", "Beskyttet", "Verna")
 N("not_protected_value", "Ikke beskyttet", "Ikkje verna")

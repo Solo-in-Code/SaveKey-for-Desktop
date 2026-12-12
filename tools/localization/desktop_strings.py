@@ -7,12 +7,12 @@
 # Reciclagem. Placeholders as on Android: %1$s, %2$d.
 
 D("databases_footer",
-  "Datenbanken bleiben, wo sie sind (auf diesem Computer, in einem Syncthing- oder Nextcloud-Ordner …). SaveKey öffnet und speichert sie direkt dort.",
-  "Las bases de datos se quedan donde están (en este ordenador, en una carpeta de Syncthing o Nextcloud…). SaveKey las abre y las guarda en su sitio.",
-  "Les bases de données restent où elles sont (sur cet ordinateur, dans un dossier Syncthing ou Nextcloud…). SaveKey les ouvre et les enregistre sur place.",
-  "I database restano dove sono (su questo computer, in una cartella Syncthing o Nextcloud…). SaveKey li apre e li salva direttamente lì.",
-  "Os bancos de dados ficam onde estão (neste computador, em uma pasta do Syncthing ou do Nextcloud…). O SaveKey os abre e salva no próprio local.",
-  "As bases de dados ficam onde estão (neste computador, numa pasta do Syncthing ou do Nextcloud…). O SaveKey abre-as e guarda-as no próprio local.")
+  "Datenbanken bleiben, wo sie sind (auf diesem Computer, in einem InLines-, Syncthing- oder Cloud-Ordner …). SaveKey öffnet und speichert sie direkt dort.",
+  "Las bases de datos se quedan donde están (en este ordenador, en una carpeta de InLines, de Syncthing o de una nube…). SaveKey las abre y las guarda en su sitio.",
+  "Les bases de données restent où elles sont (sur cet ordinateur, dans un dossier InLines, Syncthing ou de stockage en ligne…). SaveKey les ouvre et les enregistre sur place.",
+  "I database restano dove sono (su questo computer, in una cartella InLines, Syncthing o di un cloud…). SaveKey li apre e li salva direttamente lì.",
+  "Os bancos de dados ficam onde estão (neste computador, em uma pasta do InLines, do Syncthing ou de um drive na nuvem…). O SaveKey os abre e salva no próprio local.",
+  "As bases de dados ficam onde estão (neste computador, numa pasta do InLines, do Syncthing ou de uma drive na nuvem…). O SaveKey abre-as e guarda-as no próprio local.")
 
 # Settings
 D("lock_in_background_footer",

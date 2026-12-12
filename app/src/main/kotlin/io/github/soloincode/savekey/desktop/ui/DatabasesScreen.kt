@@ -47,6 +47,19 @@ import io.github.soloincode.savekey.desktop.resources.generator
 import io.github.soloincode.savekey.desktop.resources.settings
 import io.github.soloincode.savekey.desktop.resources.remove_from_list_question
 import io.github.soloincode.savekey.desktop.resources.remove_from_list_text
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.sp
+import io.github.soloincode.savekey.desktop.resources.logo
+import io.github.soloincode.savekey.desktop.resources.ms_database
+import io.github.soloincode.savekey.desktop.resources.ms_description_outline
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /** The start screen: the databases opened before, and opening another one. */
@@ -57,6 +70,16 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
     var generating by remember { mutableStateOf(false) }
     val notKeePass = stringResource(Res.string.not_a_keepass_file)
     val openTitle = stringResource(Res.string.open_existing_database)
+
+    val c = SK.colors
+    val open = {
+        error = null
+        choose(openTitle)?.let { file ->
+            val ref = state.store.add(file)
+            if (ref == null) error = notKeePass else state.unlock(ref)
+        }
+        Unit
+    }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(32.dp)) {
@@ -69,36 +92,53 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
             Spacer(Modifier.height(20.dp))
             val list = state.store.databases
             if (list.isEmpty()) {
-                Text(stringResource(Res.string.no_databases_yet), style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(4.dp))
-                Text(stringResource(Res.string.no_databases_text), color = SK.colors.secondaryText)
+                // As on iPhone and Android: the logo, a title, and the one thing to do.
+                Column(Modifier.fillMaxWidth().padding(top = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Image(painterResource(Res.drawable.logo), contentDescription = null, modifier = Modifier.size(130.dp))
+                    Spacer(Modifier.height(20.dp))
+                    Text(stringResource(Res.string.no_databases_yet), fontSize = 22.sp, fontWeight = FontWeight.Bold, color = c.text)
+                    Spacer(Modifier.height(12.dp))
+                    Text(stringResource(Res.string.no_databases_text), fontSize = 17.sp, color = c.secondaryText, textAlign = TextAlign.Center)
+                }
             } else {
-                LazyColumn(Modifier.clip(RoundedCornerShape(10.dp)).background(SK.colors.row).weight(1f, fill = false)) {
+                LazyColumn(Modifier.clip(RoundedCornerShape(10.dp)).background(c.row).weight(1f, fill = false)) {
                     items(list, key = { it.path }) { ref ->
                         Row(
                             Modifier.fillMaxWidth().clickable { state.unlock(ref) }.padding(horizontal = 16.dp, vertical = 10.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            Column(Modifier.weight(1f)) {
-                                Text(ref.displayName, fontWeight = FontWeight.SemiBold)
-                                Text(ref.path, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                            // The database tile, orange on slate (slate on orange when dark), as on mobile.
+                            Box(Modifier.size(44.dp).background(c.iconTile, RoundedCornerShape(11.dp)), contentAlignment = Alignment.Center) {
+                                Icon(painterResource(Res.drawable.ms_database), contentDescription = null, tint = c.iconSymbol,
+                                    modifier = Modifier.size(26.dp))
                             }
-                            TextButton(onClick = { removing = ref }) { Text(stringResource(Res.string.remove_from_list)) }
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(ref.displayName, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = c.text,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(ref.path, fontSize = 12.sp, color = c.secondaryText, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
+                            TextButton(onClick = { removing = ref }) { Text(stringResource(Res.string.remove_from_list), color = c.red) }
                         }
-                        if (ref != list.last()) HorizontalDivider(color = SK.colors.separator)
+                        if (ref != list.last()) HorizontalDivider(color = c.separator, modifier = Modifier.padding(start = 72.dp))
                     }
                 }
             }
-            Spacer(Modifier.height(20.dp))
-            Button(onClick = {
-                error = null
-                val file = choose(openTitle) ?: return@Button
-                val ref = state.store.add(file)
-                if (ref == null) error = notKeePass else state.unlock(ref)
-            }) { Text(openTitle) }
-            error?.let { Text(it, color = SK.colors.red, modifier = Modifier.padding(top = 8.dp)) }
-            Spacer(Modifier.height(16.dp))
-            Text(stringResource(Res.string.databases_footer), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+            Spacer(Modifier.height(24.dp))
+            Button(
+                onClick = open,
+                shape = RoundedCornerShape(12.dp),
+                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
+                modifier = Modifier.fillMaxWidth().height(50.dp),
+            ) {
+                Icon(painterResource(Res.drawable.ms_description_outline), contentDescription = null, modifier = Modifier.size(22.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(openTitle, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+            error?.let { Text(it, color = c.red, modifier = Modifier.padding(top = 8.dp)) }
+            Spacer(Modifier.height(12.dp))
+            Text(stringResource(Res.string.databases_footer), fontSize = 15.sp, color = c.secondaryText,
+                modifier = Modifier.padding(horizontal = 18.dp))
         }
     }
 
