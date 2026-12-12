@@ -7,6 +7,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.soloincode.savekey.core.CompositeKey
 import io.github.soloincode.savekey.core.Database
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
 
 /** The screens of the window. */
 sealed interface Screen {
@@ -19,8 +23,17 @@ sealed interface Screen {
  * What the window shows, and the open database with its key, held only in memory. Locking drops
  * them and clears a copied value, so a database is never left unlocked.
  */
-class AppState(val store: DatabaseStore, val clipboard: SecureClipboard, val saver: DatabaseSaver) {
+class AppState(
+    val store: DatabaseStore,
+    val clipboard: SecureClipboard,
+    val saver: DatabaseSaver,
+    val settings: AppSettings,
+    private val scope: CoroutineScope,
+) {
     var screen by mutableStateOf<Screen>(Screen.Databases)
+
+    /** Settings are shown over the current screen, which stays as it was. */
+    var showingSettings by mutableStateOf(false)
 
     var database by mutableStateOf<Database?>(null)
         private set
@@ -51,7 +64,8 @@ class AppState(val store: DatabaseStore, val clipboard: SecureClipboard, val sav
         editing = false
         changes++
         saver.start(ref.file, unlocked.database, unlocked.key, unlocked.fileHash, isWritable) { changes++ }
-        screen = Screen.Open(store.unlocked(ref, keyFilePath))
+        // Key files are remembered unless "Remember key files" is off (as on iPhone and Android).
+        screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }))
     }
 
     /** Call after changing the database: redraws the screens and saves the file. */
@@ -60,12 +74,46 @@ class AppState(val store: DatabaseStore, val clipboard: SecureClipboard, val sav
         if (isWritable) saver.save()
     }
 
-    fun lock() {
+    /** Locks. The clipboard is cleared too, unless "Clear clipboard when locking" is off. */
+    fun lock(clearClipboard: Boolean = settings.clearClipboardOnLock) {
+        background?.cancel()
+        background = null
         saver.stop()
         database = null
         key = null
         editing = false
-        clipboard.clearNow()
+        if (clearClipboard) clipboard.clearNow()
         screen = Screen.Databases
+    }
+
+    /**
+     * Closing SaveKey locks and always clears a copied value: nothing would be left to clear it
+     * when its time is up.
+     */
+    fun quit() = lock(clearClipboard = true)
+
+    private var background: Job? = null
+
+    /**
+     * SaveKey went to the background (none of its windows is active) or came back. In the
+     * background, the database locks after "Lock in background after", as on iPhone and Android.
+     * "Immediately" waits a moment, as switching between SaveKey's own windows (a dialog) passes
+     * through having none active.
+     */
+    fun inBackground(yes: Boolean) {
+        background?.cancel()
+        background = null
+        if (!yes || database == null) return
+        val seconds = settings.lockTimeout
+        if (seconds < 0) return
+        background = scope.launch {
+            delay(if (seconds == 0) BRIEFLY_MS else seconds * 1000L)
+            background = null
+            if (database != null) lock()
+        }
+    }
+
+    private companion object {
+        const val BRIEFLY_MS = 300L
     }
 }

@@ -65,13 +65,14 @@ import org.jetbrains.compose.resources.stringResource
  */
 @Composable
 fun EntryEditor(
+    showByDefault: Boolean,
     heading: String,
     draft: EntryDraft,
     onChange: (EntryDraft) -> Unit,
     onSave: () -> Unit,
     onCancel: () -> Unit,
 ) {
-    var showPassword by remember { mutableStateOf(false) }
+    var showPassword by remember { mutableStateOf(showByDefault) }
     val problem = draft.problem()
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {

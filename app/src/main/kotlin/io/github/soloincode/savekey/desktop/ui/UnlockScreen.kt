@@ -67,12 +67,12 @@ import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
-/** Unlocks a database with its password and/or key file (the key file is remembered, as on Android). */
+/** Unlocks a database with its password and/or key file (the key file is remembered unless Settings say not to). */
 @Composable
 fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = { chooseFile(it) }) {
     var password by remember(ref.path) { mutableStateOf("") }
     var visible by remember(ref.path) { mutableStateOf(false) }
-    var keyFile by remember(ref.path) { mutableStateOf(ref.keyFilePath?.let(::File)) }
+    var keyFile by remember(ref.path) { mutableStateOf(ref.keyFilePath?.takeIf { state.settings.rememberKeyFiles }?.let(::File)) }
     var busy by remember(ref.path) { mutableStateOf(false) }
     var error by remember(ref.path) { mutableStateOf<UnlockError?>(null) }
     val scope = rememberCoroutineScope()

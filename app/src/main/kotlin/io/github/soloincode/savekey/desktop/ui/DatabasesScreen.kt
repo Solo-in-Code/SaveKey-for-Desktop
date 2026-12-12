@@ -43,6 +43,7 @@ import io.github.soloincode.savekey.desktop.resources.no_databases_yet
 import io.github.soloincode.savekey.desktop.resources.not_a_keepass_file
 import io.github.soloincode.savekey.desktop.resources.open_existing_database
 import io.github.soloincode.savekey.desktop.resources.remove_from_list
+import io.github.soloincode.savekey.desktop.resources.settings
 import io.github.soloincode.savekey.desktop.resources.remove_from_list_question
 import io.github.soloincode.savekey.desktop.resources.remove_from_list_text
 import org.jetbrains.compose.resources.stringResource
@@ -57,7 +58,11 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(32.dp)) {
-            Text(stringResource(Res.string.databases), style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(Res.string.databases), style = MaterialTheme.typography.headlineMedium,
+                    fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TextButton(onClick = { state.showingSettings = true }) { Text(stringResource(Res.string.settings)) }
+            }
             Spacer(Modifier.height(20.dp))
             val list = state.store.databases
             if (list.isEmpty()) {

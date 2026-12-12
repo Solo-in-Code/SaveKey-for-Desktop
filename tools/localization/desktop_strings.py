@@ -13,3 +13,26 @@ D("databases_footer",
   "I database restano dove sono (su questo computer, in una cartella Syncthing o Nextcloud…). SaveKey li apre e li salva direttamente lì.",
   "Os bancos de dados ficam onde estão (neste computador, em uma pasta do Syncthing ou do Nextcloud…). O SaveKey os abre e salva no próprio local.",
   "As bases de dados ficam onde estão (neste computador, numa pasta do Syncthing ou do Nextcloud…). O SaveKey abre-as e guarda-as no próprio local.")
+
+# Settings
+D("lock_in_background_footer",
+  "SaveKey ist im Hintergrund, wenn keines seiner Fenster das aktive ist.",
+  "SaveKey está en segundo plano cuando ninguna de sus ventanas es la activa.",
+  "SaveKey est en arrière-plan lorsqu’aucune de ses fenêtres n’est la fenêtre active.",
+  "SaveKey è in background quando nessuna delle sue finestre è quella attiva.",
+  "O SaveKey está em segundo plano quando nenhuma das suas janelas é a ativa.",
+  "O SaveKey está em segundo plano quando nenhuma das suas janelas é a ativa.")
+D("same_as_computer",
+  "Wie auf dem Computer",
+  "Igual que el ordenador",
+  "Comme sur l’ordinateur",
+  "Come sul computer",
+  "Igual ao computador",
+  "Igual ao computador")
+D("language_footer_desktop",
+  "Ändert nur die Sprache von SaveKey.",
+  "Cambia solo el idioma de SaveKey.",
+  "Change uniquement la langue de SaveKey.",
+  "Cambia solo la lingua di SaveKey.",
+  "Altera apenas o idioma do SaveKey.",
+  "Altera apenas o idioma do SaveKey.")

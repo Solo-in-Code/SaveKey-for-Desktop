@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop
 
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
+import io.github.soloincode.savekey.desktop.data.AppSettings
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
@@ -11,6 +13,8 @@ import io.github.soloincode.savekey.desktop.data.SecureClipboard
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import java.awt.KeyboardFocusManager
+import java.beans.PropertyChangeListener
 import kotlin.system.exitProcess
 
 fun main(args: Array<String>) {
@@ -25,10 +29,17 @@ fun main(args: Array<String>) {
 
     application {
         val scope = rememberCoroutineScope()
-        val state = remember { AppState(DatabaseStore(), SecureClipboard(scope), DatabaseSaver(scope)) }
+        val state = remember { AppState(DatabaseStore(), SecureClipboard(scope), DatabaseSaver(scope), AppSettings(), scope) }
+        // SaveKey is in the background when none of its windows (the main one, a dialog) is active.
+        DisposableEffect(Unit) {
+            val focus = KeyboardFocusManager.getCurrentKeyboardFocusManager()
+            val listener = PropertyChangeListener { e -> state.inBackground(e.newValue == null) }
+            focus.addPropertyChangeListener("activeWindow", listener)
+            onDispose { focus.removePropertyChangeListener("activeWindow", listener) }
+        }
         Window(
             // Closing the window locks: the database and a copied password don't outlive it.
-            onCloseRequest = { state.lock(); exitApplication() },
+            onCloseRequest = { state.quit(); exitApplication() },
             title = "SaveKey",
             state = rememberWindowState(width = 1200.dp, height = 760.dp),
         ) {

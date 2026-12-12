@@ -69,6 +69,7 @@ import io.github.soloincode.savekey.desktop.resources.rename
 import io.github.soloincode.savekey.desktop.resources.rename_group
 import io.github.soloincode.savekey.desktop.resources.save
 import io.github.soloincode.savekey.desktop.resources.search_all_entries
+import io.github.soloincode.savekey.desktop.resources.settings
 import io.github.soloincode.savekey.desktop.resources.this_group_is_empty
 import io.github.soloincode.savekey.desktop.resources.unnamed
 import kotlinx.coroutines.delay
@@ -104,7 +105,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     var ask by remember(db) { mutableStateOf<Ask?>(null) }
     val group = db.group(groupId) ?: db.root
     val searching = query.isNotBlank()
-    val entries = if (searching) db.search(query) else group.entries.sortedBy { it.title.lowercase() }
+    val entries = if (searching) db.search(query) else state.settings.sort(group.entries)
     val entry = entryId?.let { db.entry(it) }
     val writable = state.isWritable
 
@@ -163,12 +164,13 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 modifier = Modifier.width(360.dp).testTag("search"),
             )
             Spacer(Modifier.width(12.dp))
-            TextButton(onClick = state::lock) { Text(stringResource(Res.string.lock)) }
+            TextButton(onClick = { leaving { state.showingSettings = true } }) { Text(stringResource(Res.string.settings)) }
+            TextButton(onClick = { state.lock() }) { Text(stringResource(Res.string.lock)) }
         }
         SaveBar(state)
         Row(Modifier.weight(1f).fillMaxWidth()) {
             Pane(stringResource(Res.string.groups), Modifier.width(240.dp)) {
-                val rows = flatten(db.root, 0)
+                val rows = flatten(db.root, 0, hide = db.recycleBin.takeUnless { state.settings.showRecycleBin })
                 LazyColumn(Modifier.weight(1f)) {
                     items(rows, key = { it.first.uuid }) { (g, depth) ->
                         ListRow(selected = !searching && g.uuid == group.uuid,
@@ -234,6 +236,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 val target = editing
                 if (target != null && d != null) {
                     EntryEditor(
+                        showByDefault = state.settings.showPasswordsByDefault,
                         heading = stringResource(if (target is Editing.New) Res.string.new_entry else Res.string.edit_entry),
                         draft = d,
                         onChange = { draft = it },
@@ -251,7 +254,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                 }
                             }
                         }
-                        EntryDetails(entry, state.clipboard)
+                        EntryDetails(entry, state.clipboard, state.settings.showPasswordsByDefault)
                     }
                 }
             }
@@ -307,8 +310,8 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 }
 
 /** The groups as a tree: each group with its depth, children under their parent. */
-private fun flatten(group: KPGroup, depth: Int): List<Pair<KPGroup, Int>> =
-    listOf(group to depth) + group.groups.flatMap { flatten(it, depth + 1) }
+private fun flatten(group: KPGroup, depth: Int, hide: KPGroup?): List<Pair<KPGroup, Int>> =
+    if (group === hide) emptyList() else listOf(group to depth) + group.groups.flatMap { flatten(it, depth + 1, hide) }
 
 @Composable
 private fun groupName(g: KPGroup, db: Database): String =
