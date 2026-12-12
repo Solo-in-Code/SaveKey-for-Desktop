@@ -63,9 +63,12 @@ jobs:
             !~/.gradle/caches/modules-2/gc.properties
             ~/.gradle/wrapper/dists
           key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}-reproducible-${{ github.job }}
-          # A job without its own cache yet starts from another job's, for the same system and
-          # dependencies, and downloads only what that one lacks.
-          restore-keys: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          # A job without its own cache yet starts from another job's for the same system and
+          # dependencies, or else the newest for the same system (after a dependency change), and
+          # downloads only what that one lacks.
+          restore-keys: |
+            gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+            gradle-${{ runner.os }}-${{ runner.arch }}-
 
       - name: Build and package
         run: |

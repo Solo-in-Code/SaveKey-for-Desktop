@@ -40,6 +40,9 @@ class AppSettings(private val dir: File = AppDirs.config) {
 
     private val file = File(dir, "settings.properties")
 
+    /** The generator's last settings, kept in the same folder. */
+    val generator = GeneratorSettings(dir)
+
     var clipboardTimeout by mutableIntStateOf(60)
         private set
     var clearClipboardOnLock by mutableStateOf(true)

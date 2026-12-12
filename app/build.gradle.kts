@@ -24,6 +24,8 @@ dependencies {
     implementation(compose.desktop.currentOs)
     implementation(libs.compose.material3)
     implementation(libs.compose.resources)
+    // Reads QR codes of one-time passwords from pictures, as SaveKey for Android does.
+    implementation(libs.zxing.core)
     testImplementation(libs.junit)
     testImplementation(libs.compose.ui.test)
 }

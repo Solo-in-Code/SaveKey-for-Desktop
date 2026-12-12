@@ -43,6 +43,7 @@ import io.github.soloincode.savekey.desktop.resources.no_databases_yet
 import io.github.soloincode.savekey.desktop.resources.not_a_keepass_file
 import io.github.soloincode.savekey.desktop.resources.open_existing_database
 import io.github.soloincode.savekey.desktop.resources.remove_from_list
+import io.github.soloincode.savekey.desktop.resources.generator
 import io.github.soloincode.savekey.desktop.resources.settings
 import io.github.soloincode.savekey.desktop.resources.remove_from_list_question
 import io.github.soloincode.savekey.desktop.resources.remove_from_list_text
@@ -53,6 +54,7 @@ import org.jetbrains.compose.resources.stringResource
 fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { chooseFile(it, "kdbx") }) {
     var error by remember { mutableStateOf<String?>(null) }
     var removing by remember { mutableStateOf<DatabaseRef?>(null) }
+    var generating by remember { mutableStateOf(false) }
     val notKeePass = stringResource(Res.string.not_a_keepass_file)
     val openTitle = stringResource(Res.string.open_existing_database)
 
@@ -61,6 +63,7 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(Res.string.databases), style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TextButton(onClick = { generating = true }) { Text(stringResource(Res.string.generator)) }
                 TextButton(onClick = { state.showingSettings = true }) { Text(stringResource(Res.string.settings)) }
             }
             Spacer(Modifier.height(20.dp))
@@ -99,6 +102,7 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
         }
     }
 
+    if (generating) GeneratorDialog(state.settings.generator, state.clipboard, onDismiss = { generating = false })
     removing?.let { ref ->
         AlertDialog(
             onDismissRequest = { removing = null },
