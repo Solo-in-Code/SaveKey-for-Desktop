@@ -38,3 +38,32 @@ fun openInBrowser(address: String): Boolean {
         false
     }
 }
+
+/** Several files at once (attachments). Empty if cancelled. */
+fun chooseFiles(title: String): List<File> {
+    val dialog = FileDialog(null as Frame?, title, FileDialog.LOAD)
+    dialog.isMultipleMode = true
+    dialog.isVisible = true
+    return dialog.files.orEmpty().toList()
+}
+
+/** Where to save a file, starting with [name]. Null if cancelled. */
+fun chooseSaveFile(title: String, name: String): File? {
+    val dialog = FileDialog(null as Frame?, title, FileDialog.SAVE)
+    dialog.file = name
+    dialog.isVisible = true
+    val chosen = dialog.file ?: return null
+    return File(dialog.directory, chosen)
+}
+
+/** Opens a file in the app the system uses for it (xdg-open on Linux). False if nothing opens it. */
+fun openFile(file: File): Boolean = try {
+    if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.OPEN)) {
+        Desktop.getDesktop().open(file)
+    } else {
+        ProcessBuilder("xdg-open", file.path).start()
+    }
+    true
+} catch (_: Exception) {
+    false
+}

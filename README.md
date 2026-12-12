@@ -62,3 +62,7 @@ the Android repo first, where its tests and the iPhone ↔ Android check run, an
 SaveKey for Desktop is free software under the GNU Affero General Public License, version 3 or
 later ([LICENSE](LICENSE)). The SaveKey logo is not covered by that licence: all rights reserved
 (see [branding/README.md](branding/README.md)).
+
+Entry and group icons are [Material Symbols](https://github.com/google/material-design-icons)
+(Apache License 2.0, see [`third_party/material-symbols/`](third_party/material-symbols/)), the same
+ones SaveKey for Android uses, matched one by one to the iPhone app's icons.

@@ -233,8 +233,11 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     items(rows, key = { it.first.uuid }) { (g, depth) ->
                         ListRow(selected = !searching && g.uuid == group.uuid,
                             onClick = { leaving { groupId = g.uuid; query = ""; entryId = null } }) {
-                            Text(groupName(g, db), modifier = Modifier.padding(start = (depth * 16).dp), maxLines = 1,
-                                overflow = TextOverflow.Ellipsis)
+                            Row(Modifier.padding(start = (depth * 16).dp), verticalAlignment = Alignment.CenterVertically) {
+                                KeePassIcon(g.iconID, db.meta.customIcon(g.customIconUUID), size = 22.dp)
+                                Spacer(Modifier.width(8.dp))
+                                Text(groupName(g, db), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            }
                         }
                     }
                 }
@@ -271,12 +274,17 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     LazyColumn(Modifier.weight(1f).testTag("entries")) {
                         items(entries, key = { it.uuid }) { e ->
                             ListRow(selected = e.uuid == entryId, onClick = { leaving { entryId = e.uuid } }) {
-                                Column {
-                                    Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.SemiBold,
-                                        maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                    if (e.userName.isNotBlank()) {
-                                        Text(e.userName, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall,
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    // Expired entries are dimmed, as on iPhone.
+                                    KeePassIcon(e.iconID, db.meta.customIcon(e.customIconUUID), size = 30.dp, dimmed = e.times.isExpired)
+                                    Spacer(Modifier.width(10.dp))
+                                    Column {
+                                        Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.SemiBold,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        if (e.userName.isNotBlank()) {
+                                            Text(e.userName, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall,
+                                                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                        }
                                     }
                                 }
                             }
@@ -313,7 +321,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                 }
                             }
                         }
-                        EntryDetails(entry, state.changes, state.clipboard, state.settings.showPasswordsByDefault,
+                        EntryDetails(entry, db.meta.customIcon(entry.customIconUUID), state.changes, state.clipboard, state.settings.showPasswordsByDefault,
                             onAdvanceOtp = if (writable) ({ advanceOtp(entry) }) else null)
                     }
                 }

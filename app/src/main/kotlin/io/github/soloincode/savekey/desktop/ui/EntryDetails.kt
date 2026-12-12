@@ -54,6 +54,23 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
+import androidx.compose.foundation.layout.width
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.text.style.TextOverflow
+import io.github.soloincode.savekey.core.Attachment
+import io.github.soloincode.savekey.core.CustomIcon
+import io.github.soloincode.savekey.desktop.data.TemporaryFiles
+import io.github.soloincode.savekey.desktop.resources.attachment_not_saved
+import io.github.soloincode.savekey.desktop.resources.attachment_saved
+import io.github.soloincode.savekey.desktop.resources.attachments
+import io.github.soloincode.savekey.desktop.resources.no_app_opens_desktop
+import io.github.soloincode.savekey.desktop.resources.open
+import io.github.soloincode.savekey.desktop.resources.save_to
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.util.Locale
 
 /**
@@ -65,14 +82,19 @@ import java.util.Locale
 @Composable
 fun EntryDetails(
     entry: KPEntry,
+    customIcon: CustomIcon?,
     version: Int,
     clipboard: SecureClipboard,
     showByDefault: Boolean = false,
     onAdvanceOtp: (() -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
-        Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            KeePassIcon(entry.iconID, customIcon, size = 40.dp)
+            Spacer(Modifier.width(12.dp))
+            Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold)
+        }
         if (entry.times.isExpired) {
             Text(stringResource(Res.string.entry_expired, formatDate(entry.times.expiry)), color = SK.colors.red)
         }
@@ -89,6 +111,7 @@ fun EntryDetails(
             }
         }
         val otpConfig = remember(entry, version) { OTPConfig.from(entry) }
+        val files = remember(entry, version) { entry.attachments.toList() }
         otpConfig?.let { otp ->
             val label = stringResource(Res.string.one_time_code)
             Heading(label)
@@ -103,6 +126,10 @@ fun EntryDetails(
                     if (i < custom.lastIndex) HorizontalDivider(color = SK.colors.separator)
                 }
             }
+        }
+        if (files.isNotEmpty()) {
+            Heading(stringResource(Res.string.attachments))
+            Section { AttachmentList(files) }
         }
         if (entry.notes.isNotBlank()) {
             Heading(stringResource(Res.string.notes))
@@ -171,3 +198,50 @@ private fun Section(content: @Composable () -> Unit) {
 fun formatDate(time: Instant): String =
     DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)
         .withLocale(Locale.getDefault()).withZone(ZoneId.systemDefault()).format(time)
+
+/** The entry's attachments, each with Open (in the app the system uses for it) and Save to…. */
+@Composable
+private fun AttachmentList(files: List<Attachment>) {
+    val scope = rememberCoroutineScope()
+    var message by remember { mutableStateOf<String?>(null) }
+    val saveTitle = stringResource(Res.string.save_to)
+    val savedText = stringResource(Res.string.attachment_saved, "%s")
+    val notSavedText = stringResource(Res.string.attachment_not_saved, "%s")
+    val noAppText = stringResource(Res.string.no_app_opens_desktop, "%s")
+    LaunchedEffect(message) {
+        if (message != null) {
+            delay(5000)
+            message = null
+        }
+    }
+    files.forEachIndexed { i, a ->
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(a.name, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(fileSize(a.data.size.toLong()), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+            }
+            TextButton(onClick = {
+                scope.launch {
+                    val opened = withContext(Dispatchers.IO) { openFile(TemporaryFiles.write(a.name, a.data)) }
+                    if (!opened) message = noAppText.replace("%s", a.name)
+                }
+            }, modifier = Modifier.testTag("open ${a.name}")) { Text(stringResource(Res.string.open)) }
+            TextButton(onClick = {
+                val target = chooseSaveFile(saveTitle, TemporaryFiles.safeName(a.name)) ?: return@TextButton
+                scope.launch {
+                    val ok = withContext(Dispatchers.IO) { runCatching { target.writeBytes(a.data) }.isSuccess }
+                    message = (if (ok) savedText else notSavedText).replace("%s", a.name)
+                }
+            }) { Text(saveTitle) }
+        }
+        if (i < files.lastIndex) HorizontalDivider(color = SK.colors.separator)
+    }
+    message?.let { Text(it, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp)) }
+}
+
+/** "820 B", "12.4 KB", "3.1 MB", in the language's number format. */
+fun fileSize(bytes: Long): String = when {
+    bytes < 1000 -> "$bytes B"
+    bytes < 1_000_000 -> String.format(Locale.getDefault(), "%.1f KB", bytes / 1000.0)
+    else -> String.format(Locale.getDefault(), "%.1f MB", bytes / 1_000_000.0)
+}

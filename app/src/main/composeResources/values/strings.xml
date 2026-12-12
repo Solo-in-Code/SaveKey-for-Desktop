@@ -219,4 +219,20 @@
     <string name="gen_every_group">Use every selected group</string>
     <string name="gen_also_include">Also include</string>
     <string name="gen_exclude">Exclude</string>
+    <!-- Attachments and icons -->
+    <string name="open">Open</string>
+    <string name="save_to">Save to…</string>
+    <string name="attachment_saved">Saved %1$s</string>
+    <string name="attachment_not_saved">Couldn’t save %1$s</string>
+    <string name="no_app_opens_desktop">No app on this computer opens %1$s. Use Save to… instead.</string>
+    <string name="add_attachment">Add attachment</string>
+    <string name="remove_attachment">Remove %1$s</string>
+    <string name="attachment_unreadable">A file couldn’t be read.</string>
+    <string name="attachment_name_twice">There are two attachments named “%1$s”.</string>
+    <string name="icon">Icon</string>
+    <string name="change_icon">Change icon</string>
+    <string name="custom_icons">Custom icons</string>
+    <string name="standard_icons">Standard icons</string>
+    <string name="add_icon_from_picture">Add custom icon from a picture</string>
+    <string name="image_unreadable">The image could not be read.</string>
 </resources>

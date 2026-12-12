@@ -86,6 +86,8 @@ class AppState(
         key = null
         editing = false
         if (clearClipboard) clipboard.clearNow()
+        // Attachments opened in other apps go with the database (as on Android).
+        TemporaryFiles.clear()
         screen = Screen.Databases
     }
 

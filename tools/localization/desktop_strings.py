@@ -36,3 +36,19 @@ D("language_footer_desktop",
   "Cambia solo la lingua di SaveKey.",
   "Altera apenas o idioma do SaveKey.",
   "Altera apenas o idioma do SaveKey.")
+
+# Attachments and icons
+D("no_app_opens_desktop",
+  "Keine App auf diesem Computer öffnet %1$s. Nutze stattdessen „Speichern unter …“.",
+  "Ninguna app de este ordenador abre %1$s. Usa «Guardar en…».",
+  "Aucune app de cet ordinateur n’ouvre %1$s. Utilisez plutôt « Enregistrer dans… ».",
+  "Nessuna app su questo computer apre %1$s. Usa invece «Salva in…».",
+  "Nenhum app deste computador abre %1$s. Use “Salvar em…”.",
+  "Nenhuma app deste computador abre %1$s. Use “Guardar em…”.")
+D("add_icon_from_picture",
+  "Eigenes Symbol aus einem Bild hinzufügen",
+  "Añadir icono personalizado desde una imagen",
+  "Ajouter une icône depuis une image",
+  "Aggiungi icona personalizzata da un’immagine",
+  "Adicionar ícone personalizado de uma imagem",
+  "Adicionar ícone personalizado a partir de uma imagem")
