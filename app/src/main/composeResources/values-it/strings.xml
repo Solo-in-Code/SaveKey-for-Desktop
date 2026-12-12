@@ -13,7 +13,7 @@
     <string name="no_databases_yet">Ancora nessun database</string>
     <string name="no_databases_text">Apri un database KeePass esistente (.kdbx).</string>
     <string name="open_existing_database">Apri database esistente</string>
-    <string name="databases_footer">I database restano dove sono (su questo computer, in una cartella Syncthing o Nextcloud…). SaveKey li apre e li salva direttamente lì.</string>
+    <string name="databases_footer">I database restano dove sono (su questo computer, in una cartella InLines, Syncthing o di un cloud…). SaveKey li apre e li salva direttamente lì.</string>
     <string name="remove_from_list">Rimuovi</string>
     <string name="remove_from_list_question">Rimuovere il database?</string>
     <string name="remove_from_list_text">«%1$s» verrà rimosso da SaveKey. Il file non viene eliminato.</string>

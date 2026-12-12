@@ -13,7 +13,7 @@
     <string name="no_databases_yet">Ingen databasar enno</string>
     <string name="no_databases_text">Opne ein eksisterande KeePass-database (.kdbx).</string>
     <string name="open_existing_database">Opne eksisterande database</string>
-    <string name="databases_footer">Databasane blir liggjande der dei er (på denne datamaskina, i ei Syncthing- eller Nextcloud-mappe …). SaveKey opnar og lagrar dei der.</string>
+    <string name="databases_footer">Databasane blir liggjande der dei er (på denne datamaskina, i ei InLines-, Syncthing- eller skylagringsmappe …). SaveKey opnar og lagrar dei der.</string>
     <string name="remove_from_list">Fjern</string>
     <string name="remove_from_list_question">Vil du fjerne databasen?</string>
     <string name="remove_from_list_text">«%1$s» blir fjerna frå SaveKey. Sjølve fila blir ikkje sletta.</string>

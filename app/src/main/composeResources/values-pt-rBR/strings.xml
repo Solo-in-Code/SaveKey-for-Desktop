@@ -13,7 +13,7 @@
     <string name="no_databases_yet">Nenhum banco de dados ainda</string>
     <string name="no_databases_text">Abra um banco de dados do KeePass existente (.kdbx).</string>
     <string name="open_existing_database">Abrir banco de dados existente</string>
-    <string name="databases_footer">Os bancos de dados ficam onde estão (neste computador, em uma pasta do Syncthing ou do Nextcloud…). O SaveKey os abre e salva no próprio local.</string>
+    <string name="databases_footer">Os bancos de dados ficam onde estão (neste computador, em uma pasta do InLines, do Syncthing ou de um drive na nuvem…). O SaveKey os abre e salva no próprio local.</string>
     <string name="remove_from_list">Remover</string>
     <string name="remove_from_list_question">Remover o banco de dados?</string>
     <string name="remove_from_list_text">“%1$s” será removido do SaveKey. O arquivo em si não será apagado.</string>
