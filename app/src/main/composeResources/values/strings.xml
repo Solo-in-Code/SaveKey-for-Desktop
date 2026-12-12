@@ -131,4 +131,37 @@
     <string name="try_again">Try again</string>
     <string name="merged_changes">Merged changes from another device</string>
     <string name="save_not_verified">The file didn’t read back as written, so SaveKey put the previous version back.</string>
+    <!-- Settings -->
+    <string name="settings">Settings</string>
+    <string name="done">Done</string>
+    <string name="security">Security</string>
+    <string name="clear_clipboard_after">Clear clipboard after</string>
+    <string name="clear_clipboard_when_locking">Clear clipboard when locking</string>
+    <string name="lock_in_background_after">Lock in background after</string>
+    <string name="lock_in_background_footer">SaveKey is in the background when none of its windows is the active one.</string>
+    <string name="immediately">Immediately</string>
+    <string name="never">Never</string>
+    <string name="duration_hours">%1$d h</string>
+    <string name="remember_key_files">Remember key files</string>
+    <string name="show_passwords_by_default">Show passwords by default</string>
+    <string name="display">Display</string>
+    <string name="appearance">Appearance</string>
+    <string name="appearance_automatic">Automatic</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="show_recycle_bin">Show Recycle Bin</string>
+    <string name="sort_entries_by">Sort entries by</string>
+    <string name="last_modified">Last modified</string>
+    <string name="language">Language</string>
+    <string name="same_as_computer">Same as computer</string>
+    <string name="language_footer_desktop">Changes the language of SaveKey only.</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="about_kdbx">SaveKey reads and writes standard KeePass databases (KDBX 3.1 and 4.x), compatible with KeePass, KeePassXC, KeePassDX and other KeePass apps.</string>
+    <string name="about_eff">Passphrases use the EFF Large Wordlist, © Electronic Frontier Foundation, CC BY 3.0.</string>
+    <string name="license">License</string>
+    <string name="about_free_software">SaveKey is free software: you can share and change it under the terms of the GNU Affero General Public License, version 3 or (at your option) any later version. It comes with absolutely no warranty.</string>
+    <string name="about_logo">The SaveKey logo is not covered by this license; all rights reserved.</string>
+    <string name="view_the_license">View the license</string>
+    <string name="source_code">Source code</string>
 </resources>

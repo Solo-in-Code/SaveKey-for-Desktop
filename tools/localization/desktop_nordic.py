@@ -11,3 +11,8 @@ N("wrong_password_or_key_file", "Feil passord eller nøkkelfil.", "Feil passord 
 N("protected_value", "Beskyttet", "Verna")
 N("not_protected_value", "Ikke beskyttet", "Ikkje verna")
 N("opened_read_only", "Åpnet skrivebeskyttet. Endringer kan ikke lagres.", "Opna skriveverna. Endringar kan ikkje lagrast.")
+N("lock_in_background_footer",
+  "SaveKey er i bakgrunnen når ingen av vinduene er det aktive.",
+  "SaveKey er i bakgrunnen når ingen av vindauga er det aktive.")
+N("same_as_computer", "Samme som datamaskinen", "Same som datamaskina")
+N("language_footer_desktop", "Endrer bare språket i SaveKey.", "Endrar berre språket i SaveKey.")

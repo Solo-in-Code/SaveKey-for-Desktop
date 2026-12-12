@@ -56,7 +56,7 @@ import java.util.Locale
 
 /** One entry, read-only for now: its fields, with copy and show buttons, notes and dates. */
 @Composable
-fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard) {
+fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard, showByDefault: Boolean = false) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
         Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold)
@@ -71,7 +71,7 @@ fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard) {
                 if (entry.url.isNotEmpty()) add(Field(stringResource(Res.string.url), entry.url, false, isUrl = true))
             }
             rows.forEachIndexed { i, f ->
-                FieldRow(f, clipboard, entry)
+                FieldRow(f, clipboard, entry, showByDefault)
                 if (i < rows.lastIndex) HorizontalDivider(color = SK.colors.separator)
             }
         }
@@ -80,7 +80,7 @@ fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard) {
             Heading(stringResource(Res.string.fields))
             Section {
                 custom.forEachIndexed { i, f ->
-                    FieldRow(Field(f.key, f.value, f.isProtected), clipboard, entry)
+                    FieldRow(Field(f.key, f.value, f.isProtected), clipboard, entry, showByDefault)
                     if (i < custom.lastIndex) HorizontalDivider(color = SK.colors.separator)
                 }
             }
@@ -105,8 +105,8 @@ fun EntryDetails(entry: KPEntry, clipboard: SecureClipboard) {
 private data class Field(val label: String, val value: String, val hidden: Boolean, val isUrl: Boolean = false)
 
 @Composable
-private fun FieldRow(f: Field, clipboard: SecureClipboard, entry: KPEntry) {
-    var shown by remember(entry.uuid, f.label) { mutableStateOf(false) }
+private fun FieldRow(f: Field, clipboard: SecureClipboard, entry: KPEntry, showByDefault: Boolean) {
+    var shown by remember(entry.uuid, f.label, showByDefault) { mutableStateOf(showByDefault) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(f.label, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)

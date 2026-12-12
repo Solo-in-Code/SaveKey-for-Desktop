@@ -17,6 +17,7 @@ import io.github.soloincode.savekey.core.Database
 import io.github.soloincode.savekey.core.DatabaseSettings
 import io.github.soloincode.savekey.core.Kdbx
 import io.github.soloincode.savekey.core.KdfParameters
+import io.github.soloincode.savekey.desktop.data.AppSettings
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
@@ -67,7 +68,8 @@ class AppUiTest {
 
     private fun ComposeUiTest.state(store: DatabaseStore, fake: FakeClipboard = FakeClipboard()): AppState {
         val window = CoroutineScope(windowThread)
-        return AppState(store, SecureClipboard(window, fake), DatabaseSaver(window, backups = tmp.newFolder("backups")))
+        return AppState(store, SecureClipboard(window, fake), DatabaseSaver(window, backups = tmp.newFolder("backups")),
+            AppSettings(tmp.newFolder("settings")), window)
     }
 
     private fun ComposeUiTest.unlock(state: AppState) {
@@ -121,6 +123,35 @@ class AppUiTest {
         val after = reopen(file)
         assertTrue(after.root.entries.none { it.title == "Phone" })
         assertTrue(after.recycleBin!!.entries.any { it.title == "Phone" })
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun settingsApplyAtOnce() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        store.add(database())!!
+        val state = state(store)
+        setContent { App(state) }
+
+        onNodeWithText("Settings").performClick()
+        onNodeWithTag("language").performClick()
+        onNodeWithText("Deutsch").performClick()
+        waitForIdle()
+        onNodeWithText("Einstellungen").assertExists()
+        onNodeWithText("Wie auf dem Computer", substring = true).assertDoesNotExist()
+
+        onNodeWithTag("language").performClick()
+        onNodeWithText("Wie auf dem Computer", substring = true).performClick()
+        waitForIdle()
+        onNodeWithText("Settings").assertExists()
+        assertEquals(Locale.ENGLISH, Locale.getDefault())
+
+        onNodeWithTag("Show passwords by default").performClick()
+        assertTrue(state.settings.showPasswordsByDefault)
+        onNodeWithTag("settings done").performClick()
+        unlock(state)
+        onNodeWithText("Mail").performClick()
+        onNodeWithText("m4il").assertExists()
         onNodeWithText("Lock").performClick()
     }
 
