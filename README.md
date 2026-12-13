@@ -6,7 +6,7 @@ A KeePass (KDBX) password manager for Linux, Windows and macOS. It joins
 database on every device; [InLines](https://github.com/Solo-in-Code/InLines) can keep that database
 in step between your own devices.
 
-Work in progress: nothing is released yet. [FEATURES.md](FEATURES.md) shows what each SaveKey app
+Work in progress: nothing is released yet. [FEATURES.md](https://github.com/Solo-in-Code/SaveKey-for-Iphone/blob/main/FEATURES.md) shows what each SaveKey app
 has, with SaveKey for iPhone as the reference.
 
 - **Engine:** the KeePass engine of SaveKey for Android (`core/`, plain Kotlin), copied unchanged.
