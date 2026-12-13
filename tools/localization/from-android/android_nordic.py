@@ -444,3 +444,89 @@ N("add_card", "Legg til kort", "Legg til kort")
 N("add_entry", "Legg til oppføring", "Legg til oppføring")
 N("take_photo", "Ta bilde", "Ta bilete")
 N("choose_photo", "Velg bilde", "Vel bilete")
+
+# Synced folders, conflict copies and read-only
+N("open_from_synced_folder", "Åpne fra en synkronisert mappe", "Opne frå ei synkronisert mappe")
+N("follow_in_folder", "Følg i mappe …", "Følg i mappe …")
+N("choose_folder", "Velg mappe …", "Vel mappe …")
+N("choose_database", "Velg database", "Vel database")
+N("no_databases_in_folder", "Ingen KeePass-databaser (.kdbx) i denne mappen.", "Ingen KeePass-databasar (.kdbx) i denne mappa.")
+N("show_all_files", "Vis alle filer", "Vis alle filer")
+N("folder_picker_footer",
+  "SaveKey åpner databasen etter navnet i denne mappen, så den fortsetter å virke når et synkroniseringsverktøy erstatter filen med en ny kopi.",
+  "SaveKey opnar databasen etter namnet i denne mappa, så han held fram med å verke når eit synkroniseringsverktøy erstattar fila med ein ny kopi.")
+N("conflict_copy", "Konfliktkopi", "Konfliktkopi")
+N("now_follows", "SaveKey følger nå «%1$s» i «%2$s»", "SaveKey følgjer no «%1$s» i «%2$s»")
+N("follows_folder", "Følger filen i mappen", "Følgjer fila i mappa")
+N("opens_read_only", "Åpnes skrivebeskyttet", "Blir opna skriveverna")
+N("databases_footer_follow",
+  "Hvis et synkroniseringsverktøy som rclone eller Syncthing stadig erstatter filen, bruker du «Følg i mappe …», så finner SaveKey den etter navnet.",
+  "Viss eit synkroniseringsverktøy som rclone eller Syncthing stadig erstattar fila, bruker du «Følg i mappe …», så finn SaveKey henne etter namnet.")
+N("file_replaced_error",
+  "«%1$s» ble erstattet med en ny kopi, flyttet eller gitt nytt navn, så SaveKey finner den ikke. Velg mappen den ligger i, så følger SaveKey filen etter navnet fra nå av.",
+  "«%1$s» vart erstatta med ein ny kopi, flytta eller fekk nytt namn, så SaveKey finn henne ikkje. Vel mappa ho ligg i, så følgjer SaveKey fila etter namnet frå no av.")
+N("not_in_folder_error",
+  "«%1$s» ligger ikke lenger i mappen «%2$s». Hvis den har fått nytt navn, bruker du «Følg i mappe …» i databaselisten og velger den.",
+  "«%1$s» ligg ikkje lenger i mappa «%2$s». Viss ho har fått nytt namn, bruker du «Følg i mappe …» i databaselista og vel henne.")
+N("folder_unavailable_error", "Finner ikke mappen «%1$s». Velg den på nytt.", "Finn ikkje mappa «%1$s». Vel henne på nytt.")
+N("open_read_only", "Åpne skrivebeskyttet", "Opne skriveverna")
+N("opened_read_only", "Åpnet skrivebeskyttet. Endringer kan ikke lagres.", "Opna skriveverna. Endringar kan ikkje lagrast.")
+N("open_savekey_to_choose_folder", "Åpne SaveKey for å velge mappen.", "Opne SaveKey for å velje mappa.")
+N("file_replaced_title", "Filen ble erstattet med en ny kopi", "Fila vart erstatta med ein ny kopi")
+N("file_replaced_text",
+  "Et synkroniseringsverktøy erstattet databasefilen, så SaveKey ser ikke lenger endringene i den. Velg mappen den ligger i, så følger SaveKey filen etter navnet.",
+  "Eit synkroniseringsverktøy erstatta databasefila, så SaveKey ser ikkje lenger endringane i henne. Vel mappa ho ligg i, så følgjer SaveKey fila etter namnet.")
+N("conflict_copy_found", "Fant en konfliktkopi", "Fann ein konfliktkopi")
+N("conflict_copy_text",
+  "Et synkroniseringsverktøy tok vare på denne kopien fordi databasen ble endret på to enheter samtidig. Slå den sammen for å beholde endringene fra begge; kopien slettes deretter.",
+  "Eit synkroniseringsverktøy tok vare på denne kopien fordi databasen vart endra på to einingar samtidig. Slå han saman for å behalde endringane frå begge; kopien blir deretter sletta.")
+N("merge", "Slå sammen", "Slå saman")
+N("merging", "Slår sammen …", "Slår saman …")
+N("ignore_for_now", "Ignorer inntil videre", "Ignorer inntil vidare")
+N("merge_failed_title", "Kunne ikke slå sammen kopien", "Kunne ikkje slå saman kopien")
+N("merge_other_key",
+  "«%1$s» ble lagret med et annet passord eller en annen nøkkelfil, så SaveKey kan ikke slå den sammen. Slå den sammen i KeePassXC, eller slett den i filbehandleren.",
+  "«%1$s» vart lagra med eit anna passord eller ei anna nøkkelfil, så SaveKey kan ikkje slå han saman. Slå han saman i KeePassXC, eller slett han i filhandsamaren.")
+N("merged_copy_deleted", "Slo sammen og slettet «%1$s»", "Slo saman og sletta «%1$s»")
+N("merged_copy_delete_yourself", "Slo sammen «%1$s». Slett kopien i filbehandleren.", "Slo saman «%1$s». Slett kopien i filhandsamaren.")
+N("overwritten_title", "Endringene dine blir stadig overskrevet", "Endringane dine blir stadig skrivne over")
+N("overwritten_text",
+  "En annen enhet eller et synkroniseringsverktøy har mer enn én gang satt tilbake en versjon av databasen uten de siste endringene dine. Endringene beholdes på denne telefonen, men SaveKey sluttet å lagre dem automatisk. Hvis du synkroniserer med «rclone copy», bruker du «rclone bisync», så går endringene begge veier.",
+  "Ei anna eining eller eit synkroniseringsverktøy har meir enn éin gong sett tilbake ein versjon av databasen utan dei siste endringane dine. Endringane blir tekne vare på på denne telefonen, men SaveKey slutta å lagre dei automatisk. Viss du synkroniserer med «rclone copy», bruker du «rclone bisync», så går endringane begge vegar.")
+N("save_again", "Lagre igjen", "Lagre igjen")
+
+# Entry history, duplicating, editing groups
+N("previous_version", "Forrige versjon", "Førre versjon")
+N("restore", "Gjenopprett", "Gjenopprett")
+N("restore_version_title", "Gjenopprette denne versjonen?", "Gjenopprette denne versjonen?")
+N("restore_version_text", "Den nåværende versjonen tas vare på i historikken.", "Den noverande versjonen blir teken vare på i historikken.")
+N("version_restored", "Versjonen er gjenopprettet", "Versjonen er gjenoppretta")
+N("duplicate", "Dupliser", "Dupliser")
+N("copy_of", "%1$s (kopi)", "%1$s (kopi)")
+N("entry_duplicated", "Oppføringen er duplisert", "Oppføringa er duplisert")
+N("edit_group", "Rediger gruppe", "Rediger gruppe")
+N("include_in_search", "Ta med i søk", "Ta med i søk")
+N("inherit", "Arv", "Arv")
+N("yes", "Ja", "Ja")
+N("no", "Nei", "Nei")
+
+# Screen sharing and keyboards
+N("hide_during_screen_sharing", "Skjul under skjermdeling", "Skjul under skjermdeling")
+N("hide_during_screen_sharing_footer",
+  "Mens skjermen blir tatt opp, speilet, delt eller fjernstyrt, for eksempel av en KI-assistent, viser SaveKey bare logoen sin.",
+  "Medan skjermen blir teken opp, spegla, delt eller fjernstyrt, til dømes av ein KI-assistent, viser SaveKey berre logoen sin.")
+N("allow_other_keyboards", "Tillat andre tastaturer", "Tillat andre tastatur")
+N("allow_other_keyboards_footer",
+  "Andre tastaturer, også KI-tastaturer, kan sende det du skriver, til utviklerne sine. Android kan ikke holde dem utenfor SaveKey, så når dette er av, varsler SaveKey deg mens et slikt tastatur er i bruk, og lar deg bytte til tastaturet som fulgte med telefonen. Hvert tastatur blir også bedt om ikke å lære av det du skriver i SaveKey.",
+  "Andre tastatur, også KI-tastatur, kan sende det du skriv, til utviklarane sine. Android kan ikkje halde dei utanfor SaveKey, så når dette er av, varslar SaveKey deg medan eit slikt tastatur er i bruk, og lèt deg byte til tastaturet som følgde med telefonen. Kvart tastatur blir også bede om ikkje å lære av det du skriv i SaveKey.")
+N("other_keyboard_title", "Dette tastaturet fulgte ikke med telefonen", "Dette tastaturet følgde ikkje med telefonen")
+N("other_keyboard_text",
+  "Det kan sende det du skriver, til utvikleren sin. Bytt til tastaturet som fulgte med telefonen, eller slå på «Tillat andre tastaturer» i innstillingene.",
+  "Det kan sende det du skriv, til utviklaren sin. Byt til tastaturet som følgde med telefonen, eller slå på «Tillat andre tastatur» i innstillingane.")
+N("switch_keyboard", "Bytt tastatur", "Byt tastatur")
+
+# AutoFill on Xiaomi phones
+N("xiaomi_popups", "Tillat popup-vinduer", "Tillat popup-vindauge")
+N("xiaomi_popups_footer",
+  "På Xiaomi-telefoner trenger SaveKey tillatelse til å vise popup-vinduer i bakgrunnen, ellers kan ikke opplåsingsskjermen åpnes når du trykker på SaveKey i en annen app.",
+  "På Xiaomi-telefonar treng SaveKey løyve til å vise popup-vindauge i bakgrunnen, elles kan ikkje opplåsingsskjermen opnast når du trykkjer på SaveKey i ein annan app.")

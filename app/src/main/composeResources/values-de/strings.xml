@@ -262,4 +262,14 @@
     <string name="remove_unused_icons">Ungenutzte eigene Symbole entfernen</string>
     <string name="change">Ändern</string>
     <string name="new_password">Neues Passwort</string>
+    <string name="previous_version">Frühere Version</string>
+    <string name="restore">Wiederherstellen</string>
+    <string name="restore_version_title">Diese Version wiederherstellen?</string>
+    <string name="restore_version_text">Die aktuelle Version bleibt im Verlauf erhalten.</string>
+    <string name="version_restored">Version wiederhergestellt</string>
+    <string name="duplicate">Duplizieren</string>
+    <string name="copy_of">%1$s (Kopie)</string>
+    <string name="entry_duplicated">Eintrag dupliziert</string>
+    <string name="move">Verschieben</string>
+    <string name="move_to">Verschieben nach</string>
 </resources>

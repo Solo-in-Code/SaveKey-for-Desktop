@@ -262,4 +262,14 @@
     <string name="remove_unused_icons">Rimuovi icone personalizzate inutilizzate</string>
     <string name="change">Modifica</string>
     <string name="new_password">Nuova password</string>
+    <string name="previous_version">Versione precedente</string>
+    <string name="restore">Ripristina</string>
+    <string name="restore_version_title">Ripristinare questa versione?</string>
+    <string name="restore_version_text">La versione attuale viene conservata nella cronologia.</string>
+    <string name="version_restored">Versione ripristinata</string>
+    <string name="duplicate">Duplica</string>
+    <string name="copy_of">%1$s (copia)</string>
+    <string name="entry_duplicated">Voce duplicata</string>
+    <string name="move">Sposta</string>
+    <string name="move_to">Sposta in</string>
 </resources>

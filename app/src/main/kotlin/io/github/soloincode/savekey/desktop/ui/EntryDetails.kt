@@ -71,6 +71,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.clickable
+import io.github.soloincode.savekey.desktop.resources.history
+import io.github.soloincode.savekey.desktop.resources.delete
 import java.util.Locale
 
 /**
@@ -87,6 +90,8 @@ fun EntryDetails(
     clipboard: SecureClipboard,
     showByDefault: Boolean = false,
     onAdvanceOtp: (() -> Unit)? = null,
+    onShowVersion: ((KPEntry) -> Unit)? = null,
+    onDeleteVersion: ((KPEntry) -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -143,6 +148,28 @@ fun EntryDetails(
             if (entry.times.expires) {
                 HorizontalDivider(color = SK.colors.separator)
                 DateRow(stringResource(Res.string.expires), entry.times.expiry)
+            }
+        }
+        // Previous versions, newest first, as on iPhone: each opens read-only, with Restore.
+        val versions = remember(entry, version) { entry.history.reversed() }
+        if (onShowVersion != null && versions.isNotEmpty()) {
+            Heading(stringResource(Res.string.history) + " (${versions.size})")
+            Section {
+                versions.forEachIndexed { i, v ->
+                    Row(Modifier.fillMaxWidth().clickable { onShowVersion(v) }.padding(horizontal = 12.dp, vertical = 6.dp).testTag("version $i"),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(v.title.ifBlank { stringResource(Res.string.no_title) }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                            Text(formatDate(v.times.lastModification), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                        }
+                        if (onDeleteVersion != null) {
+                            TextButton(onClick = { onDeleteVersion(v) }, modifier = Modifier.testTag("delete version $i")) {
+                                Text(stringResource(Res.string.delete), color = SK.colors.red)
+                            }
+                        }
+                    }
+                    if (i < versions.lastIndex) HorizontalDivider(color = SK.colors.separator)
+                }
             }
         }
     }

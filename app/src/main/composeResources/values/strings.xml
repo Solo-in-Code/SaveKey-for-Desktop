@@ -284,4 +284,15 @@
     <string name="remove_unused_icons">Remove unused custom icons</string>
     <string name="change">Change</string>
     <string name="new_password">New password</string>
+    <!-- History, duplicate and move -->
+    <string name="previous_version">Previous version</string>
+    <string name="restore">Restore</string>
+    <string name="restore_version_title">Restore this version?</string>
+    <string name="restore_version_text">The current version is kept in the history.</string>
+    <string name="version_restored">Version restored</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="copy_of">%1$s (copy)</string>
+    <string name="entry_duplicated">Entry duplicated</string>
+    <string name="move">Move</string>
+    <string name="move_to">Move to</string>
 </resources>

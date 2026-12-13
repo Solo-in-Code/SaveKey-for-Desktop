@@ -85,6 +85,15 @@ import io.github.soloincode.savekey.desktop.resources.one_time_code
 import io.github.soloincode.savekey.desktop.resources.password
 import io.github.soloincode.savekey.desktop.resources.username
 import io.github.soloincode.savekey.desktop.resources.database_settings
+import io.github.soloincode.savekey.desktop.resources.copy_of
+import io.github.soloincode.savekey.desktop.resources.previous_version
+import io.github.soloincode.savekey.desktop.resources.restore
+import io.github.soloincode.savekey.desktop.resources.restore_version_title
+import io.github.soloincode.savekey.desktop.resources.restore_version_text
+import io.github.soloincode.savekey.desktop.resources.duplicate
+import io.github.soloincode.savekey.desktop.resources.move
+import io.github.soloincode.savekey.desktop.resources.move_to
+import io.github.soloincode.savekey.desktop.resources.done
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -122,6 +131,12 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 
     var generating by remember { mutableStateOf(false) }
     var showingDbSettings by remember(db) { mutableStateOf(false) }
+    // A previous version of the selected entry, shown read-only (with Restore) instead of the entry.
+    var shownVersion by remember(db) { mutableStateOf<KPEntry?>(null) }
+    var movingEntry by remember(db) { mutableStateOf<UUID?>(null) }
+    var movingGroup by remember(db) { mutableStateOf<UUID?>(null) }
+    var restoring by remember(db) { mutableStateOf(false) }
+    val copyOf = stringResource(Res.string.copy_of, "%s")
     val search = remember { FocusRequester() }
     val passwordLabel = stringResource(Res.string.password)
     val usernameLabel = stringResource(Res.string.username)
@@ -138,6 +153,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 
     /** Leaves the editor first, asking if there are unsaved changes. */
     fun leaving(then: () -> Unit) {
+        shownVersion = null
         val d = draft
         val o = original
         if (editing != null && d != null && o != null && !d.sameAs(o)) {
@@ -261,6 +277,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         TextButton(onClick = { ask = Ask.NewGroup(group.uuid) }) { Text(stringResource(Res.string.new_group)) }
                         if (group !== db.root && group !== db.recycleBin) {
                             TextButton(onClick = { ask = Ask.RenameGroup(group.uuid) }) { Text(stringResource(Res.string.rename)) }
+                            TextButton(onClick = { movingGroup = group.uuid }, modifier = Modifier.testTag("move group")) {
+                                Text(stringResource(Res.string.move) + "…")
+                            }
                             TextButton(onClick = { ask = Ask.DeleteGroup(group.uuid) }) {
                                 Text(stringResource(Res.string.delete), color = SK.colors.red)
                             }
@@ -327,17 +346,51 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     )
                 } else if (entry != null) {
                     Column {
-                        if (writable) {
-                            Row(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
-                                TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
-                                    modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
-                                TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
-                                    Text(stringResource(Res.string.delete), color = SK.colors.red)
+                        val previous = shownVersion?.takeIf { v -> entry.history.any { it === v } }
+                        if (previous != null) {
+                            Row(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(stringResource(Res.string.previous_version), style = MaterialTheme.typography.titleMedium,
+                                    color = SK.colors.secondaryText, modifier = Modifier.padding(start = 12.dp).weight(1f))
+                                if (writable) {
+                                    TextButton(onClick = { restoring = true }, modifier = Modifier.testTag("restore")) {
+                                        Text(stringResource(Res.string.restore))
+                                    }
+                                }
+                                TextButton(onClick = { shownVersion = null }, modifier = Modifier.testTag("current version")) {
+                                    Text(stringResource(Res.string.done))
                                 }
                             }
+                            EntryDetails(previous, db.meta.customIcon(previous.customIconUUID), state.changes, state.clipboard,
+                                state.settings.showPasswordsByDefault)
+                        } else {
+                            if (writable) {
+                                Row(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+                                    TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
+                                        modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
+                                    TextButton(onClick = {
+                                        // As on iPhone: "Title (copy)" in the same group, without the history.
+                                        val parent = entry.parent ?: db.root
+                                        val copy = entry.duplicate(copyOf.replace("%s", entry.title))
+                                        parent.add(copy)
+                                        entryId = copy.uuid
+                                        state.commit()
+                                    }, modifier = Modifier.testTag("duplicate entry")) { Text(stringResource(Res.string.duplicate)) }
+                                    TextButton(onClick = { movingEntry = entry.uuid }, modifier = Modifier.testTag("move entry")) {
+                                        Text(stringResource(Res.string.move) + "…")
+                                    }
+                                    TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
+                                        Text(stringResource(Res.string.delete), color = SK.colors.red)
+                                    }
+                                }
+                            }
+                            EntryDetails(entry, db.meta.customIcon(entry.customIconUUID), state.changes, state.clipboard, state.settings.showPasswordsByDefault,
+                                onAdvanceOtp = if (writable) ({ advanceOtp(entry) }) else null,
+                                onShowVersion = { shownVersion = it },
+                                onDeleteVersion = if (writable) ({ v ->
+                                    entry.history.remove(v)
+                                    state.commit()
+                                }) else null)
                         }
-                        EntryDetails(entry, db.meta.customIcon(entry.customIconUUID), state.changes, state.clipboard, state.settings.showPasswordsByDefault,
-                            onAdvanceOtp = if (writable) ({ advanceOtp(entry) }) else null)
                     }
                 }
             }
@@ -346,6 +399,43 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     }
 
     if (generating) GeneratorDialog(state.settings.generator, state.clipboard, onDismiss = { generating = false })
+
+    movingEntry?.let { id -> db.entry(id) }?.let { e ->
+        GroupPickerDialog(db, stringResource(Res.string.move_to), current = e.parent, allowed = { true }, onDismiss = { movingEntry = null }) { target ->
+            movingEntry = null
+            if (target !== e.parent) {
+                db.move(e, target)
+                state.commit()
+            }
+        }
+    }
+    movingGroup?.let { id -> db.group(id) }?.let { g ->
+        GroupPickerDialog(db, stringResource(Res.string.move_to), current = g.parent, allowed = { it !== g && !it.isDescendantOf(g) },
+            onDismiss = { movingGroup = null }) { target ->
+            movingGroup = null
+            if (target !== g.parent && db.move(g, target)) state.commit()
+        }
+    }
+    if (restoring) {
+        val e = entry
+        val previous = shownVersion
+        if (e != null && previous != null) {
+            ConfirmDialog(
+                stringResource(Res.string.restore_version_title), stringResource(Res.string.restore_version_text),
+                stringResource(Res.string.restore), destructive = false,
+                onConfirm = {
+                    // The current version goes into the history first, as on iPhone.
+                    e.backupToHistory(db.meta.historyMaxItems, db.meta.historyMaxSize)
+                    e.restore(from = previous)
+                    shownVersion = null
+                    state.commit()
+                },
+                onDismiss = { restoring = false },
+            )
+        } else {
+            restoring = false
+        }
+    }
 
     when (val a = ask) {
         is Ask.DeleteEntry -> db.entry(a.uuid)?.let { e ->

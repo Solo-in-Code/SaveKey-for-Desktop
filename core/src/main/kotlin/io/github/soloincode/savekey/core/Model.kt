@@ -188,6 +188,39 @@ class KPEntry(var uuid: UUID = UUID.randomUUID()) {
         other.history.mapTo(history) { it.copy(includeHistory = false) }
     }
 
+    /**
+     * Copies the content of another entry (not its identity, location or history) and marks this
+     * one modified: restoring a previous version, as on iPhone. Back up to history first.
+     */
+    fun restore(from: KPEntry) {
+        iconID = from.iconID
+        customIconUUID = from.customIconUUID
+        foregroundColor = from.foregroundColor
+        backgroundColor = from.backgroundColor
+        overrideURL = from.overrideURL
+        tags = from.tags
+        fields.clear()
+        from.fields.mapTo(fields) { it.copy() }
+        attachments.clear()
+        attachments.addAll(from.attachments)
+        autoType = from.autoType?.deepCopy()
+        customData = from.customData
+        times.expires = from.times.expires
+        times.expiry = from.times.expiry
+        times.touch(modified = true)
+    }
+
+    /**
+     * A new entry (new identity, created now, no history) with this entry's content and [title]:
+     * "Duplicate", as on iPhone. It is not in any group yet.
+     */
+    fun duplicate(title: String): KPEntry {
+        val dup = KPEntry()
+        dup.restore(from = copy(includeHistory = false))
+        dup.title = title
+        return dup
+    }
+
     /** Records the current state in the history, trimming to [maxItems] (negative = unlimited). */
     fun backupToHistory(maxItems: Int, maxSize: Int = -1) {
         history.add(copy(includeHistory = false))
