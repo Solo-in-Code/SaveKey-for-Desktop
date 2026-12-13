@@ -13,15 +13,17 @@ attached to the session with push access).
 | Project | Repository | What it is | Status |
 |---|---|---|---|
 | SaveKey for iPhone | [SaveKey-for-Iphone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) | SwiftUI app. **The reference**: complete in every feature. | Released (v1.0.0, v1.1.0) |
-| SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0; v1.1.0 next) |
+| SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0, v1.1.0) |
 | SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | This repository. | Not released yet |
 | InLines | [InLines](https://github.com/Solo-in-Code/InLines) | Post-quantum, peer-to-peer sync of `.kdbx` files between your own devices (Rust core; Apple, Android, Linux, Windows apps). The SaveKey apps open the files it keeps in step. | Not finished yet |
 
 **Parity rule.** SaveKey for iPhone is the reference. Android and Desktop follow it: same features,
 same behaviour, same words, same database files. Anything one of them is missing, can't have on its
-platform, or has that is unique to it is recorded in [FEATURES.md](FEATURES.md), the shared feature
-list (it moves to the iPhone repository once added there). When in doubt about how something
-should work, read the iPhone code (`Shared/`, `App/`, `Packages/KeePassCore/`), then Android's.
+platform, or has that is unique to it is recorded in [FEATURES.md](https://github.com/Solo-in-Code/SaveKey-for-Iphone/blob/main/FEATURES.md), the
+shared feature list, kept in the SaveKey for iPhone repository. **This project keeps the Desktop
+column up to date** through pull requests there (the iPhone repository attached with push access),
+whenever a Desktop feature lands or changes. When in doubt about how something should work, read
+the iPhone code (`Shared/`, `App/`, `Packages/KeePassCore/`), then Android's.
 
 **Requests between projects** go as GitHub issues in the repository that has to act, linking back
 to the one that asked (for example an engine change for Desktop is an issue in SaveKey for Android).
