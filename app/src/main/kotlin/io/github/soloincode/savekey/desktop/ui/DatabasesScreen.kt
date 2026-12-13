@@ -60,6 +60,8 @@ import io.github.soloincode.savekey.desktop.resources.logo
 import io.github.soloincode.savekey.desktop.resources.ms_database
 import io.github.soloincode.savekey.desktop.resources.ms_description_outline
 import org.jetbrains.compose.resources.painterResource
+import io.github.soloincode.savekey.desktop.data.Screen
+import io.github.soloincode.savekey.desktop.resources.new_database
 import org.jetbrains.compose.resources.stringResource
 
 /** The start screen: the databases opened before, and opening another one. */
@@ -134,6 +136,10 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
                 Icon(painterResource(Res.drawable.ms_description_outline), contentDescription = null, modifier = Modifier.size(22.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(openTitle, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
+            }
+            Spacer(Modifier.height(8.dp))
+            TextButton(onClick = { state.screen = Screen.NewDatabase }, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+                Text(stringResource(Res.string.new_database), fontSize = 17.sp, color = c.accent)
             }
             error?.let { Text(it, color = c.red, modifier = Modifier.padding(top = 8.dp)) }
             Spacer(Modifier.height(12.dp))
