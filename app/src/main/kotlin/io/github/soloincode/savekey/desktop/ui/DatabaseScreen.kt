@@ -84,6 +84,7 @@ import io.github.soloincode.savekey.desktop.resources.generator
 import io.github.soloincode.savekey.desktop.resources.one_time_code
 import io.github.soloincode.savekey.desktop.resources.password
 import io.github.soloincode.savekey.desktop.resources.username
+import io.github.soloincode.savekey.desktop.resources.database_settings
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -120,6 +121,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     val writable = state.isWritable
 
     var generating by remember { mutableStateOf(false) }
+    var showingDbSettings by remember(db) { mutableStateOf(false) }
     val search = remember { FocusRequester() }
     val passwordLabel = stringResource(Res.string.password)
     val usernameLabel = stringResource(Res.string.username)
@@ -177,6 +179,11 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     fun shortcut(s: Shortcut): Boolean {
         val e = entry
         if (ask != null || generating) return false
+        if (showingDbSettings) {
+            if (s != Shortcut.Lock) return false
+            state.lock()
+            return true
+        }
         if (editing != null) {
             when (s) {
                 Shortcut.Escape -> leaving {}
@@ -206,6 +213,11 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         onDispose { state.shortcuts = null }
     }
 
+    if (showingDbSettings) {
+        DatabaseSettingsScreen(state, ref, db, onClose = { showingDbSettings = false })
+        return
+    }
+
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(db.meta.databaseName.ifBlank { ref.displayName }, style = MaterialTheme.typography.titleLarge,
@@ -221,6 +233,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 modifier = Modifier.width(360.dp).focusRequester(search).testTag("search"),
             )
             Spacer(Modifier.width(12.dp))
+            TextButton(onClick = { leaving { showingDbSettings = true } }, modifier = Modifier.testTag("database settings")) {
+                Text(stringResource(Res.string.database_settings))
+            }
             TextButton(onClick = { generating = true }) { Text(stringResource(Res.string.generator)) }
             TextButton(onClick = { leaving { state.showingSettings = true } }) { Text(stringResource(Res.string.settings)) }
             TextButton(onClick = { state.lock() }) { Text(stringResource(Res.string.lock)) }

@@ -7,6 +7,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import io.github.soloincode.savekey.core.CompositeKey
 import io.github.soloincode.savekey.core.Database
+import io.github.soloincode.savekey.core.DatabaseSettings
+import io.github.soloincode.savekey.core.applySettings
+import io.github.soloincode.savekey.core.noteMasterKeyChanged
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -17,6 +20,7 @@ sealed interface Screen {
     data object Databases : Screen
     data class Unlock(val ref: DatabaseRef) : Screen
     data class Open(val ref: DatabaseRef) : Screen
+    data object NewDatabase : Screen
 }
 
 /**
@@ -69,6 +73,27 @@ class AppState(
         saver.start(ref.file, unlocked.database, unlocked.key, unlocked.fileHash, isWritable) { changes++ }
         // Key files are remembered unless "Remember key files" is off (as on iPhone and Android).
         screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }))
+    }
+
+    /**
+     * A new master key (Database settings): saved at once. The file is still read with the old key
+     * until then, so changes saved elsewhere meanwhile are merged in first. [keyFilePath] is the
+     * key file to offer when unlocking next time (if key files are remembered).
+     */
+    fun changeMasterKey(newKey: CompositeKey, keyFilePath: String?) {
+        val db = database ?: return
+        key = newKey
+        db.noteMasterKeyChanged()
+        saver.keyChanged(newKey)
+        (screen as? Screen.Open)?.let { screen = Screen.Open(store.unlocked(it.ref, keyFilePath.takeIf { settings.rememberKeyFiles })) }
+        commit()
+    }
+
+    /** New encryption settings (Database settings): saved at once, which derives the key again. */
+    fun updateSettings(newSettings: DatabaseSettings) {
+        val db = database ?: return
+        db.applySettings(newSettings)
+        commit()
     }
 
     /** Call after changing the database: redraws the screens and saves the file. */

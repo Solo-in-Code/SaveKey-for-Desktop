@@ -41,8 +41,8 @@ Android code and the Desktop code. It moves to the SaveKey for iPhone repository
 | Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | ✅ (scanning ?) | ❌ |
 | Secure notes | New note, Notes folder behaviour | ✅ | ✅ | ❌ |
 | Generator | Passwords (4–128, look-alikes, include/exclude), EFF passphrases | ✅ | ✅ | ✅ |
-| Databases | New database | ✅ | ✅ | ❌ |
-| | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ❌ |
+| Databases | New database | ✅ | ✅ | ✅ |
+| | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ✅ |
 | AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill | ✅ Android Autofill, inline suggestions | ❌ planned: auto-type, then browser integration |
 | Sync | Check the file every few seconds, merge like KeePassXC, read-only shows the latest | ✅ | ✅ | ✅ (every 3 s) |
 | | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ? | 🟡 reopens the same path, so a replaced file is followed |

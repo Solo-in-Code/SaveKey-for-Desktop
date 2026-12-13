@@ -140,18 +140,18 @@ fun GeneratorDialog(settings: GeneratorSettings, clipboard: SecureClipboard, onD
                     if (usesPassphrase) {
                         Header(stringResource(Res.string.passphrase))
                         Card {
-                            Line {
+                            OptionLine {
                                 Text(stringResource(Res.string.words_n, pp.wordCount), modifier = Modifier.weight(1f))
                                 TextButton(onClick = { pp = pp.copy(wordCount = pp.wordCount - 1) }, enabled = pp.wordCount > 3) { Text("−", fontSize = 20.sp) }
                                 TextButton(onClick = { pp = pp.copy(wordCount = pp.wordCount + 1) }, enabled = pp.wordCount < 12) { Text("+", fontSize = 20.sp) }
                             }
-                            Line {
+                            OptionLine {
                                 Text(stringResource(Res.string.separator), modifier = Modifier.weight(1f))
                                 OutlinedTextField(pp.separator, { pp = pp.copy(separator = it.take(3)) }, singleLine = true,
                                     placeholder = { Text(stringResource(Res.string.none)) },
                                     textStyle = TextStyle(fontFamily = FontFamily.Monospace), modifier = Modifier.width(110.dp))
                             }
-                            Toggle(stringResource(Res.string.add_a_digit), pp.appendDigit) { pp = pp.copy(appendDigit = it) }
+                            Option(stringResource(Res.string.add_a_digit), pp.appendDigit) { pp = pp.copy(appendDigit = it) }
                         }
                         Spacer(Modifier.height(12.dp))
                         Segmented(
@@ -172,20 +172,20 @@ fun GeneratorDialog(settings: GeneratorSettings, clipboard: SecureClipboard, onD
                         }
                         Header(stringResource(Res.string.characters))
                         Card {
-                            Toggle(stringResource(Res.string.gen_uppercase), po.uppercase) { po = po.copy(uppercase = it) }
-                            Toggle(stringResource(Res.string.gen_lowercase), po.lowercase) { po = po.copy(lowercase = it) }
-                            Toggle(stringResource(Res.string.gen_digits), po.digits) { po = po.copy(digits = it) }
-                            Toggle(stringResource(Res.string.gen_special), po.special) { po = po.copy(special = it) }
-                            Toggle(stringResource(Res.string.gen_brackets), po.brackets) { po = po.copy(brackets = it) }
-                            Toggle(stringResource(Res.string.gen_minus), po.minus) { po = po.copy(minus = it) }
-                            Toggle(stringResource(Res.string.gen_underscore), po.underline) { po = po.copy(underline = it) }
-                            Toggle(stringResource(Res.string.gen_space), po.space) { po = po.copy(space = it) }
-                            Toggle(stringResource(Res.string.gen_extended), po.extendedAscii) { po = po.copy(extendedAscii = it) }
+                            Option(stringResource(Res.string.gen_uppercase), po.uppercase) { po = po.copy(uppercase = it) }
+                            Option(stringResource(Res.string.gen_lowercase), po.lowercase) { po = po.copy(lowercase = it) }
+                            Option(stringResource(Res.string.gen_digits), po.digits) { po = po.copy(digits = it) }
+                            Option(stringResource(Res.string.gen_special), po.special) { po = po.copy(special = it) }
+                            Option(stringResource(Res.string.gen_brackets), po.brackets) { po = po.copy(brackets = it) }
+                            Option(stringResource(Res.string.gen_minus), po.minus) { po = po.copy(minus = it) }
+                            Option(stringResource(Res.string.gen_underscore), po.underline) { po = po.copy(underline = it) }
+                            Option(stringResource(Res.string.gen_space), po.space) { po = po.copy(space = it) }
+                            Option(stringResource(Res.string.gen_extended), po.extendedAscii) { po = po.copy(extendedAscii = it) }
                         }
                         Header(stringResource(Res.string.advanced))
                         Card {
-                            Toggle(stringResource(Res.string.gen_exclude_lookalikes), po.excludeAmbiguous) { po = po.copy(excludeAmbiguous = it) }
-                            Toggle(stringResource(Res.string.gen_every_group), po.requireEveryGroup) { po = po.copy(requireEveryGroup = it) }
+                            Option(stringResource(Res.string.gen_exclude_lookalikes), po.excludeAmbiguous) { po = po.copy(excludeAmbiguous = it) }
+                            Option(stringResource(Res.string.gen_every_group), po.requireEveryGroup) { po = po.copy(requireEveryGroup = it) }
                             OutlinedTextField(po.customCharacters, { po = po.copy(customCharacters = it) }, singleLine = true,
                                 label = { Text(stringResource(Res.string.gen_also_include)) },
                                 textStyle = TextStyle(fontFamily = FontFamily.Monospace),
@@ -215,12 +215,12 @@ private fun Card(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun Line(content: @Composable RowScope.() -> Unit) {
+private fun OptionLine(content: @Composable RowScope.() -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp), verticalAlignment = Alignment.CenterVertically, content = content)
 }
 
 @Composable
-private fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
+private fun Option(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { onChange(!checked) }.testTag(label),
         verticalAlignment = Alignment.CenterVertically) {
         Text(label, modifier = Modifier.weight(1f))
