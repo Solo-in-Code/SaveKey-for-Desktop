@@ -262,4 +262,14 @@
     <string name="remove_unused_icons">Fjern ubrukte eigne ikon</string>
     <string name="change">Endre</string>
     <string name="new_password">Nytt passord</string>
+    <string name="previous_version">Førre versjon</string>
+    <string name="restore">Gjenopprett</string>
+    <string name="restore_version_title">Gjenopprette denne versjonen?</string>
+    <string name="restore_version_text">Den noverande versjonen blir teken vare på i historikken.</string>
+    <string name="version_restored">Versjonen er gjenoppretta</string>
+    <string name="duplicate">Dupliser</string>
+    <string name="copy_of">%1$s (kopi)</string>
+    <string name="entry_duplicated">Oppføringa er duplisert</string>
+    <string name="move">Flytt</string>
+    <string name="move_to">Flytt til</string>
 </resources>

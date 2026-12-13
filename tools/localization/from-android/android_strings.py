@@ -346,3 +346,62 @@ A("card_images_footer",
   "As fotos da frente e do verso ficam na entrada, encriptadas com o resto da base de dados.")
 A("take_photo", "Foto aufnehmen", "Hacer foto", "Prendre une photo", "Scatta foto", "Tirar foto", "Tirar fotografia")
 A("choose_photo", "Foto auswählen", "Elegir foto", "Choisir une photo", "Scegli foto", "Escolher foto", "Escolher fotografia")
+
+# Synced folders and conflict copies: Android deletes the copy (no Recently Deleted) and has a file manager, not the Files app.
+A("conflict_copy_text",
+  "Ein Sync-Programm hat diese Kopie angelegt, weil die Datenbank gleichzeitig auf zwei Geräten geändert wurde. Führe sie zusammen, um die Änderungen von beiden zu behalten; die Kopie wird danach gelöscht.",
+  "Una herramienta de sincronización guardó esta copia porque la base de datos cambió en dos dispositivos a la vez. Combínala para conservar los cambios de ambos; después, la copia se elimina.",
+  "Un outil de synchronisation a conservé cette copie, car la base de données a été modifiée sur deux appareils en même temps. Fusionnez-la pour garder les modifications des deux ; la copie est ensuite supprimée.",
+  "Uno strumento di sincronizzazione ha conservato questa copia perché il database è stato modificato su due dispositivi contemporaneamente. Uniscila per mantenere le modifiche di entrambi; la copia viene poi eliminata.",
+  "Uma ferramenta de sincronização manteve esta cópia porque o banco de dados foi alterado em dois dispositivos ao mesmo tempo. Mescle-a para manter as alterações de ambos; depois, a cópia é apagada.",
+  "Uma ferramenta de sincronização guardou esta cópia porque a base de dados foi alterada em dois dispositivos ao mesmo tempo. Combine-a para manter as alterações de ambos; depois, a cópia é eliminada.")
+A("merge_other_key",
+  "„%1$s“ wurde mit einem anderen Passwort oder einer anderen Schlüsseldatei gespeichert, daher kann SaveKey sie nicht zusammenführen. Führe sie in KeePassXC zusammen oder lösche sie in deinem Dateimanager.",
+  "«%1$s» se guardó con otra contraseña u otro archivo de clave, así que SaveKey no puede combinarlo. Combínalo en KeePassXC o elimínalo en tu gestor de archivos.",
+  "« %1$s » a été enregistré avec un autre mot de passe ou un autre fichier clé : SaveKey ne peut donc pas le fusionner. Fusionnez-le dans KeePassXC ou supprimez-le dans votre gestionnaire de fichiers.",
+  "«%1$s» è stato salvato con una password o un file chiave diversi, quindi SaveKey non può unirlo. Uniscilo in KeePassXC oppure eliminalo nel tuo gestore file.",
+  "“%1$s” foi salvo com outra senha ou outro arquivo de chave, então o SaveKey não pode mesclá-lo. Mescle-o no KeePassXC ou apague-o no seu gerenciador de arquivos.",
+  "“%1$s” foi guardado com outra palavra-passe ou outro ficheiro de chave, por isso o SaveKey não o pode combinar. Combine-o no KeePassXC ou elimine-o no seu gestor de ficheiros.")
+A("merged_copy_deleted", "„%1$s“ zusammengeführt und gelöscht", "«%1$s» combinado y eliminado", "« %1$s » fusionné et supprimé",
+  "«%1$s» unito ed eliminato", "“%1$s” mesclado e apagado", "“%1$s” combinado e eliminado")
+A("merged_copy_delete_yourself", "„%1$s“ zusammengeführt. Lösche die Kopie in deinem Dateimanager.",
+  "«%1$s» combinado. Elimina la copia en tu gestor de archivos.", "« %1$s » fusionné. Supprimez la copie dans votre gestionnaire de fichiers.",
+  "«%1$s» unito. Elimina la copia nel tuo gestore file.", "“%1$s” mesclado. Apague a cópia no seu gerenciador de arquivos.",
+  "“%1$s” combinado. Elimine a cópia no seu gestor de ficheiros.")
+A("overwritten_text",
+  "Ein anderes Gerät oder Sync-Programm hat mehrmals eine Version der Datenbank ohne deine letzten Änderungen zurückgeschrieben. Deine Änderungen bleiben auf diesem Telefon erhalten, aber SaveKey speichert sie nicht mehr automatisch. Wenn du mit „rclone copy“ synchronisierst, verwende „rclone bisync“, damit Änderungen in beide Richtungen gehen.",
+  "Otro dispositivo o herramienta de sincronización ha vuelto a poner, más de una vez, una versión de la base de datos sin tus últimos cambios. Tus cambios se conservan en este teléfono, pero SaveKey ha dejado de guardarlos automáticamente. Si sincronizas con «rclone copy», usa «rclone bisync» para que los cambios vayan en ambos sentidos.",
+  "Un autre appareil ou outil de synchronisation a remis, plusieurs fois, une version de la base de données sans vos dernières modifications. Vos modifications sont conservées sur ce téléphone, mais SaveKey a cessé de les enregistrer automatiquement. Si vous synchronisez avec « rclone copy », utilisez « rclone bisync » pour que les modifications circulent dans les deux sens.",
+  "Un altro dispositivo o strumento di sincronizzazione ha ripristinato più volte una versione del database senza le tue ultime modifiche. Le modifiche restano su questo telefono, ma SaveKey ha smesso di salvarle automaticamente. Se sincronizzi con «rclone copy», usa «rclone bisync» così le modifiche vanno in entrambe le direzioni.",
+  "Outro dispositivo ou ferramenta de sincronização colocou de volta, mais de uma vez, uma versão do banco de dados sem suas últimas alterações. Suas alterações estão guardadas neste telefone, mas o SaveKey parou de salvá-las automaticamente. Se você sincroniza com “rclone copy”, use “rclone bisync” para que as alterações sigam nos dois sentidos.",
+  "Outro dispositivo ou ferramenta de sincronização repôs, mais de uma vez, uma versão da base de dados sem as suas últimas alterações. As alterações ficam guardadas neste telemóvel, mas o SaveKey deixou de as guardar automaticamente. Se sincroniza com “rclone copy”, use “rclone bisync” para que as alterações sigam nos dois sentidos.")
+
+# Keyboards: Android can't refuse other keyboards as iOS does, so SaveKey warns and offers the keyboard chooser.
+A("allow_other_keyboards_footer",
+  "Andere Tastaturen, auch KI-Tastaturen, können das, was du tippst, an ihre Entwickler senden. Android kann sie nicht von SaveKey fernhalten. Ist dies aus, warnt SaveKey dich, solange eine solche Tastatur aktiv ist, und lässt dich zur Tastatur wechseln, die mit deinem Telefon kam. Außerdem wird jede Tastatur gebeten, nicht zu lernen, was du in SaveKey tippst.",
+  "Otros teclados, incluidos los teclados con IA, pueden enviar lo que escribes a sus desarrolladores. Android no puede mantenerlos fuera de SaveKey, así que, si esta opción está desactivada, SaveKey te avisa mientras uno está en uso y te permite cambiar al teclado que venía con tu teléfono. Además, se pide a cada teclado que no aprenda lo que escribes en SaveKey.",
+  "D'autres claviers, y compris les claviers avec IA, peuvent envoyer ce que vous tapez à leurs développeurs. Android ne peut pas les tenir à l'écart de SaveKey : quand cette option est désactivée, SaveKey vous prévient tant qu'un tel clavier est utilisé et vous permet de passer au clavier fourni avec votre téléphone. Chaque clavier est aussi invité à ne pas apprendre ce que vous tapez dans SaveKey.",
+  "Altre tastiere, comprese quelle con IA, possono inviare ciò che scrivi ai loro sviluppatori. Android non può tenerle fuori da SaveKey, quindi quando questa opzione è disattivata SaveKey ti avvisa mentre ne usi una e ti permette di passare alla tastiera fornita con il telefono. A ogni tastiera viene anche chiesto di non imparare ciò che scrivi in SaveKey.",
+  "Outros teclados, incluindo teclados com IA, podem enviar o que você digita para os desenvolvedores deles. O Android não consegue mantê-los fora do SaveKey, então, quando esta opção está desativada, o SaveKey avisa enquanto um deles está em uso e deixa você trocar para o teclado que veio com o telefone. Também é pedido a cada teclado que não aprenda o que você digita no SaveKey.",
+  "Outros teclados, incluindo teclados com IA, podem enviar o que escreve para os respetivos programadores. O Android não os consegue manter fora do SaveKey; por isso, quando esta opção está desativada, o SaveKey avisa enquanto um deles está em uso e permite mudar para o teclado que veio com o telemóvel. Também é pedido a cada teclado que não aprenda o que escreve no SaveKey.")
+A("other_keyboard_title", "Diese Tastatur kam nicht mit deinem Telefon", "Este teclado no venía con tu teléfono", "Ce clavier n'est pas fourni avec votre téléphone",
+  "Questa tastiera non è fornita con il telefono", "Este teclado não veio com o seu telefone", "Este teclado não veio com o seu telemóvel")
+A("other_keyboard_text",
+  "Sie kann das, was du tippst, an ihren Entwickler senden. Wechsle zur Tastatur, die mit deinem Telefon kam, oder schalte in den Einstellungen „Andere Tastaturen erlauben“ ein.",
+  "Puede enviar lo que escribes a su desarrollador. Cambia al teclado que venía con tu teléfono o activa «Permitir otros teclados» en Ajustes.",
+  "Il peut envoyer ce que vous tapez à son développeur. Passez au clavier fourni avec votre téléphone, ou activez « Autoriser d'autres claviers » dans les réglages.",
+  "Potrebbe inviare ciò che scrivi al suo sviluppatore. Passa alla tastiera fornita con il telefono oppure attiva «Consenti altre tastiere» nelle impostazioni.",
+  "Ele pode enviar o que você digita para o desenvolvedor. Troque para o teclado que veio com o telefone ou ative “Permitir outros teclados” nos Ajustes.",
+  "Pode enviar o que escreve para o programador. Mude para o teclado que veio com o telemóvel ou ative “Permitir outros teclados” nas Definições.")
+A("switch_keyboard", "Tastatur wechseln", "Cambiar de teclado", "Changer de clavier", "Cambia tastiera", "Trocar teclado", "Mudar de teclado")
+
+# AutoFill on Xiaomi phones: MIUI blocks AutoFill's unlock screen without the pop-up windows permission.
+A("xiaomi_popups", "Pop-up-Fenster erlauben", "Permitir ventanas emergentes", "Autoriser les fenêtres pop-up",
+  "Consenti finestre pop-up", "Permitir janelas pop-up", "Permitir janelas pop-up")
+A("xiaomi_popups_footer",
+  "Auf Xiaomi-Telefonen braucht SaveKey die Berechtigung, Pop-up-Fenster im Hintergrund anzuzeigen. Sonst kann sich der Entsperrbildschirm nicht öffnen, wenn du in einer anderen App auf SaveKey tippst.",
+  "En los teléfonos Xiaomi, SaveKey necesita el permiso para mostrar ventanas emergentes en segundo plano; si no, su pantalla de desbloqueo no puede abrirse cuando tocas SaveKey en otra app.",
+  "Sur les téléphones Xiaomi, SaveKey a besoin de l'autorisation d'afficher des fenêtres pop-up en arrière-plan ; sinon, son écran de déverrouillage ne peut pas s'ouvrir quand vous touchez SaveKey dans une autre app.",
+  "Sui telefoni Xiaomi, SaveKey ha bisogno del permesso di mostrare finestre pop-up in background; altrimenti la sua schermata di sblocco non può aprirsi quando tocchi SaveKey in un'altra app.",
+  "Nos telefones Xiaomi, o SaveKey precisa da permissão para mostrar janelas pop-up em segundo plano; caso contrário, a tela de desbloqueio não abre quando você toca no SaveKey em outro app.",
+  "Nos telemóveis Xiaomi, o SaveKey precisa da permissão para mostrar janelas pop-up em segundo plano; caso contrário, o ecrã de desbloqueio não abre quando toca no SaveKey noutra app.")

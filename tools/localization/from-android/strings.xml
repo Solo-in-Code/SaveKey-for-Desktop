@@ -392,4 +392,66 @@
     <string name="add_entry">Add entry</string>
     <string name="take_photo">Take photo</string>
     <string name="choose_photo">Choose photo</string>
+
+    <!-- Synced folders, conflict copies and read-only (same wording as the iPhone app) -->
+    <string name="open_from_synced_folder">Open from a synced folder</string>
+    <string name="follow_in_folder">Follow in folder…</string>
+    <string name="choose_folder">Choose folder…</string>
+    <string name="choose_database">Choose database</string>
+    <string name="no_databases_in_folder">No KeePass databases (.kdbx) in this folder.</string>
+    <string name="show_all_files">Show all files</string>
+    <string name="folder_picker_footer">SaveKey will open the database by its name in this folder, so it keeps working when a sync tool replaces the file with a new copy.</string>
+    <string name="conflict_copy">Conflict copy</string>
+    <string name="now_follows">SaveKey now follows “%1$s” in “%2$s”</string>
+    <string name="follows_folder">Follows the file in its folder</string>
+    <string name="opens_read_only">Opens read-only</string>
+    <string name="databases_footer_follow">If a sync tool such as rclone or Syncthing keeps replacing the file, use “Follow in folder…” so SaveKey finds it by its name.</string>
+    <string name="file_replaced_error">“%1$s” was replaced by a new copy, moved or renamed, so SaveKey can’t find it. Choose the folder that contains it, and SaveKey will follow the file by its name from now on.</string>
+    <string name="not_in_folder_error">“%1$s” is no longer in the folder “%2$s”. If it was renamed, use “Follow in folder…” in the list of databases and pick it.</string>
+    <string name="folder_unavailable_error">The folder “%1$s” can’t be found. Choose it again.</string>
+    <string name="open_read_only">Open read-only</string>
+    <string name="opened_read_only">Opened read-only. Changes cannot be saved.</string>
+    <string name="open_savekey_to_choose_folder">Open SaveKey to choose the folder.</string>
+    <string name="file_replaced_title">The file was replaced by a new copy</string>
+    <string name="file_replaced_text">A sync tool replaced the database file, so SaveKey no longer sees its changes. Choose the folder that contains it, and SaveKey will follow the file by its name.</string>
+    <string name="conflict_copy_found">Conflict copy found</string>
+    <string name="conflict_copy_text">A sync tool kept this copy because the database changed on two devices at the same time. Merge it to keep the changes from both; the copy is then deleted.</string>
+    <string name="merge">Merge</string>
+    <string name="merging">Merging…</string>
+    <string name="ignore_for_now">Ignore for now</string>
+    <string name="merge_failed_title">Couldn’t merge the copy</string>
+    <string name="merge_other_key">“%1$s” was saved with a different password or key file, so SaveKey can’t merge it. Merge it in KeePassXC, or delete it in your file manager.</string>
+    <string name="merged_copy_deleted">Merged “%1$s” and deleted the copy</string>
+    <string name="merged_copy_delete_yourself">Merged “%1$s”. Delete the copy in your file manager.</string>
+    <string name="overwritten_title">Your changes keep being overwritten</string>
+    <string name="overwritten_text">Another device or sync tool put back a version of the database without your latest changes, more than once. Your changes are kept on this phone, but SaveKey stopped saving them automatically. If you sync with “rclone copy”, use “rclone bisync” so changes go both ways.</string>
+    <string name="save_again">Save again</string>
+
+    <!-- Entry history, duplicating, editing groups (same wording as the iPhone app) -->
+    <string name="previous_version">Previous version</string>
+    <string name="restore">Restore</string>
+    <string name="restore_version_title">Restore this version?</string>
+    <string name="restore_version_text">The current version is kept in the history.</string>
+    <string name="version_restored">Version restored</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="copy_of">%1$s (copy)</string>
+    <string name="entry_duplicated">Entry duplicated</string>
+    <string name="edit_group">Edit group</string>
+    <string name="include_in_search">Include in search</string>
+    <string name="inherit">Inherit</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+
+    <!-- Screen sharing and keyboards (iPhone wording where Android works the same way) -->
+    <string name="hide_during_screen_sharing">Hide during screen sharing</string>
+    <string name="hide_during_screen_sharing_footer">While the screen is recorded, mirrored, shared or controlled remotely, for example by an AI assistant, SaveKey shows only its logo.</string>
+    <string name="allow_other_keyboards">Allow other keyboards</string>
+    <string name="allow_other_keyboards_footer">Other keyboards, including AI keyboards, can send what you type to their developers. Android can’t keep them out of SaveKey, so when this is off, SaveKey warns you while one is in use and lets you switch to the keyboard that came with your phone. Every keyboard is also asked not to learn what you type in SaveKey.</string>
+    <string name="other_keyboard_title">This keyboard didn’t come with your phone</string>
+    <string name="other_keyboard_text">It may send what you type to its developer. Switch to the keyboard that came with your phone, or turn on Allow other keyboards in Settings.</string>
+    <string name="switch_keyboard">Switch keyboard</string>
+
+    <!-- AutoFill on Xiaomi phones (MIUI, HyperOS) -->
+    <string name="xiaomi_popups">Allow pop-up windows</string>
+    <string name="xiaomi_popups_footer">On Xiaomi phones, SaveKey needs “Display pop-up windows while running in the background”, or its unlock screen can’t open when you tap SaveKey in another app.</string>
 </resources>
