@@ -6,7 +6,8 @@ column up to date through a pull request in this file.
 
 This first version was written from SaveKey for Desktop (December 2026), from the iPhone README, the
 Android code and the Desktop code. It moves to the SaveKey for iPhone repository once added there.
-**`?` marks what could not be confirmed from Android's code: the Android project should check it.**
+The Android column was checked by the SaveKey for Android project (12 December 2026). It describes
+Android's main branch.
 
 ✅ has it · 🟡 partly (see note) · ❌ not yet · ➖ not possible or not needed on that platform ·
 ⭐ unique to that app
@@ -16,7 +17,7 @@ Android code and the Desktop code. It moves to the SaveKey for iPhone repository
 | Formats | Read KDBX 3.1, 4.0, 4.1; save KDBX 4.x; AES-256, ChaCha20; Argon2d/id, AES-KDF; gzip | ✅ | ✅ | ✅ (Android's engine) |
 | Unlocking | Master password and/or key file (XML v1/v2, 32-byte, 64-hex, any file) | ✅ | ✅ | ✅ |
 | | Quick unlock (Face ID / Touch ID; fingerprint; system authentication) | ✅ | ✅ | ❌ planned: polkit, Windows Hello, Touch ID |
-| | Read-only mode, remembered per database | ✅ | ? | 🟡 only when the file can't be written |
+| | Read-only mode, remembered per database | ✅ | ✅ | 🟡 only when the file can't be written |
 | Browsing | Nested groups, search (all fields), sorting | ✅ | ✅ | ✅ |
 | | Custom icons, expired-entry markers | ✅ | ✅ | ✅ |
 | Appearance | Automatic / Light / Dark, logo colours for icons | ✅ | ✅ | ✅ |
@@ -27,32 +28,35 @@ Android code and the Desktop code. It moves to the SaveKey for iPhone repository
 | | Reveal with colour-coded characters | ✅ | ✅ | 🟡 colour-coded only in the generator |
 | | Strength meter | ✅ | ✅ | 🟡 only in the generator |
 | | Protected custom fields, notes | ✅ | ✅ | ✅ |
-| | Tags | ✅ | ? | 🟡 edited, not shown in details |
+| | Tags | ✅ | ✅ | 🟡 edited, not shown in details |
 | | Expiry | ✅ | ✅ | 🟡 shown, not edited |
 | | Attachments (preview, share/save, add, remove) | ✅ Quick Look | ✅ open, share, save | ✅ open in its app, save to…; no preview |
-| | Full history with restore | ✅ | 🟡 history kept and counted, no restore | 🟡 kept by the engine, not shown |
+| | Full history with restore | ✅ | ✅ | 🟡 kept by the engine, not shown |
 | One-time passwords | TOTP (SHA-1/256/512), HOTP, Steam; live countdown | ✅ | ✅ | ✅ |
 | | Set up by QR, `otpauth://` link or by hand | ✅ camera | ✅ camera, picture | ✅ picture (screenshot), link, by hand |
 | | Reads KeePassXC, KeePass 2.47+, legacy KeePassXC, KeeOtp formats | ✅ | ✅ (engine) | ✅ (engine) |
 | Editing | Create, edit, delete entries and groups; Recycle Bin | ✅ | ✅ | ✅ |
-| | Duplicate entries | ✅ | ❌ | ❌ |
+| | Group notes and "Include in search" | ✅ | ✅ | ❌ |
+| | Duplicate entries | ✅ | ✅ | ❌ |
 | | Move entries and groups | ✅ | ✅ | ❌ |
 | | 69 standard icons, custom icons from pictures | ✅ | ✅ | ✅ |
-| Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | ✅ (scanning ?) | ❌ |
+| Payment cards | New card, scan number/holder/expiry, brand, Luhn, KeePassDX template | ✅ | 🟡 no scanning (owner's choice); photos of the front and back can be kept | ❌ |
 | Secure notes | New note, Notes folder behaviour | ✅ | ✅ | ❌ |
 | Generator | Passwords (4–128, look-alikes, include/exclude), EFF passphrases | ✅ | ✅ | ✅ |
 | Databases | New database | ✅ | ✅ | ✅ |
 | | Database settings (name, Recycle Bin, history limits, cipher, KDF with calibration, compression, change master key) | ✅ | ✅ | ✅ |
 | AutoFill | Fill passwords in other apps / browsers | ✅ Password AutoFill | ✅ Android Autofill, inline suggestions | ❌ planned: auto-type, then browser integration |
 | Sync | Check the file every few seconds, merge like KeePassXC, read-only shows the latest | ✅ | ✅ | ✅ (every 3 s) |
-| | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ? | 🟡 reopens the same path, so a replaced file is followed |
-| | Offer conflict copies (rclone, Syncthing, Dropbox, Nextcloud, iCloud) for merging | ✅ | ? | ❌ |
-| | Backup of the previous version before each save | ? | ? | ⭐ (owner-only, in SaveKey's folder) |
+| | Keep working when sync tools replace the file ("Follow in folder") | ✅ | ✅ | 🟡 reopens the same path, so a replaced file is followed |
+| | Offer conflict copies (rclone, Syncthing, Dropbox, Nextcloud, iCloud) for merging | ✅ | ✅ also InLines' copies; the merged copy is deleted (no Recently Deleted on Android) | ❌ |
+| | Backup of the previous version before each save | ? | ✅ a private copy per database; each save is read back, and the copy is written back if it differs | ⭐ (owner-only, in SaveKey's folder) |
 | Security | Auto-lock in the background | ✅ | ✅ | ✅ (no SaveKey window active) |
 | | Privacy cover in the app switcher | ✅ | ✅ (FLAG_SECURE) | ➖ |
 | | Clipboard local-only with expiry; cleared when locking | ✅ | ✅ | ✅ (always cleared on quit) |
 | | Attachments in a protected temporary folder wiped on lock | ✅ | ✅ | ✅ (also on quit and start) |
 | Screen protection | Block screenshots, screen recording, AI screen readers | ✅ | ✅ | ➖ Linux has no way to do it |
+| | Hide during screen sharing (only the logo) | ✅ | ✅ Android 15+; earlier, Block screenshots blanks recordings | ➖ |
+| | Keep other (AI) keyboards out | ✅ Allow other keyboards, off by default | 🟡 Android can't refuse them: same setting, a warning with Switch keyboard; every keyboard is asked not to learn (incognito) | ➖ |
 | Desktop | Keyboard shortcuts (KeePassXC style) | ➖ | ➖ | ⭐ |
 | Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0 (v1.1.0 next) | ❌ (1.0.0 planned) |
 
