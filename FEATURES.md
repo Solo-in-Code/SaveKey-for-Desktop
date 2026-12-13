@@ -55,6 +55,8 @@ Android's main branch.
 | | Clipboard local-only with expiry; cleared when locking | ✅ | ✅ | ✅ (always cleared on quit) |
 | | Attachments in a protected temporary folder wiped on lock | ✅ | ✅ | ✅ (also on quit and start) |
 | Screen protection | Block screenshots, screen recording, AI screen readers | ✅ | ✅ | ➖ Linux has no way to do it |
+| | Hide during screen sharing (only the logo) | ✅ | ✅ Android 15+; earlier, Block screenshots blanks recordings | ➖ |
+| | Keep other (AI) keyboards out | ✅ Allow other keyboards, off by default | 🟡 Android can't refuse them: same setting, a warning with Switch keyboard; every keyboard is asked not to learn (incognito) | ➖ |
 | Desktop | Keyboard shortcuts (KeePassXC style) | ➖ | ➖ | ⭐ |
 | Releases | Published release | ✅ v1.0.0, v1.1.0 | ✅ v1.0.0 (v1.1.0 next) | ❌ (1.0.0 planned) |
 
