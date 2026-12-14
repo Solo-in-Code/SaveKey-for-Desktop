@@ -3,6 +3,12 @@ package io.github.soloincode.savekey.desktop.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.SwitchColors
+import androidx.compose.material3.SwitchDefaults
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.ui.Modifier
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
@@ -27,7 +33,11 @@ data class SaveKeyPalette(
     /** KeePass icons: orange symbol on a slate tile (light), slate on orange (dark). */
     val iconTile: Color,
     val iconSymbol: Color,
+    /** Links and text buttons: the logo's orange. */
     val accent: Color,
+    /** Filled buttons ("Open existing database", "Unlock"): the logo's orange, pastel, with dark text. */
+    val buttonFill: Color,
+    val onButtonFill: Color,
     val red: Color,
     val blue: Color,
     val green: Color,
@@ -42,6 +52,7 @@ object SaveKeyColors {
     val SlateRow = Color(0xFF334247)
     val Orange = Color(0xFFF15A30)
     val Ivory = Color(0xFFFFFFF0)
+    val OrangePastel = Color(0xFFF7A48D)
 
     val Light = SaveKeyPalette(
         background = Color(0xFFF2F2F7),
@@ -53,7 +64,9 @@ object SaveKeyColors {
         selected = Color(0x26336BC7),
         iconTile = Slate,
         iconSymbol = Orange,
-        accent = Color(0xFF336BC7),
+        accent = Orange,
+        buttonFill = OrangePastel,
+        onButtonFill = Slate,
         red = Color(0xFFFF3B30),
         blue = Color(0xFF007AFF),
         green = Color(0xFF34C759),
@@ -73,7 +86,9 @@ object SaveKeyColors {
         selected = Color(0x40669EF5),
         iconTile = Orange,
         iconSymbol = Slate,
-        accent = Color(0xFF669EF5),
+        accent = Orange,
+        buttonFill = OrangePastel,
+        onButtonFill = Slate,
         red = Color(0xFFFF453A),
         blue = Color(0xFF0A84FF),
         green = Color(0xFF30D158),
@@ -113,3 +128,26 @@ fun SaveKeyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () 
         MaterialTheme(colorScheme = scheme, content = content)
     }
 }
+
+/** A filled button in SaveKey's colours: pastel orange with dark text. */
+@Composable
+fun SKButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    content: @Composable RowScope.() -> Unit,
+) {
+    Button(
+        onClick = onClick, modifier = modifier, enabled = enabled,
+        colors = ButtonDefaults.buttonColors(containerColor = SK.colors.buttonFill, contentColor = SK.colors.onButtonFill),
+        content = content,
+    )
+}
+
+/** Switches as on iPhone and Android: green when on, with a white knob. */
+@Composable
+fun switchColors(): SwitchColors = SwitchDefaults.colors(
+    checkedTrackColor = SK.colors.green,
+    checkedThumbColor = Color.White,
+    checkedBorderColor = SK.colors.green,
+)

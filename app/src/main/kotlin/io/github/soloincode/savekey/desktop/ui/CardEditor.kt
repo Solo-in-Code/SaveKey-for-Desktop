@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
@@ -105,7 +104,7 @@ fun CardEditor(
         Row(Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(heading, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
             TextButton(onClick = onCancel) { Text(stringResource(Res.string.cancel)) }
-            Button(onClick = onSave, enabled = form.canSave, modifier = Modifier.testTag("save")) { Text(stringResource(Res.string.save)) }
+            SKButton(onClick = onSave, enabled = form.canSave, modifier = Modifier.testTag("save")) { Text(stringResource(Res.string.save)) }
         }
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(start = 24.dp, end = 24.dp, bottom = 24.dp)) {
             CardPreview(card, form.title, reveal)

@@ -64,7 +64,7 @@ fun Line(onClick: (() -> Unit)? = null, modifier: Modifier = Modifier, content: 
 fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
     Line(onClick = { onChange(!checked) }, modifier = Modifier.testTag(label)) {
         Text(label, modifier = Modifier.weight(1f))
-        Switch(checked, onCheckedChange = onChange)
+        Switch(checked, onCheckedChange = onChange, colors = switchColors())
     }
 }
 

@@ -17,7 +17,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -50,6 +49,7 @@ import io.github.soloincode.savekey.desktop.resources.remove_from_list_text
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.Color
@@ -130,7 +130,8 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
             Button(
                 onClick = open,
                 shape = RoundedCornerShape(12.dp),
-                colors = ButtonDefaults.buttonColors(containerColor = c.accent, contentColor = Color.White),
+                // The logo's orange, pastel, as SaveKey's other filled buttons.
+                colors = ButtonDefaults.buttonColors(containerColor = c.buttonFill, contentColor = c.onButtonFill),
                 modifier = Modifier.fillMaxWidth().height(50.dp),
             ) {
                 Icon(painterResource(Res.drawable.ms_description_outline), contentDescription = null, modifier = Modifier.size(22.dp))

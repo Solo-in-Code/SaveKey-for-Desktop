@@ -56,3 +56,4 @@ N("auto_type_not_allowed",
   "Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.",
   "Autoskriving treng løyve frå skrivebordet til å bruke tastaturet, og det vart ikkje gitt. Prøv igjen for å bli spurd på nytt.")
 N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebordet.", "Autoskriving er ikkje tilgjengeleg på dette skrivebordet.")
+N("fill", "Fyll ut", "Fyll ut")

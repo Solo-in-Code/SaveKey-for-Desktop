@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -215,7 +214,7 @@ fun OtpSetupDialog(
                     Text(stringResource(Res.string.one_time_password), style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
                     TextButton(onClick = onDismiss) { Text(stringResource(Res.string.cancel)) }
-                    Button(onClick = { config?.let(onSave) }, enabled = config != null, modifier = Modifier.testTag("otp save")) {
+                    SKButton(onClick = { config?.let(onSave) }, enabled = config != null, modifier = Modifier.testTag("otp save")) {
                         Text(stringResource(Res.string.save))
                     }
                 }

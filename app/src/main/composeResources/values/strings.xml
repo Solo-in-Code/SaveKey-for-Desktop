@@ -368,6 +368,7 @@
     <string name="prompt_quick_unlock_automatically">Ask for quick unlock automatically</string>
     <!-- Auto-type -->
     <string name="auto_type">Auto-type</string>
+    <string name="fill">Fill</string>
     <string name="auto_type_not_allowed">Auto-type needs the desktop’s permission to use the keyboard, and it wasn’t given. Try again to be asked again.</string>
     <string name="auto_type_unavailable">Auto-type isn’t available on this desktop.</string>
 </resources>

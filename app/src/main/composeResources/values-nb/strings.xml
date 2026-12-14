@@ -339,6 +339,7 @@
     <string name="authentication_cancelled">Autentiseringen ble avbrutt.</string>
     <string name="prompt_quick_unlock_automatically">Be om rask opplåsing automatisk</string>
     <string name="auto_type">Autoskriving</string>
+    <string name="fill">Fyll ut</string>
     <string name="auto_type_not_allowed">Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.</string>
     <string name="auto_type_unavailable">Autoskriving er ikke tilgjengelig på dette skrivebordet.</string>
 </resources>

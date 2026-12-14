@@ -134,3 +134,4 @@ D("auto_type_unavailable",
   "La digitazione automatica non è disponibile su questo desktop.",
   "A digitação automática não está disponível nesta área de trabalho.",
   "A digitação automática não está disponível neste ambiente de trabalho.")
+D("fill", "Ausfüllen", "Rellenar", "Remplir", "Compila", "Preencher", "Preencher")

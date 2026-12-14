@@ -339,6 +339,7 @@
     <string name="authentication_cancelled">A autenticação foi cancelada.</string>
     <string name="prompt_quick_unlock_automatically">Pedir o desbloqueio rápido automaticamente</string>
     <string name="auto_type">Digitação automática</string>
+    <string name="fill">Preencher</string>
     <string name="auto_type_not_allowed">A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.</string>
     <string name="auto_type_unavailable">A digitação automática não está disponível neste ambiente de trabalho.</string>
 </resources>

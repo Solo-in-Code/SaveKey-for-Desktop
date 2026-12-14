@@ -119,6 +119,7 @@ import org.jetbrains.compose.resources.StringResource
 import io.github.soloincode.savekey.desktop.resources.auto_type
 import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed
 import io.github.soloincode.savekey.desktop.resources.auto_type_unavailable
+import io.github.soloincode.savekey.desktop.resources.fill
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -170,6 +171,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     val autoTypeHere by produceState(false) { value = withContext(Dispatchers.IO) { state.autoTyper.isAvailable() } }
     var autoTypeMessage by remember { mutableStateOf<StringResource?>(null) }
     val autoTypeScope = rememberCoroutineScope()
+    val autoTypeShortcut = if (System.getProperty("os.name").orEmpty().startsWith("Mac")) "⌘⇧V" else "Ctrl+Shift+V"
     fun autoType(e: KPEntry) {
         val sequence = AutoTypeSequence.sequenceFor(e) ?: return
         // The values as they are now; typed after SaveKey's window is out of the way.
@@ -541,38 +543,41 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                 state.settings.showPasswordsByDefault)
                         } else {
                             val canAutoType = autoTypeHere && AutoTypeSequence.sequenceFor(entry) != null
-                            if (writable || canAutoType) {
-                                FlowRow(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
-                                    // Types into the app used before SaveKey, as KeePassXC does (also when read-only).
-                                    if (canAutoType) {
-                                        TextButton(onClick = { autoType(entry) }, modifier = Modifier.testTag("auto-type")) {
-                                            Text(stringResource(Res.string.auto_type))
-                                        }
+                            // "Fill": types into the app used before SaveKey (auto-type, as KeePassXC does; also
+                            // when read-only), with its shortcut beside it for those who prefer the keyboard.
+                            if (canAutoType) {
+                                Row(Modifier.padding(start = 24.dp, top = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                    SKButton(onClick = { autoType(entry) }, modifier = Modifier.testTag("auto-type")) {
+                                        Text(stringResource(Res.string.fill))
                                     }
-                                    if (writable) {
-                                        val isCard = PaymentCard.from(entry) != null
-                                        TextButton(onClick = {
-                                            if (isCard) startCard(Editing.Card(entry.uuid, null)) else startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry))
-                                        }, modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
-                                        // A card can also be edited as an ordinary entry, with all its fields, as on iPhone.
-                                        if (isCard) {
-                                            TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
-                                                modifier = Modifier.testTag("edit all fields")) { Text(stringResource(Res.string.edit_all_fields)) }
-                                        }
-                                        TextButton(onClick = {
-                                            // As on iPhone: "Title (copy)" in the same group, without the history.
-                                            val parent = entry.parent ?: db.root
-                                            val copy = entry.duplicate(copyOf.replace("%s", entry.title))
-                                            parent.add(copy)
-                                            entryId = copy.uuid
-                                            state.commit()
-                                        }, modifier = Modifier.testTag("duplicate entry")) { Text(stringResource(Res.string.duplicate)) }
-                                        TextButton(onClick = { movingEntry = entry.uuid }, modifier = Modifier.testTag("move entry")) {
-                                            Text(stringResource(Res.string.move) + "…")
-                                        }
-                                        TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
-                                            Text(stringResource(Res.string.delete), color = SK.colors.red)
-                                        }
+                                    Spacer(Modifier.width(12.dp))
+                                    Text(autoTypeShortcut, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                                }
+                            }
+                            if (writable) {
+                                FlowRow(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+                                    val isCard = PaymentCard.from(entry) != null
+                                    TextButton(onClick = {
+                                        if (isCard) startCard(Editing.Card(entry.uuid, null)) else startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry))
+                                    }, modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
+                                    // A card can also be edited as an ordinary entry, with all its fields, as on iPhone.
+                                    if (isCard) {
+                                        TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
+                                            modifier = Modifier.testTag("edit all fields")) { Text(stringResource(Res.string.edit_all_fields)) }
+                                    }
+                                    TextButton(onClick = {
+                                        // As on iPhone: "Title (copy)" in the same group, without the history.
+                                        val parent = entry.parent ?: db.root
+                                        val copy = entry.duplicate(copyOf.replace("%s", entry.title))
+                                        parent.add(copy)
+                                        entryId = copy.uuid
+                                        state.commit()
+                                    }, modifier = Modifier.testTag("duplicate entry")) { Text(stringResource(Res.string.duplicate)) }
+                                    TextButton(onClick = { movingEntry = entry.uuid }, modifier = Modifier.testTag("move entry")) {
+                                        Text(stringResource(Res.string.move) + "…")
+                                    }
+                                    TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
+                                        Text(stringResource(Res.string.delete), color = SK.colors.red)
                                     }
                                 }
                             }
