@@ -74,6 +74,9 @@ import kotlinx.coroutines.withContext
 import androidx.compose.foundation.clickable
 import io.github.soloincode.savekey.desktop.resources.history
 import io.github.soloincode.savekey.desktop.resources.delete
+import io.github.soloincode.savekey.desktop.resources.note
+import io.github.soloincode.savekey.desktop.resources.note_expired
+import io.github.soloincode.savekey.desktop.resources.copy_note
 import java.util.Locale
 
 /**
@@ -89,6 +92,8 @@ fun EntryDetails(
     version: Int,
     clipboard: SecureClipboard,
     showByDefault: Boolean = false,
+    /** A secure note: its text first, copied like a password (cleared later), as on iPhone. */
+    isNote: Boolean = false,
     onAdvanceOtp: (() -> Unit)? = null,
     onShowVersion: ((KPEntry) -> Unit)? = null,
     onDeleteVersion: ((KPEntry) -> Unit)? = null,
@@ -101,18 +106,31 @@ fun EntryDetails(
                 fontWeight = FontWeight.Bold)
         }
         if (entry.times.isExpired) {
-            Text(stringResource(Res.string.entry_expired, formatDate(entry.times.expiry)), color = SK.colors.red)
+            Text(stringResource(if (isNote) Res.string.note_expired else Res.string.entry_expired, formatDate(entry.times.expiry)), color = SK.colors.red)
         }
         Spacer(Modifier.height(16.dp))
-        Section {
-            val rows = buildList {
-                if (entry.userName.isNotEmpty()) add(Field(stringResource(Res.string.username), entry.userName, false))
-                if (entry.password.isNotEmpty()) add(Field(stringResource(Res.string.password), entry.password, true))
-                if (entry.url.isNotEmpty()) add(Field(stringResource(Res.string.url), entry.url, false, isUrl = true))
+        if (isNote && entry.notes.isNotBlank()) {
+            val noteLabel = stringResource(Res.string.note)
+            Section {
+                Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.Top) {
+                    SelectionContainer(Modifier.weight(1f)) { Text(entry.notes, modifier = Modifier.testTag("note text")) }
+                    TextButton(onClick = { clipboard.copy(entry.notes, noteLabel) }, modifier = Modifier.testTag("copy note")) {
+                        Text(stringResource(Res.string.copy_note))
+                    }
+                }
             }
-            rows.forEachIndexed { i, f ->
-                FieldRow(f, clipboard, entry, showByDefault)
-                if (i < rows.lastIndex) HorizontalDivider(color = SK.colors.separator)
+        }
+        if (entry.userName.isNotEmpty() || entry.password.isNotEmpty() || entry.url.isNotEmpty()) {
+            Section {
+                val rows = buildList {
+                    if (entry.userName.isNotEmpty()) add(Field(stringResource(Res.string.username), entry.userName, false))
+                    if (entry.password.isNotEmpty()) add(Field(stringResource(Res.string.password), entry.password, true))
+                    if (entry.url.isNotEmpty()) add(Field(stringResource(Res.string.url), entry.url, false, isUrl = true))
+                }
+                rows.forEachIndexed { i, f ->
+                    FieldRow(f, clipboard, entry, showByDefault)
+                    if (i < rows.lastIndex) HorizontalDivider(color = SK.colors.separator)
+                }
             }
         }
         val otpConfig = remember(entry, version) { OTPConfig.from(entry) }
@@ -136,7 +154,7 @@ fun EntryDetails(
             Heading(stringResource(Res.string.attachments))
             Section { AttachmentList(files) }
         }
-        if (entry.notes.isNotBlank()) {
+        if (!isNote && entry.notes.isNotBlank()) {
             Heading(stringResource(Res.string.notes))
             Section { SelectionContainer { Text(entry.notes, modifier = Modifier.padding(12.dp)) } }
         }
@@ -221,6 +239,10 @@ private fun Heading(text: String) {
 private fun Section(content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(SK.colors.row)) { content() }
 }
+
+/** The day only, as on iPhone for a note in a list. */
+fun formatDay(time: Instant): String =
+    DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Locale.getDefault()).withZone(ZoneId.systemDefault()).format(time)
 
 fun formatDate(time: Instant): String =
     DateTimeFormatter.ofLocalizedDateTime(FormatStyle.MEDIUM, FormatStyle.SHORT)

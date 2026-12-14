@@ -52,6 +52,7 @@
     <string name="expires">Utløper</string>
     <string name="history">Historikk</string>
     <string name="entry_expired">Denne oppføringen utløp %1$s.</string>
+    <string name="note_expired">Dette notatet utløp %1$s.</string>
     <string name="copy_named">Kopier %1$s</string>
     <string name="show_named">Vis %1$s</string>
     <string name="hide_named">Skjul %1$s</string>
@@ -282,4 +283,11 @@
     <string name="merged_copy_deleted">Slo sammen og slettet «%1$s»</string>
     <string name="merged_copy_delete_yourself">Slo sammen «%1$s». Slett kopien i filbehandleren.</string>
     <string name="merge_failed_title">Kunne ikke slå sammen kopien</string>
+    <string name="note">Notat</string>
+    <string name="new_note">Nytt notat</string>
+    <string name="new_note_in_notes">Nytt notat (i Notater)</string>
+    <string name="edit_note">Rediger notat</string>
+    <string name="no_notes_yet">Ingen notater ennå</string>
+    <string name="copy_note">Kopier notatet</string>
+    <string name="saved_in">Lagres i «%1$s»</string>
 </resources>
