@@ -108,6 +108,17 @@ import io.github.soloincode.savekey.desktop.resources.new_card_in_banking
 import io.github.soloincode.savekey.desktop.resources.edit_card
 import io.github.soloincode.savekey.desktop.resources.edit_all_fields
 import io.github.soloincode.savekey.desktop.resources.edit_group
+import io.github.soloincode.savekey.desktop.data.AutoTypeSequence
+import io.github.soloincode.savekey.desktop.data.AutoTyper
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.launch
+import org.jetbrains.compose.resources.StringResource
+import io.github.soloincode.savekey.desktop.resources.auto_type
+import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed
+import io.github.soloincode.savekey.desktop.resources.auto_type_unavailable
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -154,6 +165,32 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     val notesName = stringResource(Res.string.notes)
     val inNotes = SpecialFolder.NOTES.contains(group, db, notesName)
     fun isNote(e: KPEntry) = PaymentCard.from(e) == null && SpecialFolder.NOTES.contains(e, db, notesName)
+
+    // Auto-type: where the desktop offers it (the Remote Desktop portal on Wayland).
+    val autoTypeHere by produceState(false) { value = withContext(Dispatchers.IO) { state.autoTyper.isAvailable() } }
+    var autoTypeMessage by remember { mutableStateOf<StringResource?>(null) }
+    val autoTypeScope = rememberCoroutineScope()
+    fun autoType(e: KPEntry) {
+        val sequence = AutoTypeSequence.sequenceFor(e) ?: return
+        // The values as they are now; typed after SaveKey's window is out of the way.
+        val actions = AutoTypeSequence.actions(sequence, e)
+        autoTypeScope.launch {
+            when (withContext(Dispatchers.IO) { state.autoTyper.prepare() }) {
+                AutoTyper.Result.OK -> {
+                    state.minimizeWindow()
+                    delay(700)
+                    val typed = withContext(Dispatchers.IO) {
+                        // Closed after each use: GNOME shows a "remote control" mark while it is open; the
+                        // desktop's remembered permission makes the next one silent.
+                        state.autoTyper.type(actions).also { state.autoTyper.close() }
+                    }
+                    if (typed != AutoTyper.Result.OK) autoTypeMessage = Res.string.auto_type_unavailable
+                }
+                AutoTyper.Result.NOT_ALLOWED -> autoTypeMessage = Res.string.auto_type_not_allowed
+                AutoTyper.Result.UNAVAILABLE -> autoTypeMessage = Res.string.auto_type_unavailable
+            }
+        }
+    }
     // The Banking folder: new cards go there, as on iPhone.
     val bankingName = stringResource(Res.string.group_banking)
     val cardWord = stringResource(Res.string.card_word)
@@ -284,6 +321,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 inNotes -> startEditing(Editing.New(group.uuid, note = true), newNoteDraft(db))
                 else -> startEditing(Editing.New(group.uuid), EntryDraft.new(db))
             }
+            Shortcut.AutoType -> if (e != null && autoTypeHere && AutoTypeSequence.sequenceFor(e) != null) autoType(e) else return false
             Shortcut.EditEntry -> when {
                 !writable || e == null -> return false
                 PaymentCard.from(e) != null -> startCard(Editing.Card(e.uuid, null))
@@ -502,30 +540,39 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                             EntryDetails(previous, db.meta.customIcon(previous.customIconUUID), state.changes, state.clipboard,
                                 state.settings.showPasswordsByDefault)
                         } else {
-                            if (writable) {
-                                Row(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
-                                    val isCard = PaymentCard.from(entry) != null
-                                    TextButton(onClick = {
-                                        if (isCard) startCard(Editing.Card(entry.uuid, null)) else startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry))
-                                    }, modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
-                                    // A card can also be edited as an ordinary entry, with all its fields, as on iPhone.
-                                    if (isCard) {
-                                        TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
-                                            modifier = Modifier.testTag("edit all fields")) { Text(stringResource(Res.string.edit_all_fields)) }
+                            val canAutoType = autoTypeHere && AutoTypeSequence.sequenceFor(entry) != null
+                            if (writable || canAutoType) {
+                                FlowRow(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
+                                    // Types into the app used before SaveKey, as KeePassXC does (also when read-only).
+                                    if (canAutoType) {
+                                        TextButton(onClick = { autoType(entry) }, modifier = Modifier.testTag("auto-type")) {
+                                            Text(stringResource(Res.string.auto_type))
+                                        }
                                     }
-                                    TextButton(onClick = {
-                                        // As on iPhone: "Title (copy)" in the same group, without the history.
-                                        val parent = entry.parent ?: db.root
-                                        val copy = entry.duplicate(copyOf.replace("%s", entry.title))
-                                        parent.add(copy)
-                                        entryId = copy.uuid
-                                        state.commit()
-                                    }, modifier = Modifier.testTag("duplicate entry")) { Text(stringResource(Res.string.duplicate)) }
-                                    TextButton(onClick = { movingEntry = entry.uuid }, modifier = Modifier.testTag("move entry")) {
-                                        Text(stringResource(Res.string.move) + "…")
-                                    }
-                                    TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
-                                        Text(stringResource(Res.string.delete), color = SK.colors.red)
+                                    if (writable) {
+                                        val isCard = PaymentCard.from(entry) != null
+                                        TextButton(onClick = {
+                                            if (isCard) startCard(Editing.Card(entry.uuid, null)) else startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry))
+                                        }, modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
+                                        // A card can also be edited as an ordinary entry, with all its fields, as on iPhone.
+                                        if (isCard) {
+                                            TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
+                                                modifier = Modifier.testTag("edit all fields")) { Text(stringResource(Res.string.edit_all_fields)) }
+                                        }
+                                        TextButton(onClick = {
+                                            // As on iPhone: "Title (copy)" in the same group, without the history.
+                                            val parent = entry.parent ?: db.root
+                                            val copy = entry.duplicate(copyOf.replace("%s", entry.title))
+                                            parent.add(copy)
+                                            entryId = copy.uuid
+                                            state.commit()
+                                        }, modifier = Modifier.testTag("duplicate entry")) { Text(stringResource(Res.string.duplicate)) }
+                                        TextButton(onClick = { movingEntry = entry.uuid }, modifier = Modifier.testTag("move entry")) {
+                                            Text(stringResource(Res.string.move) + "…")
+                                        }
+                                        TextButton(onClick = { ask = Ask.DeleteEntry(entry.uuid) }, modifier = Modifier.testTag("delete entry")) {
+                                            Text(stringResource(Res.string.delete), color = SK.colors.red)
+                                        }
                                     }
                                 }
                             }
@@ -635,6 +682,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             onConfirm = a.then, onDismiss = { ask = null }, dismiss = stringResource(Res.string.keep_editing),
         )
         null -> {}
+    }
+    autoTypeMessage?.let {
+        MessageDialog(stringResource(Res.string.auto_type), stringResource(it), onDismiss = { autoTypeMessage = null })
     }
 }
 

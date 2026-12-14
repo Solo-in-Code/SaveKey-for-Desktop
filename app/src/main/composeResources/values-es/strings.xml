@@ -338,4 +338,7 @@
     <string name="quick_unlock_not_confirmed">Tu sistema no ha confirmado que eres tú. Desbloquea con tu contraseña maestra.</string>
     <string name="authentication_cancelled">Se canceló la autenticación.</string>
     <string name="prompt_quick_unlock_automatically">Pedir el desbloqueo rápido automáticamente</string>
+    <string name="auto_type">Autoescritura</string>
+    <string name="auto_type_not_allowed">La autoescritura necesita permiso del escritorio para usar el teclado, y no se concedió. Vuelve a intentarlo para que se te pregunte de nuevo.</string>
+    <string name="auto_type_unavailable">La autoescritura no está disponible en este escritorio.</string>
 </resources>

@@ -37,7 +37,12 @@ class AppState(
     val websiteIcons: WebsiteIconStore = WebsiteIconStore(scope),
     /** Quick unlock on this computer (the keyring and the system's prompt). */
     val quickUnlock: QuickUnlock = QuickUnlock.forThisComputer(),
+    /** Types into other apps (the desktop's Remote Desktop portal on Wayland). */
+    val autoTyper: AutoTyper = AutoTyper.forThisDesktop(),
 ) {
+    /** Minimises SaveKey's window, so the app used before it gets the keyboard back (auto-type). */
+    var minimizeWindow: () -> Unit = {}
+
     var screen by mutableStateOf<Screen>(Screen.Databases)
 
     /** The open database's keyboard shortcuts; the window passes it keys no field used. */
@@ -139,7 +144,10 @@ class AppState(
      * Closing SaveKey locks and always clears a copied value: nothing would be left to clear it
      * when its time is up.
      */
-    fun quit() = lock(clearClipboard = true)
+    fun quit() {
+        lock(clearClipboard = true)
+        autoTyper.close()
+    }
 
     private var background: Job? = null
 

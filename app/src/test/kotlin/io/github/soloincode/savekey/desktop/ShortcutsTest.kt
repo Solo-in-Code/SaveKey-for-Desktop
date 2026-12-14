@@ -25,6 +25,8 @@ class ShortcutsTest {
     @Test
     fun theKeys() {
         assertEquals(Shortcut.Search, shortcutOf(press(Key.F)))
+        assertEquals(Shortcut.AutoType, shortcutOf(press(Key.V, shift = true)))
+        assertEquals(null, shortcutOf(press(Key.V)))
         assertEquals(Shortcut.CopyUsername, shortcutOf(press(Key.B)))
         assertEquals(Shortcut.CopyPassword, shortcutOf(press(Key.C)))
         assertEquals(Shortcut.CopyOtp, shortcutOf(press(Key.T)))

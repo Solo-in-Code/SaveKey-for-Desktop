@@ -116,3 +116,21 @@ D("prompt_quick_unlock_automatically",
   "Chiedi automaticamente lo sblocco rapido",
   "Pedir o desbloqueio rápido automaticamente",
   "Pedir o desbloqueio rápido automaticamente")
+
+# Auto-type (Desktop only; the phones fill passwords with the system's AutoFill).
+D("auto_type", "Auto-Type", "Autoescritura", "Saisie automatique", "Digitazione automatica",
+  "Digitação automática", "Digitação automática")
+D("auto_type_not_allowed",
+  "Auto-Type braucht die Erlaubnis des Desktops, die Tastatur zu verwenden, und sie wurde nicht erteilt. Versuche es noch einmal, um erneut gefragt zu werden.",
+  "La autoescritura necesita permiso del escritorio para usar el teclado, y no se concedió. Vuelve a intentarlo para que se te pregunte de nuevo.",
+  "La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.",
+  "La digitazione automatica richiede il permesso del desktop per usare la tastiera, che non è stato concesso. Riprova per ricevere di nuovo la richiesta.",
+  "A digitação automática precisa da permissão da área de trabalho para usar o teclado, e ela não foi concedida. Tente de novo para ser perguntado outra vez.",
+  "A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.")
+D("auto_type_unavailable",
+  "Auto-Type ist auf diesem Desktop nicht verfügbar.",
+  "La autoescritura no está disponible en este escritorio.",
+  "La saisie automatique n'est pas disponible sur ce bureau.",
+  "La digitazione automatica non è disponibile su questo desktop.",
+  "A digitação automática não está disponível nesta área de trabalho.",
+  "A digitação automática não está disponível neste ambiente de trabalho.")

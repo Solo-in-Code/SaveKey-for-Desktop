@@ -338,4 +338,7 @@
     <string name="quick_unlock_not_confirmed">Systemet stadfesta ikkje at det er deg. Lås opp med hovudpassordet ditt.</string>
     <string name="authentication_cancelled">Autentiseringa vart avbroten.</string>
     <string name="prompt_quick_unlock_automatically">Be om rask opplåsing automatisk</string>
+    <string name="auto_type">Autoskriving</string>
+    <string name="auto_type_not_allowed">Autoskriving treng løyve frå skrivebordet til å bruke tastaturet, og det vart ikkje gitt. Prøv igjen for å bli spurd på nytt.</string>
+    <string name="auto_type_unavailable">Autoskriving er ikkje tilgjengeleg på dette skrivebordet.</string>
 </resources>

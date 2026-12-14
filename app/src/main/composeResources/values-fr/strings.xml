@@ -338,4 +338,7 @@
     <string name="quick_unlock_not_confirmed">Votre système n'a pas confirmé que c'est bien vous. Déverrouillez avec votre mot de passe principal.</string>
     <string name="authentication_cancelled">L'authentification a été annulée.</string>
     <string name="prompt_quick_unlock_automatically">Demander le déverrouillage rapide automatiquement</string>
+    <string name="auto_type">Saisie automatique</string>
+    <string name="auto_type_not_allowed">La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.</string>
+    <string name="auto_type_unavailable">La saisie automatique n'est pas disponible sur ce bureau.</string>
 </resources>

@@ -338,4 +338,7 @@
     <string name="quick_unlock_not_confirmed">Il sistema non ha confermato che sei tu. Sblocca con la tua password principale.</string>
     <string name="authentication_cancelled">L'autenticazione è stata annullata.</string>
     <string name="prompt_quick_unlock_automatically">Chiedi automaticamente lo sblocco rapido</string>
+    <string name="auto_type">Digitazione automatica</string>
+    <string name="auto_type_not_allowed">La digitazione automatica richiede il permesso del desktop per usare la tastiera, che non è stato concesso. Riprova per ricevere di nuovo la richiesta.</string>
+    <string name="auto_type_unavailable">La digitazione automatica non è disponibile su questo desktop.</string>
 </resources>
