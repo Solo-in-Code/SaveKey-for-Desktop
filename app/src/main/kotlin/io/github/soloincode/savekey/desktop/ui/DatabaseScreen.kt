@@ -121,6 +121,7 @@ import io.github.soloincode.savekey.desktop.resources.auto_type
 import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed
 import io.github.soloincode.savekey.desktop.resources.auto_type_unavailable
 import io.github.soloincode.savekey.desktop.resources.fill
+import io.github.soloincode.savekey.desktop.resources.recycle_bin
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -698,10 +699,17 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 private fun flatten(group: KPGroup, depth: Int, hide: KPGroup?): List<Pair<KPGroup, Int>> =
     if (group === hide) emptyList() else listOf(group to depth) + group.groups.flatMap { flatten(it, depth + 1, hide) }
 
-/** A group's name; the top group is "Database" (whatever the file calls it, often "Root"), its name already at the top. */
+/**
+ * A group's name. Two are shown in the person's language whatever the file calls them: the top
+ * group, "Database" (often "Root" in the file; the database's name is already at the top), and
+ * the Recycle Bin (KeePass names it in the language of whoever made it).
+ */
 @Composable
-private fun groupName(g: KPGroup, db: Database): String =
-    if (g === db.root) stringResource(Res.string.database_top_group) else g.name.ifBlank { stringResource(Res.string.unnamed) }
+private fun groupName(g: KPGroup, db: Database): String = when {
+    g === db.root -> stringResource(Res.string.database_top_group)
+    g === db.recycleBin -> stringResource(Res.string.recycle_bin)
+    else -> g.name.ifBlank { stringResource(Res.string.unnamed) }
+}
 
 @Composable
 private fun Pane(title: String, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
