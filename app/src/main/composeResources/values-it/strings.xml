@@ -52,6 +52,7 @@
     <string name="expires">Scade</string>
     <string name="history">Cronologia</string>
     <string name="entry_expired">Questa voce è scaduta il %1$s.</string>
+    <string name="note_expired">Questa nota è scaduta il %1$s.</string>
     <string name="copy_named">Copia %1$s</string>
     <string name="show_named">Mostra %1$s</string>
     <string name="hide_named">Nascondi %1$s</string>
@@ -282,4 +283,11 @@
     <string name="merged_copy_deleted">«%1$s» unito ed eliminato</string>
     <string name="merged_copy_delete_yourself">«%1$s» unito. Elimina la copia nel tuo gestore file.</string>
     <string name="merge_failed_title">Impossibile unire la copia</string>
+    <string name="note">Nota</string>
+    <string name="new_note">Nuova nota</string>
+    <string name="new_note_in_notes">Nuova nota (in Note)</string>
+    <string name="edit_note">Modifica nota</string>
+    <string name="no_notes_yet">Ancora nessuna nota</string>
+    <string name="copy_note">Copia nota</string>
+    <string name="saved_in">Destinazione: «%1$s»</string>
 </resources>

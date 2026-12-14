@@ -5,6 +5,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -80,6 +81,8 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import io.github.soloincode.savekey.core.KPEntry
 import io.github.soloincode.savekey.core.OTPConfig
+import io.github.soloincode.savekey.core.PaymentCard
+import io.github.soloincode.savekey.core.SpecialFolder
 import io.github.soloincode.savekey.desktop.resources.generator
 import io.github.soloincode.savekey.desktop.resources.one_time_code
 import io.github.soloincode.savekey.desktop.resources.password
@@ -94,12 +97,18 @@ import io.github.soloincode.savekey.desktop.resources.duplicate
 import io.github.soloincode.savekey.desktop.resources.move
 import io.github.soloincode.savekey.desktop.resources.move_to
 import io.github.soloincode.savekey.desktop.resources.done
+import io.github.soloincode.savekey.desktop.resources.new_note
+import io.github.soloincode.savekey.desktop.resources.new_note_in_notes
+import io.github.soloincode.savekey.desktop.resources.no_notes_yet
+import io.github.soloincode.savekey.desktop.resources.notes
+import io.github.soloincode.savekey.desktop.resources.edit_note
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
 private sealed interface Editing {
     data class Entry(val uuid: UUID) : Editing
-    data class New(val group: UUID) : Editing
+    /** A new entry, or a new secure note ([note]: it goes into the Notes folder, created if needed). */
+    data class New(val group: UUID, val note: Boolean = false) : Editing
 }
 
 /** A question waiting for an answer. */
@@ -131,6 +140,10 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 
     var generating by remember { mutableStateOf(false) }
     var showingDbSettings by remember(db) { mutableStateOf(false) }
+    // The Notes folder, as on iPhone: its entries are secure notes.
+    val notesName = stringResource(Res.string.notes)
+    val inNotes = SpecialFolder.NOTES.contains(group, db, notesName)
+    fun isNote(e: KPEntry) = PaymentCard.from(e) == null && SpecialFolder.NOTES.contains(e, db, notesName)
     // A previous version of the selected entry, shown read-only (with Restore) instead of the entry.
     var shownVersion by remember(db) { mutableStateOf<KPEntry?>(null) }
     var movingEntry by remember(db) { mutableStateOf<UUID?>(null) }
@@ -175,7 +188,17 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         val d = draft ?: return
         when (val target = editing) {
             is Editing.Entry -> db.entry(target.uuid)?.let { d.saveEdit(it, db) }
-            is Editing.New -> entryId = d.saveNew(db.group(target.group) ?: db.root, db).uuid
+            is Editing.New -> {
+                val group = db.group(target.group) ?: db.root
+                val into = if (target.note && !SpecialFolder.NOTES.contains(group, db, notesName)) {
+                    SpecialFolder.NOTES.findOrCreate(db, notesName)
+                } else {
+                    group
+                }
+                entryId = d.saveNew(into, db).uuid
+                // A note made elsewhere: show it where it went, in the Notes folder.
+                if (into !== group) groupId = into.uuid
+            }
             null -> return
         }
         editing = null
@@ -213,7 +236,11 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             Shortcut.Escape -> if (searching) query = "" else return false
             Shortcut.Lock -> state.lock()
             Shortcut.Generator -> generating = true
-            Shortcut.NewEntry -> if (writable && !searching && !db.isInRecycleBin(group)) startEditing(Editing.New(group.uuid), EntryDraft.new(db)) else return false
+            Shortcut.NewEntry -> when {
+                !writable || searching || db.isInRecycleBin(group) -> return false
+                inNotes -> startEditing(Editing.New(group.uuid, note = true), newNoteDraft(db))
+                else -> startEditing(Editing.New(group.uuid), EntryDraft.new(db))
+            }
             Shortcut.EditEntry -> if (writable && e != null) startEditing(Editing.Entry(e.uuid), EntryDraft.of(e)) else return false
             Shortcut.CopyUsername -> if (e != null && e.userName.isNotEmpty()) state.clipboard.copy(e.userName, usernameLabel) else return false
             Shortcut.CopyPassword -> if (e != null && e.password.isNotEmpty()) state.clipboard.copy(e.password, passwordLabel) else return false
@@ -274,7 +301,8 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     }
                 }
                 if (writable && !searching) {
-                    Row(Modifier.padding(horizontal = 8.dp)) {
+                    // Wraps onto a second line: the sidebar is narrow, and some languages are long.
+                    FlowRow(Modifier.padding(horizontal = 8.dp)) {
                         TextButton(onClick = { ask = Ask.NewGroup(group.uuid) }) { Text(stringResource(Res.string.new_group)) }
                         if (group !== db.root && group !== db.recycleBin) {
                             TextButton(onClick = { ask = Ask.RenameGroup(group.uuid) }) { Text(stringResource(Res.string.rename)) }
@@ -302,6 +330,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     val empty = when {
                         searching -> Res.string.no_matching_entries
                         db.isInRecycleBin(group) -> Res.string.recycle_bin_is_empty
+                        inNotes -> Res.string.no_notes_yet
                         else -> Res.string.this_group_is_empty
                     }
                     Text(stringResource(empty), color = SK.colors.secondaryText, modifier = Modifier.padding(16.dp).weight(1f))
@@ -316,8 +345,10 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                     Column {
                                         Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.SemiBold,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis)
-                                        if (e.userName.isNotBlank()) {
-                                            Text(e.userName, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall,
+                                        // A note without a username shows when it changed (its text stays private), as on iPhone.
+                                        val second = if (e.userName.isBlank() && isNote(e)) formatDay(e.times.lastModification) else e.userName
+                                        if (second.isNotBlank()) {
+                                            Text(second, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall,
                                                 maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         }
                                     }
@@ -327,8 +358,19 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     }
                 }
                 if (writable && !searching && !db.isInRecycleBin(group)) {
-                    TextButton(onClick = { leaving { startEditing(Editing.New(group.uuid), EntryDraft.new(db)) } },
-                        modifier = Modifier.padding(horizontal = 8.dp)) { Text(stringResource(Res.string.new_entry)) }
+                    // As on iPhone: in the Notes folder, new notes; elsewhere, entries, and notes that go into Notes.
+                    val newNote = { leaving { startEditing(Editing.New(group.uuid, note = true), newNoteDraft(db)) } }
+                    Column(Modifier.padding(horizontal = 8.dp)) {
+                        if (inNotes) {
+                            TextButton(onClick = newNote, modifier = Modifier.testTag("new note")) { Text(stringResource(Res.string.new_note)) }
+                        } else {
+                            TextButton(onClick = { leaving { startEditing(Editing.New(group.uuid), EntryDraft.new(db)) } },
+                                modifier = Modifier.testTag("new entry")) { Text(stringResource(Res.string.new_entry)) }
+                            TextButton(onClick = newNote, modifier = Modifier.testTag("new note")) {
+                                Text(stringResource(Res.string.new_note_in_notes))
+                            }
+                        }
+                    }
                 }
             }
             VerticalDivider(color = SK.colors.separator)
@@ -336,10 +378,29 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 val d = draft
                 val target = editing
                 if (target != null && d != null) {
+                    val editedEntry = (target as? Editing.Entry)?.let { db.entry(it.uuid) }
+                    val note = if (target is Editing.New) target.note else editedEntry?.let(::isNote) == true
+                    // A note shows the login and the one-time password only if it already has them.
+                    val o = original
+                    // Where a new note goes: the selected group inside Notes, otherwise the Notes folder.
+                    val noteSavedIn = when {
+                        target !is Editing.New || !target.note -> null
+                        inNotes -> group.name
+                        else -> SpecialFolder.NOTES.find(db, notesName)?.name ?: notesName
+                    }
                     EntryEditor(
                         state = state,
                         showByDefault = state.settings.showPasswordsByDefault,
-                        heading = stringResource(if (target is Editing.New) Res.string.new_entry else Res.string.edit_entry),
+                        note = note,
+                        showsCredentials = !note || (o != null && (o.userName.isNotEmpty() || o.password.isNotEmpty() || o.url.isNotEmpty())),
+                        showsOtp = !note || o?.otp != null,
+                        savedIn = noteSavedIn,
+                        heading = stringResource(
+                            when {
+                                note -> if (target is Editing.New) Res.string.new_note else Res.string.edit_note
+                                else -> if (target is Editing.New) Res.string.new_entry else Res.string.edit_entry
+                            },
+                        ),
                         draft = d,
                         onChange = { draft = it },
                         onSave = ::saveDraft,
@@ -385,6 +446,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                 }
                             }
                             EntryDetails(entry, db.meta.customIcon(entry.customIconUUID), state.changes, state.clipboard, state.settings.showPasswordsByDefault,
+                                isNote = isNote(entry),
                                 onAdvanceOtp = if (writable) ({ advanceOtp(entry) }) else null,
                                 onShowVersion = { shownVersion = it },
                                 onDeleteVersion = if (writable) ({ v ->
@@ -509,3 +571,6 @@ private fun ListRow(selected: Boolean, onClick: () -> Unit, content: @Composable
             .clickable(onClick = onClick).padding(horizontal = 16.dp, vertical = 8.dp),
     ) { content() }
 }
+
+/** A new secure note, as on iPhone: no username, the notepad icon. */
+private fun newNoteDraft(db: Database) = EntryDraft.new(db).copy(userName = "", iconID = SpecialFolder.NOTES.iconID)

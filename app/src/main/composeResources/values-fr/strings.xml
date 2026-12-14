@@ -52,6 +52,7 @@
     <string name="expires">Expire</string>
     <string name="history">Historique</string>
     <string name="entry_expired">Cette entrée a expiré le %1$s.</string>
+    <string name="note_expired">Cette note a expiré le %1$s.</string>
     <string name="copy_named">Copier %1$s</string>
     <string name="show_named">Afficher %1$s</string>
     <string name="hide_named">Masquer %1$s</string>
@@ -282,4 +283,11 @@
     <string name="merged_copy_deleted">« %1$s » fusionné et supprimé</string>
     <string name="merged_copy_delete_yourself">« %1$s » fusionné. Supprimez la copie dans votre gestionnaire de fichiers.</string>
     <string name="merge_failed_title">Impossible de fusionner la copie</string>
+    <string name="note">Note</string>
+    <string name="new_note">Nouvelle note</string>
+    <string name="new_note_in_notes">Nouvelle note (dans Notes)</string>
+    <string name="edit_note">Modifier la note</string>
+    <string name="no_notes_yet">Aucune note pour l'instant</string>
+    <string name="copy_note">Copier la note</string>
+    <string name="saved_in">Destination : « %1$s »</string>
 </resources>

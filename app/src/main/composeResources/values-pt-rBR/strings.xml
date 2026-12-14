@@ -52,6 +52,7 @@
     <string name="expires">Expira</string>
     <string name="history">Histórico</string>
     <string name="entry_expired">Esta entrada expirou em %1$s.</string>
+    <string name="note_expired">Esta nota expirou em %1$s.</string>
     <string name="copy_named">Copiar %1$s</string>
     <string name="show_named">Mostrar %1$s</string>
     <string name="hide_named">Ocultar %1$s</string>
@@ -282,4 +283,11 @@
     <string name="merged_copy_deleted">“%1$s” mesclado e apagado</string>
     <string name="merged_copy_delete_yourself">“%1$s” mesclado. Apague a cópia no seu gerenciador de arquivos.</string>
     <string name="merge_failed_title">Não foi possível mesclar a cópia</string>
+    <string name="note">Nota</string>
+    <string name="new_note">Nova nota</string>
+    <string name="new_note_in_notes">Nova nota (em Notas)</string>
+    <string name="edit_note">Editar nota</string>
+    <string name="no_notes_yet">Nenhuma nota ainda</string>
+    <string name="copy_note">Copiar nota</string>
+    <string name="saved_in">Destino: “%1$s”</string>
 </resources>

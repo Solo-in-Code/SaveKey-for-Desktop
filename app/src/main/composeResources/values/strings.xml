@@ -65,6 +65,7 @@
     <string name="expires">Expires</string>
     <string name="history">History</string>
     <string name="entry_expired">This entry expired %1$s.</string>
+    <string name="note_expired">This note expired %1$s.</string>
     <string name="copy_named">Copy %1$s</string>
     <string name="show_named">Show %1$s</string>
     <string name="hide_named">Hide %1$s</string>
@@ -306,4 +307,12 @@
     <string name="merged_copy_deleted">Merged “%1$s” and deleted the copy</string>
     <string name="merged_copy_delete_yourself">Merged “%1$s”. Delete the copy in your file manager.</string>
     <string name="merge_failed_title">Couldn’t merge the copy</string>
+    <!-- Secure notes -->
+    <string name="note">Note</string>
+    <string name="new_note">New note</string>
+    <string name="new_note_in_notes">New note (in Notes)</string>
+    <string name="edit_note">Edit note</string>
+    <string name="no_notes_yet">No notes yet</string>
+    <string name="copy_note">Copy note</string>
+    <string name="saved_in">Saved in “%1$s”</string>
 </resources>
