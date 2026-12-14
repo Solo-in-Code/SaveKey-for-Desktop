@@ -102,6 +102,13 @@ import io.github.soloincode.savekey.desktop.resources.new_note_in_notes
 import io.github.soloincode.savekey.desktop.resources.no_notes_yet
 import io.github.soloincode.savekey.desktop.resources.notes
 import io.github.soloincode.savekey.desktop.resources.edit_note
+import io.github.soloincode.savekey.desktop.data.CardForm
+import io.github.soloincode.savekey.desktop.resources.group_banking
+import io.github.soloincode.savekey.desktop.resources.card_word
+import io.github.soloincode.savekey.desktop.resources.new_card
+import io.github.soloincode.savekey.desktop.resources.new_card_in_banking
+import io.github.soloincode.savekey.desktop.resources.edit_card
+import io.github.soloincode.savekey.desktop.resources.edit_all_fields
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -109,6 +116,8 @@ private sealed interface Editing {
     data class Entry(val uuid: UUID) : Editing
     /** A new entry, or a new secure note ([note]: it goes into the Notes folder, created if needed). */
     data class New(val group: UUID, val note: Boolean = false) : Editing
+    /** A payment card: an existing one ([uuid]), or a new one in [group] (the Banking folder when null). */
+    data class Card(val uuid: UUID?, val group: UUID?) : Editing
 }
 
 /** A question waiting for an answer. */
@@ -131,6 +140,8 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     var editing by remember(db) { mutableStateOf<Editing?>(null) }
     var original by remember(db) { mutableStateOf<EntryDraft?>(null) }
     var draft by remember(db) { mutableStateOf<EntryDraft?>(null) }
+    var cardOriginal by remember(db) { mutableStateOf<CardForm?>(null) }
+    var cardForm by remember(db) { mutableStateOf<CardForm?>(null) }
     var ask by remember(db) { mutableStateOf<Ask?>(null) }
     val group = db.group(groupId) ?: db.root
     val searching = query.isNotBlank()
@@ -144,6 +155,10 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     val notesName = stringResource(Res.string.notes)
     val inNotes = SpecialFolder.NOTES.contains(group, db, notesName)
     fun isNote(e: KPEntry) = PaymentCard.from(e) == null && SpecialFolder.NOTES.contains(e, db, notesName)
+    // The Banking folder: new cards go there, as on iPhone.
+    val bankingName = stringResource(Res.string.group_banking)
+    val cardWord = stringResource(Res.string.card_word)
+    val inBanking = SpecialFolder.BANKING.contains(group, db, bankingName)
     // A previous version of the selected entry, shown read-only (with Restore) instead of the entry.
     var shownVersion by remember(db) { mutableStateOf<KPEntry?>(null) }
     var movingEntry by remember(db) { mutableStateOf<UUID?>(null) }
@@ -169,11 +184,15 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         shownVersion = null
         val d = draft
         val o = original
-        if (editing != null && d != null && o != null && !d.sameAs(o)) {
-            ask = Ask.Discard { editing = null; draft = null; then() }
+        val f = cardForm
+        val fo = cardOriginal
+        val unsaved = (d != null && o != null && !d.sameAs(o)) || (f != null && fo != null && !f.sameAs(fo))
+        if (editing != null && unsaved) {
+            ask = Ask.Discard { editing = null; draft = null; cardForm = null; then() }
         } else {
             editing = null
             draft = null
+            cardForm = null
             then()
         }
     }
@@ -182,6 +201,31 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         editing = target
         original = start
         draft = start
+    }
+
+    fun startCard(target: Editing.Card) {
+        val form = CardForm.of(target.uuid?.let { db.entry(it) })
+        editing = target
+        cardOriginal = form
+        cardForm = form
+    }
+
+    fun saveCard() {
+        val target = editing as? Editing.Card ?: return
+        val form = cardForm ?: return
+        val existing = target.uuid?.let { db.entry(it) }
+        if (existing != null && cardOriginal?.let(form::sameAs) == true) {
+            editing = null
+            cardForm = null
+            return
+        }
+        val saved = form.save(existing, target.group?.let { db.group(it) }, db, bankingName, cardWord)
+        entryId = saved.uuid
+        // A card made elsewhere: show it where it went, in the Banking folder.
+        saved.parent?.let { if (it !== group) groupId = it.uuid }
+        editing = null
+        cardForm = null
+        state.commit()
     }
 
     fun saveDraft() {
@@ -199,7 +243,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 // A note made elsewhere: show it where it went, in the Notes folder.
                 if (into !== group) groupId = into.uuid
             }
-            null -> return
+            is Editing.Card, null -> return
         }
         editing = null
         draft = null
@@ -241,7 +285,11 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 inNotes -> startEditing(Editing.New(group.uuid, note = true), newNoteDraft(db))
                 else -> startEditing(Editing.New(group.uuid), EntryDraft.new(db))
             }
-            Shortcut.EditEntry -> if (writable && e != null) startEditing(Editing.Entry(e.uuid), EntryDraft.of(e)) else return false
+            Shortcut.EditEntry -> when {
+                !writable || e == null -> return false
+                PaymentCard.from(e) != null -> startCard(Editing.Card(e.uuid, null))
+                else -> startEditing(Editing.Entry(e.uuid), EntryDraft.of(e))
+            }
             Shortcut.CopyUsername -> if (e != null && e.userName.isNotEmpty()) state.clipboard.copy(e.userName, usernameLabel) else return false
             Shortcut.CopyPassword -> if (e != null && e.password.isNotEmpty()) state.clipboard.copy(e.password, passwordLabel) else return false
             Shortcut.CopyOtp -> OTPConfig.from(e ?: return false)?.let { state.clipboard.copy(it.code(), otpLabel) } ?: return false
@@ -340,13 +388,19 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                             ListRow(selected = e.uuid == entryId, onClick = { leaving { entryId = e.uuid } }) {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     // Expired entries are dimmed, as on iPhone.
-                                    KeePassIcon(e.iconID, db.meta.customIcon(e.customIconUUID), size = 30.dp, dimmed = e.times.isExpired)
+                                    EntryIcon(e, db.meta.customIcon(e.customIconUUID), size = 30.dp, dimmed = e.times.isExpired)
                                     Spacer(Modifier.width(10.dp))
                                     Column {
                                         Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.SemiBold,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         // A note without a username shows when it changed (its text stays private), as on iPhone.
-                                        val second = if (e.userName.isBlank() && isNote(e)) formatDay(e.times.lastModification) else e.userName
+                                        // A card shows its brand, last digits and expiry.
+                                        val card = PaymentCard.from(e)
+                                        val second = when {
+                                            card != null -> cardSummary(card)
+                                            e.userName.isBlank() && isNote(e) -> formatDay(e.times.lastModification)
+                                            else -> e.userName
+                                        }
                                         if (second.isNotBlank()) {
                                             Text(second, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall,
                                                 maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -358,14 +412,24 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     }
                 }
                 if (writable && !searching && !db.isInRecycleBin(group)) {
-                    // As on iPhone: in the Notes folder, new notes; elsewhere, entries, and notes that go into Notes.
+                    // As on iPhone: in the Notes folder, new notes; in Banking, cards first; elsewhere, entries,
+                    // and cards and notes that go into their folders.
                     val newNote = { leaving { startEditing(Editing.New(group.uuid, note = true), newNoteDraft(db)) } }
+                    val newCard = { leaving { startCard(Editing.Card(null, if (inBanking) group.uuid else null)) } }
+                    val newEntry = { leaving { startEditing(Editing.New(group.uuid), EntryDraft.new(db)) } }
                     Column(Modifier.padding(horizontal = 8.dp)) {
                         if (inNotes) {
                             TextButton(onClick = newNote, modifier = Modifier.testTag("new note")) { Text(stringResource(Res.string.new_note)) }
                         } else {
-                            TextButton(onClick = { leaving { startEditing(Editing.New(group.uuid), EntryDraft.new(db)) } },
-                                modifier = Modifier.testTag("new entry")) { Text(stringResource(Res.string.new_entry)) }
+                            if (inBanking) {
+                                TextButton(onClick = newCard, modifier = Modifier.testTag("new card")) { Text(stringResource(Res.string.new_card)) }
+                            }
+                            TextButton(onClick = newEntry, modifier = Modifier.testTag("new entry")) { Text(stringResource(Res.string.new_entry)) }
+                            if (!inBanking) {
+                                TextButton(onClick = newCard, modifier = Modifier.testTag("new card")) {
+                                    Text(stringResource(Res.string.new_card_in_banking))
+                                }
+                            }
                             TextButton(onClick = newNote, modifier = Modifier.testTag("new note")) {
                                 Text(stringResource(Res.string.new_note_in_notes))
                             }
@@ -377,7 +441,19 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             Box(Modifier.weight(1f).fillMaxHeight()) {
                 val d = draft
                 val target = editing
-                if (target != null && d != null) {
+                val form = cardForm
+                if (target is Editing.Card && form != null) {
+                    CardEditor(
+                        heading = stringResource(if (target.uuid == null) Res.string.new_card else Res.string.edit_card),
+                        form = form,
+                        // Where a new card goes: the Banking folder (or the group in it).
+                        savedIn = if (target.uuid != null) null else target.group?.let { db.group(it)?.name }
+                            ?: SpecialFolder.BANKING.find(db, bankingName)?.name ?: bankingName,
+                        onChange = { cardForm = it },
+                        onSave = ::saveCard,
+                        onCancel = { leaving {} },
+                    )
+                } else if (target != null && d != null) {
                     val editedEntry = (target as? Editing.Entry)?.let { db.entry(it.uuid) }
                     val note = if (target is Editing.New) target.note else editedEntry?.let(::isNote) == true
                     // A note shows the login and the one-time password only if it already has them.
@@ -427,8 +503,15 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         } else {
                             if (writable) {
                                 Row(Modifier.padding(start = 16.dp, top = 8.dp, end = 16.dp)) {
-                                    TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
-                                        modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
+                                    val isCard = PaymentCard.from(entry) != null
+                                    TextButton(onClick = {
+                                        if (isCard) startCard(Editing.Card(entry.uuid, null)) else startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry))
+                                    }, modifier = Modifier.testTag("edit entry")) { Text(stringResource(Res.string.edit)) }
+                                    // A card can also be edited as an ordinary entry, with all its fields, as on iPhone.
+                                    if (isCard) {
+                                        TextButton(onClick = { startEditing(Editing.Entry(entry.uuid), EntryDraft.of(entry)) },
+                                            modifier = Modifier.testTag("edit all fields")) { Text(stringResource(Res.string.edit_all_fields)) }
+                                    }
                                     TextButton(onClick = {
                                         // As on iPhone: "Title (copy)" in the same group, without the history.
                                         val parent = entry.parent ?: db.root

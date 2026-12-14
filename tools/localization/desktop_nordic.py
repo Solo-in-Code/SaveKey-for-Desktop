@@ -20,3 +20,4 @@ N("no_app_opens_desktop",
   "Ingen app på denne datamaskinen åpner %1$s. Bruk Lagre i … i stedet.",
   "Ingen app på denne datamaskina opnar %1$s. Bruk Lagre i … i staden.")
 N("add_icon_from_picture", "Legg til eget ikon fra et bilde", "Legg til eige ikon frå eit bilete")
+N("card_click_to_reveal", "Klikk på kortet for å vise eller skjule nummeret.", "Klikk på kortet for å vise eller skjule nummeret.")

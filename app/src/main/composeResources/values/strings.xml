@@ -315,4 +315,36 @@
     <string name="no_notes_yet">No notes yet</string>
     <string name="copy_note">Copy note</string>
     <string name="saved_in">Saved in “%1$s”</string>
+    <!-- Payment cards (same wording as the iPhone and Android apps) -->
+    <string name="card_word">Card</string>
+    <string name="card_word_caps">CARD</string>
+    <string name="card_holder_caps">CARD HOLDER</string>
+    <string name="valid_thru_caps">VALID THRU</string>
+    <string name="mm_yy">MM/YY</string>
+    <string name="card_click_to_reveal">Click the card to show or hide the number.</string>
+    <string name="card_details">Card details</string>
+    <string name="card_number">Card number</string>
+    <string name="card_holder">Name of card owner</string>
+    <string name="card_brand">Card brand</string>
+    <string name="valid_thru">Valid thru</string>
+    <string name="valid_thru_expired">Valid thru (expired)</string>
+    <string name="security_code_cvv">Security code (CVV)</string>
+    <string name="pin">PIN</string>
+    <string name="pin_optional">PIN (optional)</string>
+    <string name="card_checksum_short">This number doesn’t pass the card checksum.</string>
+    <string name="card_checksum_long">This card number doesn’t pass the card checksum — check for a typo or a misread digit.</string>
+    <string name="card_images">Card images</string>
+    <string name="card_front">Front</string>
+    <string name="card_back">Back</string>
+    <string name="card_images_footer">Photos of the front and back are kept in the entry, encrypted with the rest of the database.</string>
+    <string name="card_name_placeholder">Card name (e.g. Bank Visa)</string>
+    <string name="automatic_brand">Automatic (%1$s)</string>
+    <string name="mm">MM</string>
+    <string name="yyyy">YYYY</string>
+    <string name="new_card">New card</string>
+    <string name="edit_card">Edit card</string>
+    <string name="new_card_in_banking">New card (in Banking)</string>
+    <string name="edit_all_fields">Edit all fields</string>
+    <string name="card_expired">This card expired %1$s.</string>
+    <string name="choose_photo">Choose photo</string>
 </resources>

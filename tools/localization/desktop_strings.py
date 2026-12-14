@@ -52,3 +52,12 @@ D("add_icon_from_picture",
   "Aggiungi icona personalizzata da un’immagine",
   "Adicionar ícone personalizado de uma imagem",
   "Adicionar ícone personalizado a partir de uma imagem")
+
+# Payment cards: a click on Desktop where the phones tap.
+D("card_click_to_reveal",
+  "Klicke auf die Karte, um die Nummer ein- oder auszublenden.",
+  "Haz clic en la tarjeta para mostrar u ocultar el número.",
+  "Cliquez sur la carte pour afficher ou masquer le numéro.",
+  "Fai clic sulla carta per mostrare o nascondere il numero.",
+  "Clique no cartão para mostrar ou ocultar o número.",
+  "Clique no cartão para mostrar ou ocultar o número.")

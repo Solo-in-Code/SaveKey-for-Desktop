@@ -77,6 +77,10 @@ import io.github.soloincode.savekey.desktop.resources.delete
 import io.github.soloincode.savekey.desktop.resources.note
 import io.github.soloincode.savekey.desktop.resources.note_expired
 import io.github.soloincode.savekey.desktop.resources.copy_note
+import io.github.soloincode.savekey.core.PaymentCard
+import io.github.soloincode.savekey.desktop.resources.card_expired
+import androidx.compose.runtime.MutableState
+import androidx.compose.ui.graphics.Color
 import java.util.Locale
 
 /**
@@ -99,19 +103,34 @@ fun EntryDetails(
     onDeleteVersion: ((KPEntry) -> Unit)? = null,
 ) {
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp)) {
+        // A payment card is shown the way the iPhone app shows it: its picture and its details first.
+        val card = remember(entry, version) { PaymentCard.from(entry) }
+        val revealCard = remember(entry.uuid) { mutableStateOf(false) }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            KeePassIcon(entry.iconID, customIcon, size = 40.dp)
+            EntryIcon(entry, customIcon, size = 40.dp, dimmed = entry.times.isExpired)
             Spacer(Modifier.width(12.dp))
             Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold)
         }
         if (entry.times.isExpired) {
-            Text(stringResource(if (isNote) Res.string.note_expired else Res.string.entry_expired, formatDate(entry.times.expiry)), color = SK.colors.red)
+            Text(stringResource(
+                when {
+                    card != null -> Res.string.card_expired
+                    isNote -> Res.string.note_expired
+                    else -> Res.string.entry_expired
+                },
+                formatDate(entry.times.expiry),
+            ), color = SK.colors.red)
         }
         Spacer(Modifier.height(16.dp))
+        if (card != null) {
+            CardPreview(card, entry.title, revealCard)
+            CardDetails(entry, card, revealCard, clipboard, showByDefault)
+            Spacer(Modifier.height(16.dp))
+        }
         if (isNote && entry.notes.isNotBlank()) {
             val noteLabel = stringResource(Res.string.note)
-            Section {
+            DetailsSection {
                 Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.Top) {
                     SelectionContainer(Modifier.weight(1f)) { Text(entry.notes, modifier = Modifier.testTag("note text")) }
                     TextButton(onClick = { clipboard.copy(entry.notes, noteLabel) }, modifier = Modifier.testTag("copy note")) {
@@ -121,45 +140,47 @@ fun EntryDetails(
             }
         }
         if (entry.userName.isNotEmpty() || entry.password.isNotEmpty() || entry.url.isNotEmpty()) {
-            Section {
+            DetailsSection {
                 val rows = buildList {
-                    if (entry.userName.isNotEmpty()) add(Field(stringResource(Res.string.username), entry.userName, false))
-                    if (entry.password.isNotEmpty()) add(Field(stringResource(Res.string.password), entry.password, true))
-                    if (entry.url.isNotEmpty()) add(Field(stringResource(Res.string.url), entry.url, false, isUrl = true))
+                    if (entry.userName.isNotEmpty()) add(DetailField(stringResource(Res.string.username), entry.userName, false))
+                    if (entry.password.isNotEmpty()) add(DetailField(stringResource(Res.string.password), entry.password, true))
+                    if (entry.url.isNotEmpty()) add(DetailField(stringResource(Res.string.url), entry.url, false, isUrl = true))
                 }
                 rows.forEachIndexed { i, f ->
-                    FieldRow(f, clipboard, entry, showByDefault)
+                    DetailFieldRow(f, clipboard, entry, showByDefault)
                     if (i < rows.lastIndex) HorizontalDivider(color = SK.colors.separator)
                 }
             }
         }
         val otpConfig = remember(entry, version) { OTPConfig.from(entry) }
-        val files = remember(entry, version) { entry.attachments.toList() }
+        // A card's photos are shown with the card.
+        val files = remember(entry, version) { entry.attachments.filter { card == null || it.name !in PaymentCard.IMAGE_NAMES } }
         otpConfig?.let { otp ->
             val label = stringResource(Res.string.one_time_code)
-            Heading(label)
-            Section { OtpCode(otp, onCopy = { clipboard.copy(it, label) }, onAdvance = onAdvanceOtp) }
+            DetailsHeading(label)
+            DetailsSection { OtpCode(otp, onCopy = { clipboard.copy(it, label) }, onAdvance = onAdvanceOtp) }
         }
-        val custom = entry.customFields.filter { !OTPConfig.isOtpField(it.key) }
+        val cardKeys = card?.fieldKeys.orEmpty()
+        val custom = entry.customFields.filter { !OTPConfig.isOtpField(it.key) && it.key !in cardKeys }
         if (custom.isNotEmpty()) {
-            Heading(stringResource(Res.string.fields))
-            Section {
+            DetailsHeading(stringResource(Res.string.fields))
+            DetailsSection {
                 custom.forEachIndexed { i, f ->
-                    FieldRow(Field(f.key, f.value, f.isProtected), clipboard, entry, showByDefault)
+                    DetailFieldRow(DetailField(f.key, f.value, f.isProtected), clipboard, entry, showByDefault)
                     if (i < custom.lastIndex) HorizontalDivider(color = SK.colors.separator)
                 }
             }
         }
         if (files.isNotEmpty()) {
-            Heading(stringResource(Res.string.attachments))
-            Section { AttachmentList(files) }
+            DetailsHeading(stringResource(Res.string.attachments))
+            DetailsSection { AttachmentList(files) }
         }
         if (!isNote && entry.notes.isNotBlank()) {
-            Heading(stringResource(Res.string.notes))
-            Section { SelectionContainer { Text(entry.notes, modifier = Modifier.padding(12.dp)) } }
+            DetailsHeading(stringResource(Res.string.notes))
+            DetailsSection { SelectionContainer { Text(entry.notes, modifier = Modifier.padding(12.dp)) } }
         }
-        Heading(stringResource(Res.string.details))
-        Section {
+        DetailsHeading(stringResource(Res.string.details))
+        DetailsSection {
             DateRow(stringResource(Res.string.created), entry.times.creation)
             HorizontalDivider(color = SK.colors.separator)
             DateRow(stringResource(Res.string.modified), entry.times.lastModification)
@@ -171,8 +192,8 @@ fun EntryDetails(
         // Previous versions, newest first, as on iPhone: each opens read-only, with Restore.
         val versions = remember(entry, version) { entry.history.reversed() }
         if (onShowVersion != null && versions.isNotEmpty()) {
-            Heading(stringResource(Res.string.history) + " (${versions.size})")
-            Section {
+            DetailsHeading(stringResource(Res.string.history) + " (${versions.size})")
+            DetailsSection {
                 versions.forEachIndexed { i, v ->
                     Row(Modifier.fillMaxWidth().clickable { onShowVersion(v) }.padding(horizontal = 12.dp, vertical = 6.dp).testTag("version $i"),
                         verticalAlignment = Alignment.CenterVertically) {
@@ -193,19 +214,34 @@ fun EntryDetails(
     }
 }
 
-private data class Field(val label: String, val value: String, val hidden: Boolean, val isUrl: Boolean = false)
+/** A row of the details: [display] is how a shown value is written (a card number in groups). */
+internal data class DetailField(
+    val label: String,
+    val value: String,
+    val hidden: Boolean,
+    val isUrl: Boolean = false,
+    val display: String? = null,
+    /** How it is written while hidden (a card number: "•••• 1111"). */
+    val hiddenDisplay: String? = null,
+    val copyable: Boolean = true,
+    val warning: Boolean = false,
+)
 
+/** A field with Copy, and Show/Hide when hidden. [reveal], if given, is shared with something else (a card's picture). */
 @Composable
-private fun FieldRow(f: Field, clipboard: SecureClipboard, entry: KPEntry, showByDefault: Boolean) {
-    var shown by remember(entry.uuid, f.label, showByDefault) { mutableStateOf(showByDefault) }
+internal fun DetailFieldRow(f: DetailField, clipboard: SecureClipboard, entry: KPEntry, showByDefault: Boolean,
+    reveal: MutableState<Boolean>? = null) {
+    val own = remember(entry.uuid, f.label, showByDefault) { mutableStateOf(showByDefault) }
+    var shown by (reveal ?: own)
     Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text(f.label, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+            Text(f.label, color = if (f.warning) SK.colors.red else SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
             if (f.hidden && !shown) {
-                Text("•".repeat(minOf(f.value.length, 12)))
+                Text(f.hiddenDisplay ?: "•".repeat(minOf(f.value.length, 12)))
             } else {
                 SelectionContainer {
-                    Text(f.value, fontFamily = if (f.hidden) FontFamily.Monospace else FontFamily.Default)
+                    Text(f.display ?: f.value, fontFamily = if (f.hidden) FontFamily.Monospace else FontFamily.Default,
+                        color = if (f.warning) SK.colors.red else Color.Unspecified)
                 }
             }
         }
@@ -215,8 +251,10 @@ private fun FieldRow(f: Field, clipboard: SecureClipboard, entry: KPEntry, showB
                 Text(stringResource(if (shown) Res.string.hide_named else Res.string.show_named, f.label))
             }
         }
-        TextButton(onClick = { clipboard.copy(f.value, f.label) }, modifier = Modifier.testTag("copy ${f.label}")) {
-            Text(stringResource(Res.string.copy_named, f.label))
+        if (f.copyable) {
+            TextButton(onClick = { clipboard.copy(f.value, f.label) }, modifier = Modifier.testTag("copy ${f.label}")) {
+                Text(stringResource(Res.string.copy_named, f.label))
+            }
         }
     }
 }
@@ -230,13 +268,13 @@ private fun DateRow(label: String, time: Instant) {
 }
 
 @Composable
-private fun Heading(text: String) {
+internal fun DetailsHeading(text: String) {
     Text(text, style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,
         modifier = Modifier.padding(top = 20.dp, bottom = 6.dp))
 }
 
 @Composable
-private fun Section(content: @Composable () -> Unit) {
+internal fun DetailsSection(content: @Composable () -> Unit) {
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(SK.colors.row)) { content() }
 }
 
