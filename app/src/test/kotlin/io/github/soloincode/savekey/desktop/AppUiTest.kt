@@ -18,6 +18,8 @@ import io.github.soloincode.savekey.core.DatabaseSettings
 import io.github.soloincode.savekey.core.Kdbx
 import io.github.soloincode.savekey.core.KdfParameters
 import io.github.soloincode.savekey.desktop.data.AppSettings
+import io.github.soloincode.savekey.desktop.data.AutoTyper
+import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
@@ -87,7 +89,8 @@ class AppUiTest {
     private fun ComposeUiTest.state(store: DatabaseStore, fake: FakeClipboard = FakeClipboard()): AppState {
         val window = CoroutineScope(windowThread)
         return AppState(store, SecureClipboard(window, fake), DatabaseSaver(window, backups = tmp.newFolder("backups")),
-            AppSettings(tmp.newFolder("settings")), window)
+            AppSettings(tmp.newFolder("settings")), window,
+            quickUnlock = QuickUnlock.None, autoTyper = AutoTyper.None)
     }
 
     private fun ComposeUiTest.unlock(state: AppState) {

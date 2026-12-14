@@ -338,4 +338,7 @@
     <string name="quick_unlock_not_confirmed">Seu sistema não confirmou que é você. Desbloqueie com sua senha mestra.</string>
     <string name="authentication_cancelled">A autenticação foi cancelada.</string>
     <string name="prompt_quick_unlock_automatically">Pedir o desbloqueio rápido automaticamente</string>
+    <string name="auto_type">Digitação automática</string>
+    <string name="auto_type_not_allowed">A digitação automática precisa da permissão da área de trabalho para usar o teclado, e ela não foi concedida. Tente de novo para ser perguntado outra vez.</string>
+    <string name="auto_type_unavailable">A digitação automática não está disponível nesta área de trabalho.</string>
 </resources>

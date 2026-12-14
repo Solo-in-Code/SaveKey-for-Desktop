@@ -19,6 +19,8 @@ import io.github.soloincode.savekey.core.DatabaseSettings
 import io.github.soloincode.savekey.core.Kdbx
 import io.github.soloincode.savekey.core.KdfParameters
 import io.github.soloincode.savekey.desktop.data.AppSettings
+import io.github.soloincode.savekey.desktop.data.AutoTyper
+import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
@@ -96,7 +98,8 @@ class WebsiteIconsUiTest {
         store.add(file)!!
         val window = CoroutineScope(windowThread)
         val state = AppState(store, SecureClipboard(window, clipboard), DatabaseSaver(window, backups = tmp.newFolder("backups")),
-            AppSettings(tmp.newFolder("settings")), window, WebsiteIconStore(window, File(tmp.root, "icons"), WebsiteIconFetcher(http)))
+            AppSettings(tmp.newFolder("settings")), window, WebsiteIconStore(window, File(tmp.root, "icons"), WebsiteIconFetcher(http)),
+            quickUnlock = QuickUnlock.None, autoTyper = AutoTyper.None)
         setContent { App(state) }
         onNodeWithText("Home").performClick()
         onNodeWithTag("password").performTextInput("secret")

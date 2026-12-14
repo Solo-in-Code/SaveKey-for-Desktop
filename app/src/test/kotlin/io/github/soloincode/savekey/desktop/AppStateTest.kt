@@ -8,6 +8,8 @@ import io.github.soloincode.savekey.core.DatabaseSettings
 import io.github.soloincode.savekey.core.Kdbx
 import io.github.soloincode.savekey.core.KdfParameters
 import io.github.soloincode.savekey.desktop.data.AppSettings
+import io.github.soloincode.savekey.desktop.data.AutoTyper
+import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
 import io.github.soloincode.savekey.desktop.data.DatabaseStore
@@ -59,7 +61,8 @@ class AppStateTest {
         }
         val ref = store.add(file)!!
         val state = AppState(store, SecureClipboard(window, clipboard), DatabaseSaver(window, backups = java.io.File(base, "backups")),
-            settings, window)
+            settings, window,
+            quickUnlock = QuickUnlock.None, autoTyper = AutoTyper.None)
         val unlocked = Unlocker.open(file, "secret", keyFile).getOrThrow()
         onWindow { state.unlocked(ref, keyFile.path, unlocked) }
         return state

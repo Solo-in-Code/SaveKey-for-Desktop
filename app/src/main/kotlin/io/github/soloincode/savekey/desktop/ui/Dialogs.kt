@@ -6,6 +6,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import io.github.soloincode.savekey.desktop.resources.ok
 import androidx.compose.ui.platform.testTag
 import io.github.soloincode.savekey.desktop.resources.Res
 import io.github.soloincode.savekey.desktop.resources.cancel
@@ -32,5 +33,16 @@ fun ConfirmDialog(
             }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(dismiss ?: stringResource(Res.string.cancel)) } },
+    )
+}
+
+/** A message with OK. */
+@Composable
+fun MessageDialog(title: String, text: String, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(title) },
+        text = { Text(text) },
+        confirmButton = { TextButton(onClick = onDismiss, modifier = Modifier.testTag("ok")) { Text(stringResource(Res.string.ok)) } },
     )
 }

@@ -40,13 +40,15 @@ fun main(args: Array<String>) {
             focus.addPropertyChangeListener("activeWindow", listener)
             onDispose { focus.removePropertyChangeListener("activeWindow", listener) }
         }
+        val windowState = rememberWindowState(width = 1200.dp, height = 760.dp)
         Window(
             // Closing the window locks: the database and a copied password don't outlive it.
             onCloseRequest = { state.quit(); exitApplication() },
             onKeyEvent = { state.shortcuts?.invoke(it) == true },
             title = "SaveKey",
-            state = rememberWindowState(width = 1200.dp, height = 760.dp),
+            state = windowState,
         ) {
+            state.minimizeWindow = { windowState.isMinimized = true }
             App(state)
         }
     }

@@ -49,3 +49,10 @@ N("quick_unlock_not_confirmed",
   "Systemet stadfesta ikkje at det er deg. Lås opp med hovudpassordet ditt.")
 N("authentication_cancelled", "Autentiseringen ble avbrutt.", "Autentiseringa vart avbroten.")
 N("prompt_quick_unlock_automatically", "Be om rask opplåsing automatisk", "Be om rask opplåsing automatisk")
+
+# Auto-type.
+N("auto_type", "Autoskriving", "Autoskriving")
+N("auto_type_not_allowed",
+  "Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.",
+  "Autoskriving treng løyve frå skrivebordet til å bruke tastaturet, og det vart ikkje gitt. Prøv igjen for å bli spurd på nytt.")
+N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebordet.", "Autoskriving er ikkje tilgjengeleg på dette skrivebordet.")
