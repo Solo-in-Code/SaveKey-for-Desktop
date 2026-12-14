@@ -21,3 +21,11 @@ N("no_app_opens_desktop",
   "Ingen app på denne datamaskina opnar %1$s. Bruk Lagre i … i staden.")
 N("add_icon_from_picture", "Legg til eget ikon fra et bilde", "Legg til eige ikon frå eit bilete")
 N("card_click_to_reveal", "Klikk på kortet for å vise eller skjule nummeret.", "Klikk på kortet for å vise eller skjule nummeret.")
+
+# Website icons (Android has none, so no Norwegian from there).
+N("website_icons", "Nettstedsikoner", "Nettstadikon")
+N("show_website_icons", "Vis nettstedsikoner", "Vis nettstadikon")
+N("delete_downloaded_icons", "Slett nedlastede ikoner", "Slett nedlasta ikon")
+N("website_icons_footer",
+  "Oppføringer med en nettadresse viser nettstedets logo – for eksempel Netflix-logoen på en Netflix-oppføring – i stedet for standardikonet. For å hente en logo kobler SaveKey seg til nettstedet, som kan se IP-adressen din, men ingenting fra databasen din. Logoer lagres bare på denne datamaskinen. Oppføringer med eget ikon beholder det.",
+  "Oppføringar med ei nettadresse viser logoen til nettstaden – til dømes Netflix-logoen på ei Netflix-oppføring – i staden for standardikonet. For å hente ein logo koplar SaveKey seg til nettstaden, som kan sjå IP-adressa di, men ingenting frå databasen din. Logoar blir berre lagra på denne datamaskina. Oppføringar med eige ikon held på det.")

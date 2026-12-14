@@ -326,4 +326,8 @@
     <string name="edit_all_fields">Alle Felder bearbeiten</string>
     <string name="card_expired">Diese Karte ist am %1$s abgelaufen.</string>
     <string name="choose_photo">Foto auswählen</string>
+    <string name="website_icons">Website-Symbole</string>
+    <string name="show_website_icons">Website-Symbole anzeigen</string>
+    <string name="delete_downloaded_icons">Geladene Symbole löschen</string>
+    <string name="website_icons_footer">Einträge mit einer Webadresse zeigen das Logo der Website – zum Beispiel das Netflix-Logo bei einem Netflix-Eintrag – statt des Standardsymbols. Um ein Logo zu laden, verbindet sich SaveKey mit dieser Website. Sie sieht deine IP-Adresse, aber nichts aus deiner Datenbank. Logos werden nur auf diesem Computer gespeichert. Einträge mit eigenem Symbol behalten es.</string>
 </resources>

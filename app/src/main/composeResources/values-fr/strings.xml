@@ -326,4 +326,8 @@
     <string name="edit_all_fields">Modifier tous les champs</string>
     <string name="card_expired">Cette carte a expiré le %1$s.</string>
     <string name="choose_photo">Choisir une photo</string>
+    <string name="website_icons">Icônes des sites</string>
+    <string name="show_website_icons">Afficher les icônes des sites</string>
+    <string name="delete_downloaded_icons">Supprimer les icônes téléchargées</string>
+    <string name="website_icons_footer">Les entrées avec une adresse web affichent le logo du site (par exemple le logo Netflix sur une entrée Netflix) au lieu de l'icône standard. Pour obtenir un logo, SaveKey se connecte à ce site, qui peut voir votre adresse IP mais rien de votre base de données. Les logos sont conservés uniquement sur cet ordinateur. Les entrées qui ont leur propre icône la conservent.</string>
 </resources>

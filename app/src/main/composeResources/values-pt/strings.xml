@@ -326,4 +326,8 @@
     <string name="edit_all_fields">Editar todos os campos</string>
     <string name="card_expired">Este cartão expirou em %1$s.</string>
     <string name="choose_photo">Escolher fotografia</string>
+    <string name="website_icons">Ícones dos sites</string>
+    <string name="show_website_icons">Mostrar ícones dos sites</string>
+    <string name="delete_downloaded_icons">Eliminar ícones transferidos</string>
+    <string name="website_icons_footer">As entradas com endereço web mostram o logótipo do site — por exemplo, o logótipo da Netflix numa entrada da Netflix — em vez do ícone padrão. Para obter um logótipo, o SaveKey liga-se a esse site, que pode ver o seu endereço IP, mas nada da sua base de dados. Os logótipos ficam guardados apenas neste computador. As entradas com ícone personalizado mantêm-no.</string>
 </resources>

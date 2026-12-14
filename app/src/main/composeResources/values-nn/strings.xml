@@ -326,4 +326,8 @@
     <string name="edit_all_fields">Rediger alle felt</string>
     <string name="card_expired">Dette kortet gjekk ut %1$s.</string>
     <string name="choose_photo">Vel bilete</string>
+    <string name="website_icons">Nettstadikon</string>
+    <string name="show_website_icons">Vis nettstadikon</string>
+    <string name="delete_downloaded_icons">Slett nedlasta ikon</string>
+    <string name="website_icons_footer">Oppføringar med ei nettadresse viser logoen til nettstaden – til dømes Netflix-logoen på ei Netflix-oppføring – i staden for standardikonet. For å hente ein logo koplar SaveKey seg til nettstaden, som kan sjå IP-adressa di, men ingenting frå databasen din. Logoar blir berre lagra på denne datamaskina. Oppføringar med eige ikon held på det.</string>
 </resources>

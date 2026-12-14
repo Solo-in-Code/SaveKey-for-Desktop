@@ -153,13 +153,13 @@ class AppUiTest {
         setContent { App(state) }
 
         onNodeWithText("Settings").performClick()
-        onNodeWithTag("language").performClick()
+        onNodeWithTag("language").performScrollTo().performClick()
         onNodeWithText("Deutsch").performClick()
         waitForIdle()
         onNodeWithText("Einstellungen").assertExists()
         onNodeWithText("Wie auf dem Computer", substring = true).assertDoesNotExist()
 
-        onNodeWithTag("language").performClick()
+        onNodeWithTag("language").performScrollTo().performClick()
         onNodeWithText("Wie auf dem Computer", substring = true).performClick()
         waitForIdle()
         onNodeWithText("Settings").assertExists()
