@@ -240,13 +240,20 @@ class AppUiTest {
         saved(state)
         onAllNodesWithText("Mail (work)").assertCountEquals(2)
 
-        // A renamed group, in the groups list.
+        // A renamed group, in the groups list; its notes and search setting kept.
         onNodeWithText("Banking").performClick()
-        onNodeWithText("Rename").performClick()
+        onNodeWithTag("edit group").performClick()
         onNodeWithTag("name").performTextReplacement("Banking and cards")
+        onNodeWithTag("group notes").performTextReplacement("Accounts and cards")
+        onNodeWithTag("include in search").performClick()
+        onNodeWithText("No").performClick()
         onNodeWithTag("confirm").performClick()
         saved(state)
         onNodeWithText("Banking and cards").assertExists()
+        val banking = reopen(File(store.databases.single().path))
+            .root.groups.single { it.name == "Banking and cards" }
+        assertEquals("Accounts and cards", banking.notes)
+        assertEquals(false, banking.enableSearching)
         onNodeWithText("Lock").performClick()
     }
 

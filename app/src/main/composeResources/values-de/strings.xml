@@ -74,12 +74,15 @@
     <string name="edit">Bearbeiten</string>
     <string name="save">Sichern</string>
     <string name="delete">Löschen</string>
-    <string name="rename">Umbenennen</string>
     <string name="new_entry">Neuer Eintrag</string>
     <string name="edit_entry">Eintrag bearbeiten</string>
     <string name="new_group">Neue Gruppe</string>
-    <string name="rename_group">Gruppe umbenennen</string>
     <string name="group_name">Gruppenname</string>
+    <string name="edit_group">Gruppe bearbeiten</string>
+    <string name="include_in_search">In Suche einbeziehen</string>
+    <string name="inherit">Übernehmen</string>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
     <string name="title">Titel</string>
     <string name="show">Anzeigen</string>
     <string name="hide">Ausblenden</string>
