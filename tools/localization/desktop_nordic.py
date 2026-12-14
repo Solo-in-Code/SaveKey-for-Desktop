@@ -63,3 +63,36 @@ N("colours", "Farger", "Fargar")
 N("colour_blue", "Blå", "Blå")
 N("colour_orange", "Oransje", "Oransje")
 N("database_top_group", "Database", "Database")
+
+# Import and export.
+N("import_and_export", "Import og eksport", "Import og eksport")
+N("import_from_other", "Importer fra en annen passordbehandler …", "Importer frå ein annan passordhandsamar …")
+N("export_ellipsis", "Eksporter …", "Eksporter …")
+N("import_footer",
+  "Leser en eksport fra Bitwarden (JSON eller CSV), Apple Passord, Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i en ny gruppe. Mappene blir grupper inni den.",
+  "Les ein eksport frå Bitwarden (JSON eller CSV), Apple Passord, Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i ei ny gruppe. Mappene blir grupper inni henne.")
+N("import_found", "%1$d oppføringer fra %2$s. De legges i en ny gruppe, «%3$s».", "%1$d oppføringar frå %2$s. Dei blir lagde i ei ny gruppe, «%3$s».")
+N("import_delete_file", "Eksportfilen er ikke kryptert: slett den når du er ferdig.", "Eksportfila er ikkje kryptert: slett ho når du er ferdig.")
+N("import_action", "Importer", "Importer")
+N("imported_from", "Importert fra %1$s", "Importert frå %1$s")
+N("import_done", "%1$d oppføringer importert til «%2$s».", "%1$d oppføringar importerte til «%2$s».")
+N("import_unknown",
+  "SaveKey kjenner ikke igjen denne filen. Eksporter som CSV eller som ukryptert JSON i den andre passordbehandleren.",
+  "SaveKey kjenner ikkje att denne fila. Eksporter som CSV eller som ukryptert JSON i den andre passordhandsamaren.")
+N("import_encrypted",
+  "Denne eksporten er kryptert. Eksporter på nytt uten kryptering, importer den filen og slett den etterpå.",
+  "Denne eksporten er kryptert. Eksporter på nytt utan kryptering, importer den fila og slett ho etterpå.")
+N("import_empty", "Denne filen har ingen oppføringer.", "Denne fila har ingen oppføringar.")
+N("export_warning",
+  "En eksport er ikke kryptert: alle som får filen, kan lese hvert passord i den. Behold den bare så lenge du trenger den, og slett den så.",
+  "Ein eksport er ikkje kryptert: alle som får fila, kan lese kvart passord i henne. Ta vare på henne berre så lenge du treng henne, og slett henne så.")
+N("export_as_bitwarden", "Bitwarden (JSON)", "Bitwarden (JSON)")
+N("export_bitwarden_footer",
+  "Grupper blir mapper; notater, egne felt, engangskoder og kort beholdes. Vedlegg og historikk eksporteres ikke.",
+  "Grupper blir mapper; notat, eigne felt, eingongskodar og kort blir tekne vare på. Vedlegg og historikk blir ikkje eksporterte.")
+N("export_as_csv", "CSV", "CSV")
+N("export_csv_footer",
+  "For Apple Passord, Chrome, Edge, Firefox og de fleste andre: bare pålogginger (tittel, nettadresse, brukernavn, passord, notater).",
+  "For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat).")
+N("exported", "%1$d oppføringer eksportert til «%2$s».", "%1$d oppføringar eksporterte til «%2$s».")
+N("export_failed", "Filen kunne ikke skrives.", "Fila kunne ikkje skrivast.")

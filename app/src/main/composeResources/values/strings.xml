@@ -376,4 +376,24 @@
     <string name="fill">Fill</string>
     <string name="auto_type_not_allowed">Auto-type needs the desktop’s permission to use the keyboard, and it wasn’t given. Try again to be asked again.</string>
     <string name="auto_type_unavailable">Auto-type isn’t available on this desktop.</string>
+    <!-- Import and export (Database settings) -->
+    <string name="import_and_export">Import and export</string>
+    <string name="import_from_other">Import from another password manager…</string>
+    <string name="export_ellipsis">Export…</string>
+    <string name="import_footer">Reads an export from Bitwarden (JSON or CSV), Apple Passwords, Chrome, Edge, Brave, Firefox, 1Password, LastPass or Proton Pass into a new group. Its folders become groups inside it.</string>
+    <string name="import_found">%1$d entries from %2$s. They go into a new group, “%3$s”.</string>
+    <string name="import_delete_file">The export file isn’t encrypted: delete it when you’re done.</string>
+    <string name="import_action">Import</string>
+    <string name="imported_from">Imported from %1$s</string>
+    <string name="import_done">%1$d entries imported into “%2$s”.</string>
+    <string name="import_unknown">SaveKey doesn’t recognise this file. In the other password manager, export as CSV or as unencrypted JSON.</string>
+    <string name="import_encrypted">This export is encrypted. Export again without encryption, import that file, then delete it.</string>
+    <string name="import_empty">This file has no entries.</string>
+    <string name="export_warning">An export isn’t encrypted: anyone who gets the file can read every password in it. Keep it only as long as you need it, then delete it.</string>
+    <string name="export_as_bitwarden">Bitwarden (JSON)</string>
+    <string name="export_bitwarden_footer">Groups become folders; keeps notes, custom fields, one-time codes and cards. Attachments and history aren’t exported.</string>
+    <string name="export_as_csv">CSV</string>
+    <string name="export_csv_footer">For Apple Passwords, Chrome, Edge, Firefox and most others: logins only (title, web address, user name, password, notes).</string>
+    <string name="exported">%1$d entries exported to “%2$s”.</string>
+    <string name="export_failed">The file couldn’t be written.</string>
 </resources>

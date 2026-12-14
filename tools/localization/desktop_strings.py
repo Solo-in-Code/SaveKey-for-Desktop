@@ -141,3 +141,80 @@ D("colours", "Farben", "Colores", "Couleurs", "Colori", "Cores", "Cores")
 D("colour_blue", "Blau", "Azul", "Bleu", "Blu", "Azul", "Azul")
 D("colour_orange", "Orange", "Naranja", "Orange", "Arancione", "Laranja", "Laranja")
 D("database_top_group", "Datenbank", "Base de datos", "Base de données", "Database", "Banco de dados", "Base de dados")
+
+# Import and export (Desktop only for now).
+D("import_and_export", "Import und Export", "Importar y exportar", "Importer et exporter", "Importa ed esporta", "Importar e exportar", "Importar e exportar")
+D("import_from_other",
+  "Aus einem anderen Passwortmanager importieren …", "Importar de otro gestor de contraseñas…",
+  "Importer depuis un autre gestionnaire de mots de passe…", "Importa da un altro gestore di password…",
+  "Importar de outro gerenciador de senhas…", "Importar de outro gestor de palavras-passe…")
+D("export_ellipsis", "Exportieren …", "Exportar…", "Exporter…", "Esporta…", "Exportar…", "Exportar…")
+D("import_footer",
+  "Liest einen Export aus Bitwarden (JSON oder CSV), Apple Passwörter, Chrome, Edge, Brave, Firefox, 1Password, LastPass oder Proton Pass in eine neue Gruppe ein. Seine Ordner werden zu Gruppen darin.",
+  "Lee una exportación de Bitwarden (JSON o CSV), Contraseñas de Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass en un grupo nuevo. Sus carpetas pasan a ser grupos dentro de él.",
+  "Lit un export de Bitwarden (JSON ou CSV), Mots de passe d'Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass dans un nouveau groupe. Ses dossiers deviennent des groupes à l'intérieur.",
+  "Legge un'esportazione da Bitwarden (JSON o CSV), Password di Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass in un nuovo gruppo. Le sue cartelle diventano gruppi al suo interno.",
+  "Lê uma exportação do Bitwarden (JSON ou CSV), Senhas da Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass em um novo grupo. As pastas dela viram grupos dentro dele.",
+  "Lê uma exportação do Bitwarden (JSON ou CSV), Palavras-passe da Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass para um novo grupo. As pastas passam a ser grupos dentro dele.")
+D("import_found",
+  "%1$d Einträge aus %2$s. Sie kommen in eine neue Gruppe, „%3$s“.",
+  "%1$d entradas de %2$s. Irán a un grupo nuevo, «%3$s».",
+  "%1$d entrées de %2$s. Elles vont dans un nouveau groupe, « %3$s ».",
+  "%1$d voci da %2$s. Andranno in un nuovo gruppo, «%3$s».",
+  "%1$d entradas do %2$s. Elas vão para um novo grupo, “%3$s”.",
+  "%1$d entradas do %2$s. Vão para um novo grupo, «%3$s».")
+D("import_delete_file",
+  "Die Exportdatei ist nicht verschlüsselt: Lösche sie, wenn du fertig bist.",
+  "El archivo exportado no está cifrado: bórralo cuando termines.",
+  "Le fichier exporté n'est pas chiffré : supprimez-le quand vous avez terminé.",
+  "Il file esportato non è cifrato: eliminalo quando hai finito.",
+  "O arquivo exportado não está criptografado: apague-o quando terminar.",
+  "O ficheiro exportado não está encriptado: apague-o quando terminar.")
+D("import_action", "Importieren", "Importar", "Importer", "Importa", "Importar", "Importar")
+D("imported_from", "Importiert aus %1$s", "Importado de %1$s", "Importé de %1$s", "Importato da %1$s", "Importado do %1$s", "Importado do %1$s")
+D("import_done",
+  "%1$d Einträge in „%2$s“ importiert.", "%1$d entradas importadas en «%2$s».", "%1$d entrées importées dans « %2$s ».",
+  "%1$d voci importate in «%2$s».", "%1$d entradas importadas em “%2$s”.", "%1$d entradas importadas para «%2$s».")
+D("import_unknown",
+  "SaveKey erkennt diese Datei nicht. Exportiere im anderen Passwortmanager als CSV oder als unverschlüsseltes JSON.",
+  "SaveKey no reconoce este archivo. En el otro gestor de contraseñas, exporta como CSV o como JSON sin cifrar.",
+  "SaveKey ne reconnaît pas ce fichier. Dans l'autre gestionnaire de mots de passe, exportez en CSV ou en JSON non chiffré.",
+  "SaveKey non riconosce questo file. Nell'altro gestore di password, esporta come CSV o come JSON non cifrato.",
+  "O SaveKey não reconhece este arquivo. No outro gerenciador de senhas, exporte como CSV ou como JSON sem criptografia.",
+  "O SaveKey não reconhece este ficheiro. No outro gestor de palavras-passe, exporte como CSV ou como JSON sem encriptação.")
+D("import_encrypted",
+  "Dieser Export ist verschlüsselt. Exportiere noch einmal ohne Verschlüsselung, importiere diese Datei und lösche sie danach.",
+  "Esta exportación está cifrada. Exporta de nuevo sin cifrado, importa ese archivo y luego bórralo.",
+  "Cet export est chiffré. Exportez à nouveau sans chiffrement, importez ce fichier, puis supprimez-le.",
+  "Questa esportazione è cifrata. Esporta di nuovo senza cifratura, importa quel file e poi eliminalo.",
+  "Esta exportação está criptografada. Exporte de novo sem criptografia, importe esse arquivo e depois apague-o.",
+  "Esta exportação está encriptada. Exporte de novo sem encriptação, importe esse ficheiro e depois apague-o.")
+D("import_empty", "Diese Datei enthält keine Einträge.", "Este archivo no tiene entradas.", "Ce fichier ne contient aucune entrée.",
+  "Questo file non contiene voci.", "Este arquivo não tem entradas.", "Este ficheiro não tem entradas.")
+D("export_warning",
+  "Ein Export ist nicht verschlüsselt: Wer die Datei bekommt, kann jedes Passwort darin lesen. Bewahre sie nur so lange auf, wie du sie brauchst, und lösche sie dann.",
+  "Una exportación no está cifrada: quien obtenga el archivo puede leer todas sus contraseñas. Guárdalo solo el tiempo que lo necesites y luego bórralo.",
+  "Un export n'est pas chiffré : quiconque obtient le fichier peut lire tous les mots de passe qu'il contient. Gardez-le seulement le temps nécessaire, puis supprimez-le.",
+  "Un'esportazione non è cifrata: chiunque ottenga il file può leggere tutte le password che contiene. Conservalo solo per il tempo necessario, poi eliminalo.",
+  "Uma exportação não é criptografada: quem obtiver o arquivo pode ler todas as senhas nele. Guarde-o só enquanto precisar e depois apague-o.",
+  "Uma exportação não é encriptada: quem obtiver o ficheiro pode ler todas as palavras-passe nele. Guarde-o só enquanto precisar e depois apague-o.")
+D("export_as_bitwarden", "Bitwarden (JSON)", "Bitwarden (JSON)", "Bitwarden (JSON)", "Bitwarden (JSON)", "Bitwarden (JSON)", "Bitwarden (JSON)")
+D("export_bitwarden_footer",
+  "Gruppen werden zu Ordnern; Notizen, eigene Felder, Einmalcodes und Karten bleiben erhalten. Anhänge und Verlauf werden nicht exportiert.",
+  "Los grupos pasan a ser carpetas; conserva notas, campos personalizados, códigos de un solo uso y tarjetas. Los adjuntos y el historial no se exportan.",
+  "Les groupes deviennent des dossiers ; les notes, champs personnalisés, codes à usage unique et cartes sont conservés. Les pièces jointes et l'historique ne sont pas exportés.",
+  "I gruppi diventano cartelle; restano note, campi personalizzati, codici monouso e carte. Allegati e cronologia non vengono esportati.",
+  "Os grupos viram pastas; mantém notas, campos personalizados, códigos de uso único e cartões. Anexos e histórico não são exportados.",
+  "Os grupos passam a ser pastas; mantém notas, campos personalizados, códigos de utilização única e cartões. Anexos e histórico não são exportados.")
+D("export_as_csv", "CSV", "CSV", "CSV", "CSV", "CSV", "CSV")
+D("export_csv_footer",
+  "Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen).",
+  "Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas).",
+  "Pour Mots de passe d'Apple, Chrome, Edge, Firefox et la plupart des autres : identifiants seulement (titre, adresse web, nom d'utilisateur, mot de passe, notes).",
+  "Per Password di Apple, Chrome, Edge, Firefox e la maggior parte degli altri: solo accessi (titolo, indirizzo web, nome utente, password, note).",
+  "Para Senhas da Apple, Chrome, Edge, Firefox e a maioria dos outros: só logins (título, endereço web, nome de usuário, senha, notas).",
+  "Para Palavras-passe da Apple, Chrome, Edge, Firefox e a maioria dos outros: só credenciais (título, endereço web, nome de utilizador, palavra-passe, notas).")
+D("exported", "%1$d Einträge nach „%2$s“ exportiert.", "%1$d entradas exportadas a «%2$s».", "%1$d entrées exportées dans « %2$s ».",
+  "%1$d voci esportate in «%2$s».", "%1$d entradas exportadas para “%2$s”.", "%1$d entradas exportadas para «%2$s».")
+D("export_failed", "Die Datei konnte nicht geschrieben werden.", "No se pudo escribir el archivo.", "Le fichier n'a pas pu être écrit.",
+  "Impossibile scrivere il file.", "Não foi possível gravar o arquivo.", "Não foi possível escrever o ficheiro.")

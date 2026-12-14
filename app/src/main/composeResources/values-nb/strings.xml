@@ -346,4 +346,23 @@
     <string name="fill">Fyll ut</string>
     <string name="auto_type_not_allowed">Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.</string>
     <string name="auto_type_unavailable">Autoskriving er ikke tilgjengelig på dette skrivebordet.</string>
+    <string name="import_and_export">Import og eksport</string>
+    <string name="import_from_other">Importer fra en annen passordbehandler …</string>
+    <string name="export_ellipsis">Eksporter …</string>
+    <string name="import_footer">Leser en eksport fra Bitwarden (JSON eller CSV), Apple Passord, Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i en ny gruppe. Mappene blir grupper inni den.</string>
+    <string name="import_found">%1$d oppføringer fra %2$s. De legges i en ny gruppe, «%3$s».</string>
+    <string name="import_delete_file">Eksportfilen er ikke kryptert: slett den når du er ferdig.</string>
+    <string name="import_action">Importer</string>
+    <string name="imported_from">Importert fra %1$s</string>
+    <string name="import_done">%1$d oppføringer importert til «%2$s».</string>
+    <string name="import_unknown">SaveKey kjenner ikke igjen denne filen. Eksporter som CSV eller som ukryptert JSON i den andre passordbehandleren.</string>
+    <string name="import_encrypted">Denne eksporten er kryptert. Eksporter på nytt uten kryptering, importer den filen og slett den etterpå.</string>
+    <string name="import_empty">Denne filen har ingen oppføringer.</string>
+    <string name="export_warning">En eksport er ikke kryptert: alle som får filen, kan lese hvert passord i den. Behold den bare så lenge du trenger den, og slett den så.</string>
+    <string name="export_as_bitwarden">Bitwarden (JSON)</string>
+    <string name="export_bitwarden_footer">Grupper blir mapper; notater, egne felt, engangskoder og kort beholdes. Vedlegg og historikk eksporteres ikke.</string>
+    <string name="export_as_csv">CSV</string>
+    <string name="export_csv_footer">For Apple Passord, Chrome, Edge, Firefox og de fleste andre: bare pålogginger (tittel, nettadresse, brukernavn, passord, notater).</string>
+    <string name="exported">%1$d oppføringer eksportert til «%2$s».</string>
+    <string name="export_failed">Filen kunne ikke skrives.</string>
 </resources>

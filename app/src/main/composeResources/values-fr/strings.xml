@@ -346,4 +346,23 @@
     <string name="fill">Remplir</string>
     <string name="auto_type_not_allowed">La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.</string>
     <string name="auto_type_unavailable">La saisie automatique n'est pas disponible sur ce bureau.</string>
+    <string name="import_and_export">Importer et exporter</string>
+    <string name="import_from_other">Importer depuis un autre gestionnaire de mots de passe…</string>
+    <string name="export_ellipsis">Exporter…</string>
+    <string name="import_footer">Lit un export de Bitwarden (JSON ou CSV), Mots de passe d'Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass dans un nouveau groupe. Ses dossiers deviennent des groupes à l'intérieur.</string>
+    <string name="import_found">%1$d entrées de %2$s. Elles vont dans un nouveau groupe, « %3$s ».</string>
+    <string name="import_delete_file">Le fichier exporté n'est pas chiffré : supprimez-le quand vous avez terminé.</string>
+    <string name="import_action">Importer</string>
+    <string name="imported_from">Importé de %1$s</string>
+    <string name="import_done">%1$d entrées importées dans « %2$s ».</string>
+    <string name="import_unknown">SaveKey ne reconnaît pas ce fichier. Dans l'autre gestionnaire de mots de passe, exportez en CSV ou en JSON non chiffré.</string>
+    <string name="import_encrypted">Cet export est chiffré. Exportez à nouveau sans chiffrement, importez ce fichier, puis supprimez-le.</string>
+    <string name="import_empty">Ce fichier ne contient aucune entrée.</string>
+    <string name="export_warning">Un export n'est pas chiffré : quiconque obtient le fichier peut lire tous les mots de passe qu'il contient. Gardez-le seulement le temps nécessaire, puis supprimez-le.</string>
+    <string name="export_as_bitwarden">Bitwarden (JSON)</string>
+    <string name="export_bitwarden_footer">Les groupes deviennent des dossiers ; les notes, champs personnalisés, codes à usage unique et cartes sont conservés. Les pièces jointes et l'historique ne sont pas exportés.</string>
+    <string name="export_as_csv">CSV</string>
+    <string name="export_csv_footer">Pour Mots de passe d'Apple, Chrome, Edge, Firefox et la plupart des autres : identifiants seulement (titre, adresse web, nom d'utilisateur, mot de passe, notes).</string>
+    <string name="exported">%1$d entrées exportées dans « %2$s ».</string>
+    <string name="export_failed">Le fichier n'a pas pu être écrit.</string>
 </resources>
