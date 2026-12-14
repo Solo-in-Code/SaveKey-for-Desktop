@@ -66,8 +66,6 @@ import io.github.soloincode.savekey.desktop.resources.no_matching_entries
 import io.github.soloincode.savekey.desktop.resources.no_title
 import io.github.soloincode.savekey.desktop.resources.one_result
 import io.github.soloincode.savekey.desktop.resources.recycle_bin_is_empty
-import io.github.soloincode.savekey.desktop.resources.rename
-import io.github.soloincode.savekey.desktop.resources.rename_group
 import io.github.soloincode.savekey.desktop.resources.save
 import io.github.soloincode.savekey.desktop.resources.search_all_entries
 import io.github.soloincode.savekey.desktop.resources.settings
@@ -109,6 +107,7 @@ import io.github.soloincode.savekey.desktop.resources.new_card
 import io.github.soloincode.savekey.desktop.resources.new_card_in_banking
 import io.github.soloincode.savekey.desktop.resources.edit_card
 import io.github.soloincode.savekey.desktop.resources.edit_all_fields
+import io.github.soloincode.savekey.desktop.resources.edit_group
 import java.util.UUID
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
@@ -126,7 +125,7 @@ private sealed interface Ask {
     data class DeleteGroup(val uuid: UUID) : Ask
     data object EmptyBin : Ask
     data class NewGroup(val parent: UUID) : Ask
-    data class RenameGroup(val uuid: UUID) : Ask
+    data class EditGroup(val uuid: UUID) : Ask
     class Discard(val then: () -> Unit) : Ask
 }
 
@@ -353,7 +352,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                     FlowRow(Modifier.padding(horizontal = 8.dp)) {
                         TextButton(onClick = { ask = Ask.NewGroup(group.uuid) }) { Text(stringResource(Res.string.new_group)) }
                         if (group !== db.root && group !== db.recycleBin) {
-                            TextButton(onClick = { ask = Ask.RenameGroup(group.uuid) }) { Text(stringResource(Res.string.rename)) }
+                            TextButton(onClick = { ask = Ask.EditGroup(group.uuid) }, modifier = Modifier.testTag("edit group")) {
+                                Text(stringResource(Res.string.edit_group))
+                            }
                             TextButton(onClick = { movingGroup = group.uuid }, modifier = Modifier.testTag("move group")) {
                                 Text(stringResource(Res.string.move) + "…")
                             }
@@ -610,15 +611,22 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             onConfirm = { db.emptyRecycleBin(); entryId = null; state.commit() },
             onDismiss = { ask = null },
         )
-        is Ask.NewGroup -> NameDialog(
-            stringResource(Res.string.new_group), stringResource(Res.string.group_name), "", stringResource(Res.string.save),
-            onSave = { name -> db.group(a.parent)?.let { groupId = db.createGroup(name, it).uuid; state.commit() } },
+        is Ask.NewGroup -> GroupDialog(
+            stringResource(Res.string.new_group), db, GroupForm(),
+            onSave = { form ->
+                db.group(a.parent)?.let { parent ->
+                    val g = db.createGroup(form.name.trim(), parent)
+                    form.applyTo(g)
+                    groupId = g.uuid
+                    state.commit()
+                }
+            },
             onDismiss = { ask = null },
         )
-        is Ask.RenameGroup -> db.group(a.uuid)?.let { g ->
-            NameDialog(
-                stringResource(Res.string.rename_group), stringResource(Res.string.group_name), g.name, stringResource(Res.string.save),
-                onSave = { name -> g.name = name; g.times.touch(modified = true); state.commit() },
+        is Ask.EditGroup -> db.group(a.uuid)?.let { g ->
+            GroupDialog(
+                stringResource(Res.string.edit_group), db, GroupForm.of(g),
+                onSave = { form -> form.applyTo(g); state.commit() },
                 onDismiss = { ask = null },
             )
         }

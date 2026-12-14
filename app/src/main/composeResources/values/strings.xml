@@ -90,12 +90,15 @@
     <string name="edit">Edit</string>
     <string name="save">Save</string>
     <string name="delete">Delete</string>
-    <string name="rename">Rename</string>
     <string name="new_entry">New entry</string>
     <string name="edit_entry">Edit entry</string>
     <string name="new_group">New group</string>
-    <string name="rename_group">Rename group</string>
     <string name="group_name">Group name</string>
+    <string name="edit_group">Edit group</string>
+    <string name="include_in_search">Include in search</string>
+    <string name="inherit">Inherit</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
     <string name="title">Title</string>
     <string name="show">Show</string>
     <string name="hide">Hide</string>
