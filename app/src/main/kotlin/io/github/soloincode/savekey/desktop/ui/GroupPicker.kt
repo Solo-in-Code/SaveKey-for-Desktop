@@ -28,6 +28,7 @@ import androidx.compose.ui.window.DialogProperties
 import io.github.soloincode.savekey.core.Database
 import io.github.soloincode.savekey.core.KPGroup
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.database_top_group
 import io.github.soloincode.savekey.desktop.resources.cancel
 import io.github.soloincode.savekey.desktop.resources.unnamed
 import org.jetbrains.compose.resources.stringResource
@@ -49,6 +50,7 @@ fun GroupPickerDialog(db: Database, title: String, current: KPGroup?, allowed: (
             walk(db.root, 0)
         }
     }
+    val topGroup = stringResource(Res.string.database_top_group)
     val unnamed = stringResource(Res.string.unnamed)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.width(480.dp).heightIn(max = 600.dp), shape = RoundedCornerShape(14.dp), color = c.background) {
@@ -66,7 +68,7 @@ fun GroupPickerDialog(db: Database, title: String, current: KPGroup?, allowed: (
                                     Spacer(Modifier.width((depth * 16).dp))
                                     KeePassIcon(g.iconID, db.meta.customIcon(g.customIconUUID), size = 26.dp, dimmed = !ok)
                                     Spacer(Modifier.width(12.dp))
-                                    val name = if (g === db.root) db.meta.databaseName.ifEmpty { g.name } else g.name.ifEmpty { unnamed }
+                                    val name = if (g === db.root) topGroup else g.name.ifEmpty { unnamed }
                                     Text(name, color = if (ok) c.text else c.tertiaryText, modifier = Modifier.weight(1f))
                                     if (g === current) Text("✓", color = c.accent)
                                 }

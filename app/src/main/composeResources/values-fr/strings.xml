@@ -135,6 +135,10 @@
     <string name="show_passwords_by_default">Afficher les mots de passe par défaut</string>
     <string name="display">Affichage</string>
     <string name="appearance">Apparence</string>
+    <string name="colours">Couleurs</string>
+    <string name="colour_blue">Bleu</string>
+    <string name="colour_orange">Orange</string>
+    <string name="database_top_group">Base de données</string>
     <string name="appearance_automatic">Automatique</string>
     <string name="appearance_light">Clair</string>
     <string name="appearance_dark">Sombre</string>
@@ -339,6 +343,7 @@
     <string name="authentication_cancelled">L'authentification a été annulée.</string>
     <string name="prompt_quick_unlock_automatically">Demander le déverrouillage rapide automatiquement</string>
     <string name="auto_type">Saisie automatique</string>
+    <string name="fill">Remplir</string>
     <string name="auto_type_not_allowed">La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.</string>
     <string name="auto_type_unavailable">La saisie automatique n'est pas disponible sur ce bureau.</string>
 </resources>

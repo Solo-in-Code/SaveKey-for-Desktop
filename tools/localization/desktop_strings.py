@@ -134,3 +134,10 @@ D("auto_type_unavailable",
   "La digitazione automatica non è disponibile su questo desktop.",
   "A digitação automática não está disponível nesta área de trabalho.",
   "A digitação automática não está disponível neste ambiente de trabalho.")
+D("fill", "Ausfüllen", "Rellenar", "Remplir", "Compila", "Preencher", "Preencher")
+
+# Settings › Colours, and the top group's label.
+D("colours", "Farben", "Colores", "Couleurs", "Colori", "Cores", "Cores")
+D("colour_blue", "Blau", "Azul", "Bleu", "Blu", "Azul", "Azul")
+D("colour_orange", "Orange", "Naranja", "Orange", "Arancione", "Laranja", "Laranja")
+D("database_top_group", "Datenbank", "Base de datos", "Base de données", "Database", "Banco de dados", "Base de dados")

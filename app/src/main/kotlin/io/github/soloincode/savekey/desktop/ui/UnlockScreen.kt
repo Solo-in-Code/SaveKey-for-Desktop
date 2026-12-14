@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Switch
@@ -229,7 +228,7 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
             Row(verticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.clickable(enabled = !busy) { readOnly = !readOnly }.testTag("open read-only")) {
                 Text(stringResource(Res.string.open_read_only), modifier = Modifier.weight(1f))
-                Switch(readOnly, onCheckedChange = { readOnly = it }, enabled = !busy)
+                Switch(readOnly, onCheckedChange = { readOnly = it }, enabled = !busy, colors = switchColors())
             }
             when (val a = availability) {
                 QuickUnlock.Availability.Ready, is QuickUnlock.Availability.NeedsSetup -> {
@@ -237,7 +236,7 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
                     Row(verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.clickable(enabled = !busy && ready) { useQuickUnlock = !useQuickUnlock }.testTag("quick unlock switch")) {
                         Text(stringResource(Res.string.quick_unlock), modifier = Modifier.weight(1f))
-                        Switch(useQuickUnlock && ready, onCheckedChange = { useQuickUnlock = it }, enabled = !busy && ready)
+                        Switch(useQuickUnlock && ready, onCheckedChange = { useQuickUnlock = it }, enabled = !busy && ready, colors = switchColors())
                     }
                     if (a is QuickUnlock.Availability.NeedsSetup) {
                         Text(stringResource(Res.string.quick_unlock_setup), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
@@ -253,7 +252,7 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
             }
             Spacer(Modifier.height(20.dp))
             if (availability == QuickUnlock.Availability.Ready && current.quickUnlock) {
-                Button(onClick = ::quickUnlock, enabled = !busy, modifier = Modifier.fillMaxWidth().testTag("quick unlock")) {
+                SKButton(onClick = ::quickUnlock, enabled = !busy, modifier = Modifier.fillMaxWidth().testTag("quick unlock")) {
                     Text(stringResource(Res.string.quick_unlock))
                 }
                 Spacer(Modifier.height(8.dp))
@@ -261,7 +260,7 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
                     Text(stringResource(if (busy) Res.string.unlocking else Res.string.unlock))
                 }
             } else {
-                Button(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                SKButton(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
                     Text(stringResource(if (busy) Res.string.unlocking else Res.string.unlock))
                 }
             }

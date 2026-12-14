@@ -135,6 +135,10 @@
     <string name="show_passwords_by_default">Passwörter standardmäßig einblenden</string>
     <string name="display">Darstellung</string>
     <string name="appearance">Erscheinungsbild</string>
+    <string name="colours">Farben</string>
+    <string name="colour_blue">Blau</string>
+    <string name="colour_orange">Orange</string>
+    <string name="database_top_group">Datenbank</string>
     <string name="appearance_automatic">Automatisch</string>
     <string name="appearance_light">Hell</string>
     <string name="appearance_dark">Dunkel</string>
@@ -339,6 +343,7 @@
     <string name="authentication_cancelled">Die Authentifizierung wurde abgebrochen.</string>
     <string name="prompt_quick_unlock_automatically">Automatisch nach schnellem Entsperren fragen</string>
     <string name="auto_type">Auto-Type</string>
+    <string name="fill">Ausfüllen</string>
     <string name="auto_type_not_allowed">Auto-Type braucht die Erlaubnis des Desktops, die Tastatur zu verwenden, und sie wurde nicht erteilt. Versuche es noch einmal, um erneut gefragt zu werden.</string>
     <string name="auto_type_unavailable">Auto-Type ist auf diesem Desktop nicht verfügbar.</string>
 </resources>

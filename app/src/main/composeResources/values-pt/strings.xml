@@ -135,6 +135,10 @@
     <string name="show_passwords_by_default">Mostrar palavras-passe por predefinição</string>
     <string name="display">Apresentação</string>
     <string name="appearance">Aspeto</string>
+    <string name="colours">Cores</string>
+    <string name="colour_blue">Azul</string>
+    <string name="colour_orange">Laranja</string>
+    <string name="database_top_group">Base de dados</string>
     <string name="appearance_automatic">Automático</string>
     <string name="appearance_light">Claro</string>
     <string name="appearance_dark">Escuro</string>
@@ -339,6 +343,7 @@
     <string name="authentication_cancelled">A autenticação foi cancelada.</string>
     <string name="prompt_quick_unlock_automatically">Pedir o desbloqueio rápido automaticamente</string>
     <string name="auto_type">Digitação automática</string>
+    <string name="fill">Preencher</string>
     <string name="auto_type_not_allowed">A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.</string>
     <string name="auto_type_unavailable">A digitação automática não está disponível neste ambiente de trabalho.</string>
 </resources>

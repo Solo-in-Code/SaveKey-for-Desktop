@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -140,7 +139,7 @@ fun NewDatabaseScreen(state: AppState, chooseTarget: (title: String, name: Strin
             if (working) {
                 CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.padding(horizontal = 18.dp).size(22.dp))
             } else {
-                Button(onClick = ::create, enabled = canCreate, modifier = Modifier.testTag("create")) { Text(stringResource(Res.string.create)) }
+                SKButton(onClick = ::create, enabled = canCreate, modifier = Modifier.testTag("create")) { Text(stringResource(Res.string.create)) }
             }
         }
         Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {

@@ -17,7 +17,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
@@ -111,7 +110,7 @@ fun GeneratorDialog(settings: GeneratorSettings, clipboard: SecureClipboard, onD
                         modifier = Modifier.weight(1f))
                     TextButton(onClick = onDismiss) { Text(stringResource(if (onUse == null) Res.string.done else Res.string.cancel)) }
                     if (onUse != null) {
-                        Button(onClick = { onUse(generated) }, enabled = generated.isNotEmpty(), modifier = Modifier.testTag("use")) {
+                        SKButton(onClick = { onUse(generated) }, enabled = generated.isNotEmpty(), modifier = Modifier.testTag("use")) {
                             Text(stringResource(Res.string.use))
                         }
                     }
@@ -224,6 +223,6 @@ private fun Option(label: String, checked: Boolean, onChange: (Boolean) -> Unit)
     Row(Modifier.fillMaxWidth().heightIn(min = 44.dp).clickable { onChange(!checked) }.testTag(label),
         verticalAlignment = Alignment.CenterVertically) {
         Text(label, modifier = Modifier.weight(1f))
-        Switch(checked, onCheckedChange = onChange)
+        Switch(checked, onCheckedChange = onChange, colors = switchColors())
     }
 }
