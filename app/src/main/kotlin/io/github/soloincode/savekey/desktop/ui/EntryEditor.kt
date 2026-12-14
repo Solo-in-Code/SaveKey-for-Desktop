@@ -34,7 +34,11 @@ import io.github.soloincode.savekey.core.EntryDraft
 import io.github.soloincode.savekey.core.OTPConfig
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.SystemClipboard
+import io.github.soloincode.savekey.core.PasswordStrength
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.expires_on
+import io.github.soloincode.savekey.desktop.resources.expires
+import io.github.soloincode.savekey.desktop.resources.expiration
 import io.github.soloincode.savekey.desktop.resources.saved_in
 import io.github.soloincode.savekey.desktop.resources.note
 import io.github.soloincode.savekey.desktop.resources.otp_choose_picture
@@ -107,6 +111,7 @@ fun EntryEditor(
     onSave: () -> Unit,
     onCancel: () -> Unit,
 ) {
+    var pickingExpiry by remember { mutableStateOf(false) }
     var showPassword by remember { mutableStateOf(showByDefault) }
     var generating by remember { mutableStateOf(false) }
     var settingUpOtp by remember { mutableStateOf(false) }
@@ -153,6 +158,12 @@ fun EntryEditor(
                     },
                     modifier = Modifier.fillMaxWidth().padding(top = 4.dp).testTag("edit password"),
                 )
+                // The strength as it is typed, as on iPhone.
+                if (draft.password.isNotEmpty()) {
+                    Column(Modifier.padding(top = 6.dp, start = 4.dp, end = 4.dp).testTag("editor strength")) {
+                        StrengthBar(PasswordStrength.estimateBits(draft.password))
+                    }
+                }
                 TextButton(onClick = { generating = true }, modifier = Modifier.testTag("generate")) {
                     Text(stringResource(Res.string.generate_password))
                 }
@@ -161,6 +172,23 @@ fun EntryEditor(
             OutlinedTextField(draft.tags, { onChange(draft.copy(tags = it)) }, label = { Text(stringResource(Res.string.tags)) },
                 placeholder = { Text(stringResource(Res.string.tags_placeholder)) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp))
+
+            // Expiration, as on iPhone and Android: a new expiry starts six months ahead.
+            Section(stringResource(Res.string.expiration)) {
+                Toggle(stringResource(Res.string.expires), draft.expires) { onChange(draft.copy(expires = it)) }
+                if (draft.expires) {
+                    Line(onClick = { pickingExpiry = true }, modifier = Modifier.testTag("edit expiry")) {
+                        Text(stringResource(Res.string.expires_on), modifier = Modifier.weight(1f))
+                        Text(formatDate(draft.expiry), color = SK.colors.accent)
+                    }
+                }
+            }
+            if (pickingExpiry) {
+                ExpiryPicker(draft.expiry, onDismiss = { pickingExpiry = false }) {
+                    pickingExpiry = false
+                    onChange(draft.copy(expiry = it))
+                }
+            }
 
             if (showsOtp) {
                 Text(stringResource(Res.string.one_time_password), style = MaterialTheme.typography.titleSmall, color = SK.colors.secondaryText,

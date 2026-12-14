@@ -50,6 +50,8 @@
     <string name="created">Criação</string>
     <string name="modified">Modificação</string>
     <string name="expires">Expira</string>
+    <string name="expiration">Expiração</string>
+    <string name="expires_on">Expira em</string>
     <string name="history">Histórico</string>
     <string name="entry_expired">Esta entrada expirou em %1$s.</string>
     <string name="note_expired">Esta nota expirou em %1$s.</string>

@@ -63,6 +63,8 @@
     <string name="created">Created</string>
     <string name="modified">Modified</string>
     <string name="expires">Expires</string>
+    <string name="expiration">Expiration</string>
+    <string name="expires_on">Expires on</string>
     <string name="history">History</string>
     <string name="entry_expired">This entry expired %1$s.</string>
     <string name="note_expired">This note expired %1$s.</string>

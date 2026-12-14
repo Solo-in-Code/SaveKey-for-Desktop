@@ -50,6 +50,8 @@
     <string name="created">Erstellt</string>
     <string name="modified">Geändert</string>
     <string name="expires">Läuft ab</string>
+    <string name="expiration">Ablauf</string>
+    <string name="expires_on">Läuft ab am</string>
     <string name="history">Verlauf</string>
     <string name="entry_expired">Dieser Eintrag ist am %1$s abgelaufen.</string>
     <string name="note_expired">Diese Notiz ist am %1$s abgelaufen.</string>
