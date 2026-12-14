@@ -33,9 +33,9 @@ data class SaveKeyPalette(
     /** KeePass icons: orange symbol on a slate tile (light), slate on orange (dark). */
     val iconTile: Color,
     val iconSymbol: Color,
-    /** Links and text buttons: the logo's orange. */
+    /** Links and text buttons: blue, or the logo's orange (Settings › Colours). */
     val accent: Color,
-    /** Filled buttons ("Open existing database", "Unlock"): the logo's orange, pastel, with dark text. */
+    /** Filled buttons ("Open existing database", "Unlock"): the accent, or the logo's orange in pastel with dark text. */
     val buttonFill: Color,
     val onButtonFill: Color,
     val red: Color,
@@ -64,9 +64,9 @@ object SaveKeyColors {
         selected = Color(0x26336BC7),
         iconTile = Slate,
         iconSymbol = Orange,
-        accent = Orange,
-        buttonFill = OrangePastel,
-        onButtonFill = Slate,
+        accent = Color(0xFF336BC7),
+        buttonFill = Color(0xFF336BC7),
+        onButtonFill = Color.White,
         red = Color(0xFFFF3B30),
         blue = Color(0xFF007AFF),
         green = Color(0xFF34C759),
@@ -86,9 +86,9 @@ object SaveKeyColors {
         selected = Color(0x40669EF5),
         iconTile = Orange,
         iconSymbol = Slate,
-        accent = Orange,
-        buttonFill = OrangePastel,
-        onButtonFill = Slate,
+        accent = Color(0xFF669EF5),
+        buttonFill = Color(0xFF669EF5),
+        onButtonFill = Color.White,
         red = Color(0xFFFF453A),
         blue = Color(0xFF0A84FF),
         green = Color(0xFF30D158),
@@ -108,8 +108,10 @@ object SK {
 }
 
 @Composable
-fun SaveKeyTheme(dark: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
-    val p = if (dark) SaveKeyColors.Dark else SaveKeyColors.Light
+fun SaveKeyTheme(dark: Boolean = isSystemInDarkTheme(), orange: Boolean = false, content: @Composable () -> Unit) {
+    val base = if (dark) SaveKeyColors.Dark else SaveKeyColors.Light
+    // "Orange" (Settings › Colours): links in the logo's orange, filled buttons in its pastel.
+    val p = if (orange) base.copy(accent = SaveKeyColors.Orange, buttonFill = SaveKeyColors.OrangePastel, onButtonFill = SaveKeyColors.Slate) else base
     // Material components (buttons, text fields, dialogs) pick up the same colours.
     val scheme = if (dark) {
         darkColorScheme(

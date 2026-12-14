@@ -21,6 +21,9 @@ class AppSettings(private val dir: File = AppDirs.config) {
 
     enum class EntrySort { TITLE, MODIFIED, CREATED, USERNAME }
 
+    /** Links and buttons: SaveKey's blue, or the logo's orange. */
+    enum class Colours { BLUE, ORANGE }
+
     companion object {
         /** Clipboard timeouts offered, in seconds; 0 = never. */
         val clipboardTimeouts = listOf(10, 30, 60, 120, 300, 0)
@@ -60,6 +63,9 @@ class AppSettings(private val dir: File = AppDirs.config) {
     var entrySort by mutableStateOf(EntrySort.TITLE)
         private set
 
+    var colours by mutableStateOf(Colours.BLUE)
+        private set
+
     /** Quick unlock starts by itself on the unlock screen, as on iPhone and Android. */
     var autoPromptQuickUnlock by mutableStateOf(true)
         private set
@@ -86,6 +92,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
     fun changeEntrySort(v: EntrySort) { entrySort = v; persist() }
     fun changeShowWebsiteIcons(v: Boolean) { showWebsiteIcons = v; persist() }
     fun changeAutoPromptQuickUnlock(v: Boolean) { autoPromptQuickUnlock = v; persist() }
+    fun changeColours(v: Colours) { colours = v; persist() }
     fun changeLanguage(v: String?) { language = v?.takeIf { it in languages }; persist() }
 
     /** Entries in the chosen order; untitled entries last when sorting by title, as on iPhone. */
@@ -116,6 +123,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         entrySort = EntrySort.entries.firstOrNull { it.name == p.getProperty("entrySort") } ?: EntrySort.TITLE
         showWebsiteIcons = bool("showWebsiteIcons", false)
         autoPromptQuickUnlock = bool("autoPromptQuickUnlock", true)
+        colours = Colours.entries.firstOrNull { it.name == p.getProperty("colours") } ?: Colours.BLUE
         language = p.getProperty("language")?.takeIf { it in languages }
     }
 
@@ -131,6 +139,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         p.setProperty("entrySort", entrySort.name)
         p.setProperty("showWebsiteIcons", showWebsiteIcons.toString())
         p.setProperty("autoPromptQuickUnlock", autoPromptQuickUnlock.toString())
+        p.setProperty("colours", colours.name)
         language?.let { p.setProperty("language", it) }
         try {
             dir.mkdirs()

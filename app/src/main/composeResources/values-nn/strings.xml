@@ -135,6 +135,10 @@
     <string name="show_passwords_by_default">Vis passord som standard</string>
     <string name="display">Vising</string>
     <string name="appearance">Utsjånad</string>
+    <string name="colours">Fargar</string>
+    <string name="colour_blue">Blå</string>
+    <string name="colour_orange">Oransje</string>
+    <string name="database_top_group">Database</string>
     <string name="appearance_automatic">Automatisk</string>
     <string name="appearance_light">Lyst</string>
     <string name="appearance_dark">Mørkt</string>

@@ -45,6 +45,9 @@ import kotlinx.coroutines.withContext
 import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.resources.prompt_quick_unlock_automatically
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.colour_orange
+import io.github.soloincode.savekey.desktop.resources.colour_blue
+import io.github.soloincode.savekey.desktop.resources.colours
 import io.github.soloincode.savekey.desktop.resources.website_icons_footer
 import io.github.soloincode.savekey.desktop.resources.delete_downloaded_icons
 import io.github.soloincode.savekey.desktop.resources.show_website_icons
@@ -140,6 +143,12 @@ fun SettingsScreen(state: AppState) {
                             AppSettings.Appearance.DARK to stringResource(Res.string.appearance_dark),
                         ),
                         s.appearance, s::changeAppearance)
+                    Picker(stringResource(Res.string.colours), "colours",
+                        listOf(
+                            AppSettings.Colours.BLUE to stringResource(Res.string.colour_blue),
+                            AppSettings.Colours.ORANGE to stringResource(Res.string.colour_orange),
+                        ),
+                        s.colours, s::changeColours)
                     Toggle(stringResource(Res.string.show_recycle_bin), s.showRecycleBin, s::changeShowRecycleBin)
                     Picker(stringResource(Res.string.sort_entries_by), "sort",
                         listOf(

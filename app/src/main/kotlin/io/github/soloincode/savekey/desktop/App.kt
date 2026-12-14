@@ -35,7 +35,7 @@ fun App(state: AppState) {
     }
     // A new language draws everything again, in that language.
     key(locale) {
-        SaveKeyTheme(dark) {
+        SaveKeyTheme(dark, orange = settings.colours == AppSettings.Colours.ORANGE) {
             // Website logos only while "Show website icons" is on.
             CompositionLocalProvider(LocalWebsiteIcons provides if (settings.showWebsiteIcons) state.websiteIcons else null) {
             Surface(Modifier.fillMaxSize()) {

@@ -135,6 +135,10 @@
     <string name="show_passwords_by_default">Mostrar senhas por padrão</string>
     <string name="display">Exibição</string>
     <string name="appearance">Aparência</string>
+    <string name="colours">Cores</string>
+    <string name="colour_blue">Azul</string>
+    <string name="colour_orange">Laranja</string>
+    <string name="database_top_group">Banco de dados</string>
     <string name="appearance_automatic">Automático</string>
     <string name="appearance_light">Claro</string>
     <string name="appearance_dark">Escuro</string>

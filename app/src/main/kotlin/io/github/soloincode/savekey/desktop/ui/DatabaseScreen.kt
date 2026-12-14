@@ -39,6 +39,7 @@ import io.github.soloincode.savekey.core.KPGroup
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseRef
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.database_top_group
 import io.github.soloincode.savekey.desktop.resources.clear_search
 import io.github.soloincode.savekey.desktop.resources.delete
 import io.github.soloincode.savekey.desktop.resources.delete_entry_permanent
@@ -697,9 +698,10 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 private fun flatten(group: KPGroup, depth: Int, hide: KPGroup?): List<Pair<KPGroup, Int>> =
     if (group === hide) emptyList() else listOf(group to depth) + group.groups.flatMap { flatten(it, depth + 1, hide) }
 
+/** A group's name; the top group is "Database" (whatever the file calls it, often "Root"), its name already at the top. */
 @Composable
 private fun groupName(g: KPGroup, db: Database): String =
-    g.name.ifBlank { if (g === db.root) db.meta.databaseName.ifBlank { stringResource(Res.string.unnamed) } else stringResource(Res.string.unnamed) }
+    if (g === db.root) stringResource(Res.string.database_top_group) else g.name.ifBlank { stringResource(Res.string.unnamed) }
 
 @Composable
 private fun Pane(title: String, modifier: Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {

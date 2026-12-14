@@ -135,6 +135,10 @@
     <string name="show_passwords_by_default">Passwörter standardmäßig einblenden</string>
     <string name="display">Darstellung</string>
     <string name="appearance">Erscheinungsbild</string>
+    <string name="colours">Farben</string>
+    <string name="colour_blue">Blau</string>
+    <string name="colour_orange">Orange</string>
+    <string name="database_top_group">Datenbank</string>
     <string name="appearance_automatic">Automatisch</string>
     <string name="appearance_light">Hell</string>
     <string name="appearance_dark">Dunkel</string>
