@@ -50,6 +50,8 @@
     <string name="created">Creación</string>
     <string name="modified">Modificación</string>
     <string name="expires">Caduca</string>
+    <string name="expiration">Caducidad</string>
+    <string name="expires_on">Caduca el</string>
     <string name="history">Historial</string>
     <string name="entry_expired">Esta entrada caducó el %1$s.</string>
     <string name="note_expired">Esta nota caducó el %1$s.</string>

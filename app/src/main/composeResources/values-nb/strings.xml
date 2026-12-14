@@ -50,6 +50,8 @@
     <string name="created">Opprettet</string>
     <string name="modified">Endret</string>
     <string name="expires">Utløper</string>
+    <string name="expiration">Utløp</string>
+    <string name="expires_on">Utløper</string>
     <string name="history">Historikk</string>
     <string name="entry_expired">Denne oppføringen utløp %1$s.</string>
     <string name="note_expired">Dette notatet utløp %1$s.</string>

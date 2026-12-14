@@ -81,6 +81,9 @@ import io.github.soloincode.savekey.core.PaymentCard
 import io.github.soloincode.savekey.desktop.resources.card_expired
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.graphics.Color
+import io.github.soloincode.savekey.core.PasswordStrength
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Arrangement
 import java.util.Locale
 
 /**
@@ -111,6 +114,17 @@ fun EntryDetails(
             Spacer(Modifier.width(12.dp))
             Text(entry.title.ifBlank { stringResource(Res.string.no_title) }, style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold)
+        }
+        // Tags under the title, as on iPhone.
+        if (entry.tags.isNotEmpty()) {
+            FlowRow(Modifier.padding(start = 52.dp, top = 6.dp), horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                for (tag in entry.tags) {
+                    Text(tag, style = MaterialTheme.typography.labelMedium, modifier = Modifier
+                        .background(SK.colors.accent.copy(alpha = 0.15f), RoundedCornerShape(50))
+                        .padding(horizontal = 10.dp, vertical = 3.dp).testTag("tag $tag"))
+                }
+            }
         }
         if (entry.times.isExpired) {
             Text(stringResource(
@@ -143,7 +157,7 @@ fun EntryDetails(
             DetailsSection {
                 val rows = buildList {
                     if (entry.userName.isNotEmpty()) add(DetailField(stringResource(Res.string.username), entry.userName, false))
-                    if (entry.password.isNotEmpty()) add(DetailField(stringResource(Res.string.password), entry.password, true))
+                    if (entry.password.isNotEmpty()) add(DetailField(stringResource(Res.string.password), entry.password, true, strength = true))
                     if (entry.url.isNotEmpty()) add(DetailField(stringResource(Res.string.url), entry.url, false, isUrl = true))
                 }
                 rows.forEachIndexed { i, f ->
@@ -223,6 +237,8 @@ internal data class DetailField(
     val display: String? = null,
     /** How it is written while hidden (a card number: "•••• 1111"). */
     val hiddenDisplay: String? = null,
+    /** Show the strength under it (the password, as on iPhone). */
+    val strength: Boolean = false,
     val copyable: Boolean = true,
     val warning: Boolean = false,
 )
@@ -233,27 +249,39 @@ internal fun DetailFieldRow(f: DetailField, clipboard: SecureClipboard, entry: K
     reveal: MutableState<Boolean>? = null) {
     val own = remember(entry.uuid, f.label, showByDefault) { mutableStateOf(showByDefault) }
     var shown by (reveal ?: own)
-    Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-        Column(Modifier.weight(1f)) {
-            Text(f.label, color = if (f.warning) SK.colors.red else SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
-            if (f.hidden && !shown) {
-                Text(f.hiddenDisplay ?: "•".repeat(minOf(f.value.length, 12)))
-            } else {
-                SelectionContainer {
-                    Text(f.display ?: f.value, fontFamily = if (f.hidden) FontFamily.Monospace else FontFamily.Default,
-                        color = if (f.warning) SK.colors.red else Color.Unspecified)
+    Column {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(f.label, color = if (f.warning) SK.colors.red else SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                if (f.hidden && !shown) {
+                    Text(f.hiddenDisplay ?: "•".repeat(minOf(f.value.length, 12)))
+                } else {
+                    SelectionContainer {
+                        // A shown secret has its digits and symbols in colour, as on iPhone and Android.
+                        if (f.hidden && f.display == null) {
+                            Text(colouredPassword(f.value, SK.colors), fontFamily = FontFamily.Monospace, modifier = Modifier.testTag("shown ${f.label}"))
+                        } else {
+                            Text(f.display ?: f.value, fontFamily = if (f.hidden) FontFamily.Monospace else FontFamily.Default,
+                                color = if (f.warning) SK.colors.red else Color.Unspecified)
+                        }
+                    }
+                }
+            }
+            if (f.isUrl) TextButton(onClick = { openInBrowser(f.value) }) { Text(stringResource(Res.string.open_in_browser)) }
+            if (f.hidden) {
+                TextButton(onClick = { shown = !shown }) {
+                    Text(stringResource(if (shown) Res.string.hide_named else Res.string.show_named, f.label))
+                }
+            }
+            if (f.copyable) {
+                TextButton(onClick = { clipboard.copy(f.value, f.label) }, modifier = Modifier.testTag("copy ${f.label}")) {
+                    Text(stringResource(Res.string.copy_named, f.label))
                 }
             }
         }
-        if (f.isUrl) TextButton(onClick = { openInBrowser(f.value) }) { Text(stringResource(Res.string.open_in_browser)) }
-        if (f.hidden) {
-            TextButton(onClick = { shown = !shown }) {
-                Text(stringResource(if (shown) Res.string.hide_named else Res.string.show_named, f.label))
-            }
-        }
-        if (f.copyable) {
-            TextButton(onClick = { clipboard.copy(f.value, f.label) }, modifier = Modifier.testTag("copy ${f.label}")) {
-                Text(stringResource(Res.string.copy_named, f.label))
+        if (f.strength) {
+            Column(Modifier.padding(start = 12.dp, end = 12.dp, bottom = 8.dp).testTag("strength ${f.label}")) {
+                StrengthBar(PasswordStrength.estimateBits(f.value))
             }
         }
     }
