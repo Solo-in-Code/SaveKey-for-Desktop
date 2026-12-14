@@ -129,6 +129,7 @@ fun DatabaseSettingsScreen(state: AppState, ref: DatabaseRef, db: Database, onCl
         Section(stringResource(Res.string.master_key)) {
             Action(stringResource(Res.string.change_master_key_ellipsis), enabled = writable, tag = "change master key") { changingKey = true }
         }
+        ImportExportSection(state, db, writable)
         Section(stringResource(Res.string.information)) {
             // Read again when the database changes (merges, removing icons).
             val info = remember(state.changes) {

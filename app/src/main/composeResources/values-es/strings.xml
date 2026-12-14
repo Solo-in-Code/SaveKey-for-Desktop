@@ -346,4 +346,23 @@
     <string name="fill">Rellenar</string>
     <string name="auto_type_not_allowed">La autoescritura necesita permiso del escritorio para usar el teclado, y no se concedió. Vuelve a intentarlo para que se te pregunte de nuevo.</string>
     <string name="auto_type_unavailable">La autoescritura no está disponible en este escritorio.</string>
+    <string name="import_and_export">Importar y exportar</string>
+    <string name="import_from_other">Importar de otro gestor de contraseñas…</string>
+    <string name="export_ellipsis">Exportar…</string>
+    <string name="import_footer">Lee una exportación de Bitwarden (JSON o CSV), Contraseñas de Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass en un grupo nuevo. Sus carpetas pasan a ser grupos dentro de él.</string>
+    <string name="import_found">%1$d entradas de %2$s. Irán a un grupo nuevo, «%3$s».</string>
+    <string name="import_delete_file">El archivo exportado no está cifrado: bórralo cuando termines.</string>
+    <string name="import_action">Importar</string>
+    <string name="imported_from">Importado de %1$s</string>
+    <string name="import_done">%1$d entradas importadas en «%2$s».</string>
+    <string name="import_unknown">SaveKey no reconoce este archivo. En el otro gestor de contraseñas, exporta como CSV o como JSON sin cifrar.</string>
+    <string name="import_encrypted">Esta exportación está cifrada. Exporta de nuevo sin cifrado, importa ese archivo y luego bórralo.</string>
+    <string name="import_empty">Este archivo no tiene entradas.</string>
+    <string name="export_warning">Una exportación no está cifrada: quien obtenga el archivo puede leer todas sus contraseñas. Guárdalo solo el tiempo que lo necesites y luego bórralo.</string>
+    <string name="export_as_bitwarden">Bitwarden (JSON)</string>
+    <string name="export_bitwarden_footer">Los grupos pasan a ser carpetas; conserva notas, campos personalizados, códigos de un solo uso y tarjetas. Los adjuntos y el historial no se exportan.</string>
+    <string name="export_as_csv">CSV</string>
+    <string name="export_csv_footer">Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas).</string>
+    <string name="exported">%1$d entradas exportadas a «%2$s».</string>
+    <string name="export_failed">No se pudo escribir el archivo.</string>
 </resources>

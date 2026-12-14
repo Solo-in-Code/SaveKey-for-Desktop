@@ -346,4 +346,23 @@
     <string name="fill">Ausfüllen</string>
     <string name="auto_type_not_allowed">Auto-Type braucht die Erlaubnis des Desktops, die Tastatur zu verwenden, und sie wurde nicht erteilt. Versuche es noch einmal, um erneut gefragt zu werden.</string>
     <string name="auto_type_unavailable">Auto-Type ist auf diesem Desktop nicht verfügbar.</string>
+    <string name="import_and_export">Import und Export</string>
+    <string name="import_from_other">Aus einem anderen Passwortmanager importieren …</string>
+    <string name="export_ellipsis">Exportieren …</string>
+    <string name="import_footer">Liest einen Export aus Bitwarden (JSON oder CSV), Apple Passwörter, Chrome, Edge, Brave, Firefox, 1Password, LastPass oder Proton Pass in eine neue Gruppe ein. Seine Ordner werden zu Gruppen darin.</string>
+    <string name="import_found">%1$d Einträge aus %2$s. Sie kommen in eine neue Gruppe, „%3$s“.</string>
+    <string name="import_delete_file">Die Exportdatei ist nicht verschlüsselt: Lösche sie, wenn du fertig bist.</string>
+    <string name="import_action">Importieren</string>
+    <string name="imported_from">Importiert aus %1$s</string>
+    <string name="import_done">%1$d Einträge in „%2$s“ importiert.</string>
+    <string name="import_unknown">SaveKey erkennt diese Datei nicht. Exportiere im anderen Passwortmanager als CSV oder als unverschlüsseltes JSON.</string>
+    <string name="import_encrypted">Dieser Export ist verschlüsselt. Exportiere noch einmal ohne Verschlüsselung, importiere diese Datei und lösche sie danach.</string>
+    <string name="import_empty">Diese Datei enthält keine Einträge.</string>
+    <string name="export_warning">Ein Export ist nicht verschlüsselt: Wer die Datei bekommt, kann jedes Passwort darin lesen. Bewahre sie nur so lange auf, wie du sie brauchst, und lösche sie dann.</string>
+    <string name="export_as_bitwarden">Bitwarden (JSON)</string>
+    <string name="export_bitwarden_footer">Gruppen werden zu Ordnern; Notizen, eigene Felder, Einmalcodes und Karten bleiben erhalten. Anhänge und Verlauf werden nicht exportiert.</string>
+    <string name="export_as_csv">CSV</string>
+    <string name="export_csv_footer">Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen).</string>
+    <string name="exported">%1$d Einträge nach „%2$s“ exportiert.</string>
+    <string name="export_failed">Die Datei konnte nicht geschrieben werden.</string>
 </resources>
