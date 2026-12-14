@@ -13,6 +13,8 @@ data class DatabaseRef(
     val keyFilePath: String? = null,
     /** When it was last unlocked (milliseconds since 1970). */
     val lastOpened: Long? = null,
+    /** "Open read-only", remembered per database, as on iPhone and Android. */
+    val opensReadOnly: Boolean = false,
 ) {
     val file: File get() = File(path)
 
@@ -55,8 +57,8 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
     }
 
     /** After a successful unlock: remembers the key file (or none) and moves the database to the top. */
-    fun unlocked(ref: DatabaseRef, keyFilePath: String?, now: Long = System.currentTimeMillis()): DatabaseRef {
-        val updated = ref.copy(keyFilePath = keyFilePath, lastOpened = now)
+    fun unlocked(ref: DatabaseRef, keyFilePath: String?, now: Long = System.currentTimeMillis(), readOnly: Boolean = ref.opensReadOnly): DatabaseRef {
+        val updated = ref.copy(keyFilePath = keyFilePath, lastOpened = now, opensReadOnly = readOnly)
         databases.removeAll { it.path == ref.path }
         databases.add(0, updated)
         persist()
@@ -74,7 +76,8 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
         val count = p.getProperty("count")?.toIntOrNull() ?: 0
         return (0 until count).mapNotNull { i ->
             val path = p.getProperty("$i.path") ?: return@mapNotNull null
-            DatabaseRef(path, p.getProperty("$i.keyFile"), p.getProperty("$i.lastOpened")?.toLongOrNull())
+            DatabaseRef(path, p.getProperty("$i.keyFile"), p.getProperty("$i.lastOpened")?.toLongOrNull(),
+                p.getProperty("$i.readOnly")?.toBooleanStrictOrNull() ?: false)
         }
     }
 
@@ -85,6 +88,7 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
             p.setProperty("$i.path", ref.path)
             ref.keyFilePath?.let { p.setProperty("$i.keyFile", it) }
             ref.lastOpened?.let { p.setProperty("$i.lastOpened", it.toString()) }
+            if (ref.opensReadOnly) p.setProperty("$i.readOnly", "true")
         }
         dir.mkdirs()
         val tmp = File(dir, "databases.properties.tmp")

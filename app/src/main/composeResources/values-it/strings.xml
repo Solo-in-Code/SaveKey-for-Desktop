@@ -272,4 +272,14 @@
     <string name="entry_duplicated">Voce duplicata</string>
     <string name="move">Sposta</string>
     <string name="move_to">Sposta in</string>
+    <string name="open_read_only">Apri in sola lettura</string>
+    <string name="conflict_copy_found">Trovata una copia in conflitto</string>
+    <string name="conflict_copy_text">Uno strumento di sincronizzazione ha conservato questa copia perché il database è stato modificato su due dispositivi contemporaneamente. Uniscila per mantenere le modifiche di entrambi; la copia viene poi eliminata.</string>
+    <string name="merge">Unisci</string>
+    <string name="ignore_for_now">Ignora per ora</string>
+    <string name="merging">Unione in corso…</string>
+    <string name="merge_other_key">«%1$s» è stato salvato con una password o un file chiave diversi, quindi SaveKey non può unirlo. Uniscilo in KeePassXC oppure eliminalo nel tuo gestore file.</string>
+    <string name="merged_copy_deleted">«%1$s» unito ed eliminato</string>
+    <string name="merged_copy_delete_yourself">«%1$s» unito. Elimina la copia nel tuo gestore file.</string>
+    <string name="merge_failed_title">Impossibile unire la copia</string>
 </resources>

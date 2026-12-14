@@ -13,6 +13,9 @@ import io.github.soloincode.savekey.desktop.data.SaveState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExecutorCoroutineDispatcher
 import kotlinx.coroutines.asCoroutineDispatcher
+import io.github.soloincode.savekey.desktop.data.MergeResult
+import io.github.soloincode.savekey.desktop.data.findConflictCopies
+import org.junit.Assert.assertFalse
 import org.junit.After
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
@@ -155,5 +158,79 @@ class DatabaseSaverTest {
         assertEquals(SaveState.Idle, saver.state)
         assertEquals(listOf("Bank", "Mail"), titles(file))
         assertNotNull("their version is kept as the backup", backups.listFiles()!!.singleOrNull { it.readBytes().contentEquals(theirs) })
+    }
+
+    /** Waits, on the saver's thread, until [done]. */
+    private fun until(done: () -> Boolean) {
+        val limit = System.currentTimeMillis() + 20_000
+        while (!thread.submit<Boolean> { done() }.get()) {
+            check(System.currentTimeMillis() < limit) { "The saver did not finish" }
+            Thread.sleep(20)
+        }
+    }
+
+    /** A conflict copy next to [file]: the database as it was, plus [title], saved with [with]. */
+    private fun conflictCopy(file: File, name: String, title: String, with: CompositeKey = key): File {
+        val copy = Kdbx.open(file.readBytes(), key)
+        copy.createEntry(copy.root).title = title
+        return File(file.parentFile, name).apply { writeBytes(Kdbx.save(copy, with)) }
+    }
+
+    @Test
+    fun recognisesConflictCopiesInTheFolder() {
+        val (file, _) = open()
+        val names = listOf(
+            "Home.sync-conflict-20261214-101530-ABCDEFG.kdbx", // Syncthing
+            "Home.kdbx.conflict1", // rclone bisync
+            "Home (Alex's conflicted copy 2026-12-14).kdbx", // Dropbox
+            "Home (conflict 1a2b3c4d 9f8e7d6c).kdbx", // InLines
+        )
+        names.forEachIndexed { i, n -> File(file.parentFile, n).apply { writeBytes(byteArrayOf(1)); setLastModified(1_000_000L * (i + 1)) } }
+        File(file.parentFile, "Home old.kdbx").writeBytes(byteArrayOf(1))
+        File(file.parentFile, "Work.kdbx").writeBytes(byteArrayOf(1))
+        assertEquals("newest first, only copies of Home.kdbx", names.reversed(), findConflictCopies(file).map { it.file.name })
+    }
+
+    @Test
+    fun mergesACopyThenDeletesIt() {
+        val (file, db) = open()
+        val copy = conflictCopy(file, "Home.sync-conflict-20261214-101530-ABCDEFG.kdbx", "Phone")
+        run { saver.check() }
+        assertEquals(listOf(copy), saver.conflictCopies.map { it.file })
+
+        run { saver.merge(saver.conflictCopies.single()) }
+        until { saver.merging == null && !saver.isBusy }
+        assertEquals(MergeResult.Merged(copy.name, deleted = true), saver.mergeResult)
+        assertEquals(listOf("Mail", "Phone"), titles(file))
+        assertEquals(listOf("Mail", "Phone"), db.allEntries.map { it.title }.sorted())
+        assertFalse("deleted once the merge is saved", copy.exists())
+        assertTrue(saver.conflictCopies.isEmpty())
+    }
+
+    @Test
+    fun aCopyWithAnotherKeyIsKept() {
+        val (file, _) = open()
+        val copy = conflictCopy(file, "Home (conflict 1a2b3c4d 9f8e7d6c).kdbx", "Phone", with = CompositeKey.of("other", null))
+        run { saver.check() }
+        run { saver.merge(saver.conflictCopies.single()) }
+        until { saver.merging == null && !saver.isBusy }
+        assertEquals(MergeResult.OtherKey(copy.name), saver.mergeResult)
+        assertTrue(copy.exists())
+        assertEquals(listOf("Mail"), titles(file))
+    }
+
+    @Test
+    fun ignoredUntilLockedAndNotOfferedWhenReadOnly() {
+        val (file, _) = open()
+        conflictCopy(file, "Home.kdbx.conflict1", "Phone")
+        run { saver.check() }
+        run { saver.ignore(saver.conflictCopies.single()) }
+        run { saver.check() }
+        assertTrue(saver.conflictCopies.isEmpty())
+
+        val bytes = file.readBytes()
+        run { saver.start(file, Kdbx.open(bytes, key), key, DatabaseFile.sha256(bytes), writable = false) {} }
+        run { saver.check() }
+        assertTrue("a read-only database can't take a merge", saver.conflictCopies.isEmpty())
     }
 }

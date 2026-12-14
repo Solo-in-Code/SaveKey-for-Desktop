@@ -42,6 +42,21 @@ class DatabaseStoreTest {
     }
 
     @Test
+    fun openReadOnlyIsRememberedPerDatabase() {
+        val config = tmp.newFolder("config")
+        val store = DatabaseStore(config)
+        val a = store.add(fixture("test4_argon2id.kdbx"))!!
+        val b = store.add(fixture("test4_blankpass.kdbx"))!!
+        store.unlocked(a, null, readOnly = true)
+        store.unlocked(b, null)
+        val again = DatabaseStore(config).databases.associateBy { it.path }
+        assertEquals(true, again.getValue(a.path).opensReadOnly)
+        assertEquals(false, again.getValue(b.path).opensReadOnly)
+        DatabaseStore(config).unlocked(again.getValue(a.path), null, readOnly = false)
+        assertEquals(false, DatabaseStore(config).databases.single { it.path == a.path }.opensReadOnly)
+    }
+
+    @Test
     fun addingTheSameFileTwiceKeepsOneRow() {
         val store = DatabaseStore(tmp.newFolder("config"))
         val file = fixture("test4_argon2id.kdbx")

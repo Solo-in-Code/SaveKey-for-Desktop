@@ -272,4 +272,14 @@
     <string name="entry_duplicated">Oppføringen er duplisert</string>
     <string name="move">Flytt</string>
     <string name="move_to">Flytt til</string>
+    <string name="open_read_only">Åpne skrivebeskyttet</string>
+    <string name="conflict_copy_found">Fant en konfliktkopi</string>
+    <string name="conflict_copy_text">Et synkroniseringsverktøy tok vare på denne kopien fordi databasen ble endret på to enheter samtidig. Slå den sammen for å beholde endringene fra begge; kopien slettes deretter.</string>
+    <string name="merge">Slå sammen</string>
+    <string name="ignore_for_now">Ignorer inntil videre</string>
+    <string name="merging">Slår sammen …</string>
+    <string name="merge_other_key">«%1$s» ble lagret med et annet passord eller en annen nøkkelfil, så SaveKey kan ikke slå den sammen. Slå den sammen i KeePassXC, eller slett den i filbehandleren.</string>
+    <string name="merged_copy_deleted">Slo sammen og slettet «%1$s»</string>
+    <string name="merged_copy_delete_yourself">Slo sammen «%1$s». Slett kopien i filbehandleren.</string>
+    <string name="merge_failed_title">Kunne ikke slå sammen kopien</string>
 </resources>
