@@ -272,4 +272,14 @@
     <string name="entry_duplicated">Eintrag dupliziert</string>
     <string name="move">Verschieben</string>
     <string name="move_to">Verschieben nach</string>
+    <string name="open_read_only">Schreibgeschützt öffnen</string>
+    <string name="conflict_copy_found">Konfliktkopie gefunden</string>
+    <string name="conflict_copy_text">Ein Sync-Programm hat diese Kopie angelegt, weil die Datenbank gleichzeitig auf zwei Geräten geändert wurde. Führe sie zusammen, um die Änderungen von beiden zu behalten; die Kopie wird danach gelöscht.</string>
+    <string name="merge">Zusammenführen</string>
+    <string name="ignore_for_now">Vorerst ignorieren</string>
+    <string name="merging">Wird zusammengeführt …</string>
+    <string name="merge_other_key">„%1$s“ wurde mit einem anderen Passwort oder einer anderen Schlüsseldatei gespeichert, daher kann SaveKey sie nicht zusammenführen. Führe sie in KeePassXC zusammen oder lösche sie in deinem Dateimanager.</string>
+    <string name="merged_copy_deleted">„%1$s“ zusammengeführt und gelöscht</string>
+    <string name="merged_copy_delete_yourself">„%1$s“ zusammengeführt. Lösche die Kopie in deinem Dateimanager.</string>
+    <string name="merge_failed_title">Kopie konnte nicht zusammengeführt werden</string>
 </resources>

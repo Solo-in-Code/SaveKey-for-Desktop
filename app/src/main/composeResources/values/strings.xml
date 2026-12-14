@@ -295,4 +295,15 @@
     <string name="entry_duplicated">Entry duplicated</string>
     <string name="move">Move</string>
     <string name="move_to">Move to</string>
+    <!-- Read-only mode and conflict copies -->
+    <string name="open_read_only">Open read-only</string>
+    <string name="conflict_copy_found">Conflict copy found</string>
+    <string name="conflict_copy_text">A sync tool kept this copy because the database changed on two devices at the same time. Merge it to keep the changes from both; the copy is then deleted.</string>
+    <string name="merge">Merge</string>
+    <string name="ignore_for_now">Ignore for now</string>
+    <string name="merging">Merging…</string>
+    <string name="merge_other_key">“%1$s” was saved with a different password or key file, so SaveKey can’t merge it. Merge it in KeePassXC, or delete it in your file manager.</string>
+    <string name="merged_copy_deleted">Merged “%1$s” and deleted the copy</string>
+    <string name="merged_copy_delete_yourself">Merged “%1$s”. Delete the copy in your file manager.</string>
+    <string name="merge_failed_title">Couldn’t merge the copy</string>
 </resources>

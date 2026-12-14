@@ -64,15 +64,16 @@ class AppState(
         screen = Screen.Unlock(ref)
     }
 
-    fun unlocked(ref: DatabaseRef, keyFilePath: String?, unlocked: Unlocked) {
+    fun unlocked(ref: DatabaseRef, keyFilePath: String?, unlocked: Unlocked, readOnly: Boolean = ref.opensReadOnly) {
         database = unlocked.database
         key = unlocked.key
-        isWritable = DatabaseFile.isWritable(ref.file)
+        // Read-only when asked ("Open read-only"), or when the file can't be written.
+        isWritable = !readOnly && DatabaseFile.isWritable(ref.file)
         editing = false
         changes++
         saver.start(ref.file, unlocked.database, unlocked.key, unlocked.fileHash, isWritable) { changes++ }
         // Key files are remembered unless "Remember key files" is off (as on iPhone and Android).
-        screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }))
+        screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }, readOnly = readOnly))
     }
 
     /**

@@ -257,6 +257,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             TextButton(onClick = { state.lock() }) { Text(stringResource(Res.string.lock)) }
         }
         SaveBar(state)
+        ConflictCopies(state)
         Row(Modifier.weight(1f).fillMaxWidth()) {
             Pane(stringResource(Res.string.groups), Modifier.width(240.dp)) {
                 val rows = flatten(db.root, 0, hide = db.recycleBin.takeUnless { state.settings.showRecycleBin })

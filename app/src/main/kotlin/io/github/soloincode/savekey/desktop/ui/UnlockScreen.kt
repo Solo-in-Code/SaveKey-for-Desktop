@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop.ui
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -64,6 +66,7 @@ import io.github.soloincode.savekey.desktop.resources.wrong_password_or_key_file
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import io.github.soloincode.savekey.desktop.resources.open_read_only
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -73,6 +76,7 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
     var password by remember(ref.path) { mutableStateOf("") }
     var visible by remember(ref.path) { mutableStateOf(false) }
     var keyFile by remember(ref.path) { mutableStateOf(ref.keyFilePath?.takeIf { state.settings.rememberKeyFiles }?.let(::File)) }
+    var readOnly by remember(ref.path) { mutableStateOf(ref.opensReadOnly) }
     var busy by remember(ref.path) { mutableStateOf(false) }
     var error by remember(ref.path) { mutableStateOf<UnlockError?>(null) }
     val scope = rememberCoroutineScope()
@@ -88,7 +92,7 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
             busy = false
             result.onSuccess {
                 password = ""
-                state.unlocked(ref, keyFile?.path, it)
+                state.unlocked(ref, keyFile?.path, it, readOnly = readOnly)
             }.onFailure { error = (it as? UnlockFailure)?.error ?: UnlockError.Other(it.message ?: "") }
         }
     }
@@ -137,6 +141,12 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
                 TextButton(onClick = { choose(keyFileTitle)?.let { keyFile = it } }, enabled = !busy) {
                     Text(stringResource(Res.string.choose))
                 }
+            }
+            // Remembered per database, as on iPhone and Android.
+            Row(verticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.clickable(enabled = !busy) { readOnly = !readOnly }.testTag("open read-only")) {
+                Text(stringResource(Res.string.open_read_only), modifier = Modifier.weight(1f))
+                Switch(readOnly, onCheckedChange = { readOnly = it }, enabled = !busy)
             }
             Spacer(Modifier.height(20.dp))
             Button(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {

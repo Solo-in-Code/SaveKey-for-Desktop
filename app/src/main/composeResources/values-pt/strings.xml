@@ -272,4 +272,14 @@
     <string name="entry_duplicated">Entrada duplicada</string>
     <string name="move">Mover</string>
     <string name="move_to">Mover para</string>
+    <string name="open_read_only">Abrir só de leitura</string>
+    <string name="conflict_copy_found">Cópia em conflito encontrada</string>
+    <string name="conflict_copy_text">Uma ferramenta de sincronização guardou esta cópia porque a base de dados foi alterada em dois dispositivos ao mesmo tempo. Combine-a para manter as alterações de ambos; depois, a cópia é eliminada.</string>
+    <string name="merge">Combinar</string>
+    <string name="ignore_for_now">Ignorar por agora</string>
+    <string name="merging">A combinar…</string>
+    <string name="merge_other_key">“%1$s” foi guardado com outra palavra-passe ou outro ficheiro de chave, por isso o SaveKey não o pode combinar. Combine-o no KeePassXC ou elimine-o no seu gestor de ficheiros.</string>
+    <string name="merged_copy_deleted">“%1$s” combinado e eliminado</string>
+    <string name="merged_copy_delete_yourself">“%1$s” combinado. Elimine a cópia no seu gestor de ficheiros.</string>
+    <string name="merge_failed_title">Não foi possível combinar a cópia</string>
 </resources>

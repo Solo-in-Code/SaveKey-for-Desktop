@@ -16,6 +16,9 @@ import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import java.nio.file.Files
+import kotlinx.coroutines.delay
+import io.github.soloincode.savekey.core.SyncConflictCopies
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
@@ -73,6 +76,21 @@ class DatabaseSaver(
     }
 
     private var open: Open? = null
+
+    // Conflict copies (the iPhone app's: rclone, Syncthing, Dropbox, Nextcloud, InLines)
+
+    /** Conflict copies of the open database in its folder, newest first, not ignored. Empty when read-only. */
+    var conflictCopies by mutableStateOf<List<ConflictCopy>>(emptyList())
+        private set
+
+    /** The copy being merged (its file name), or null. */
+    var merging by mutableStateOf<String?>(null)
+        private set
+
+    /** What a merge ended with, for a note or a message; the UI clears it. */
+    var mergeResult by mutableStateOf<MergeResult?>(null)
+
+    private val ignoredCopies = mutableSetOf<String>()
     private var busy = false
     private var pending = false
     private var pendingForce = false
@@ -89,10 +107,19 @@ class DatabaseSaver(
         state = SaveState.Idle
         pending = false
         pendingForce = false
+        resetCopies()
+    }
+
+    private fun resetCopies() {
+        conflictCopies = emptyList()
+        ignoredCopies.clear()
+        merging = null
+        mergeResult = null
     }
 
     /** After locking. A save already writing finishes; nothing new starts. */
     fun stop() {
+        resetCopies()
         open = null
         state = SaveState.Idle
         pending = false
@@ -114,21 +141,26 @@ class DatabaseSaver(
         }
         busy = true
         scope.launch {
-            var f = force
-            var attempts = 0
             try {
-                while (true) {
-                    pending = false
-                    val result = saveOnce(f)
-                    f = pendingForce
-                    pendingForce = false
-                    // The file changed again between reading and writing: go round once more.
-                    if (result == Result.AGAIN && attempts++ < 3) continue
-                    if (result != Result.DONE || !pending) break
-                }
+                runSaves(force)
             } finally {
                 busy = false
             }
+        }
+    }
+
+    /** Saves until nothing is left to save. True when the file now holds this database. */
+    private suspend fun runSaves(force: Boolean): Boolean {
+        var f = force
+        var attempts = 0
+        while (true) {
+            pending = false
+            val result = saveOnce(f)
+            f = pendingForce
+            pendingForce = false
+            // The file changed again between reading and writing: go round once more.
+            if (result == Result.AGAIN && attempts++ < 3) continue
+            if (result != Result.DONE || !pending) return result == Result.DONE && state == SaveState.Idle
         }
     }
 
@@ -236,6 +268,10 @@ class DatabaseSaver(
         busy = true
         scope.launch {
             try {
+                if (o.writable) {
+                    val found = withContext(io) { findConflictCopies(o.file) }.filter { it.id !in ignoredCopies }
+                    if (open === o && found != conflictCopies) conflictCopies = found
+                }
                 val meta = withContext(io) { DatabaseFile.meta(o.file) }
                 if (meta != null && meta == o.knownMeta) return@launch
                 val look = withContext(io) { look(o.file, o.knownHash, o.fileKey ?: key) }
@@ -263,6 +299,73 @@ class DatabaseSaver(
                 if (pending) save()
             }
         }
+    }
+
+    /** Hides a conflict copy until the database is locked. */
+    fun ignore(copy: ConflictCopy) {
+        ignoredCopies.add(copy.id)
+        conflictCopies = conflictCopies - copy
+    }
+
+    /**
+     * Merges a conflict copy into the database (as KeePassXC merges), saves, and only then deletes
+     * the copy, as on iPhone and Android.
+     */
+    fun merge(copy: ConflictCopy) {
+        val o = open ?: return
+        if (!o.writable || merging != null) return
+        merging = copy.file.name
+        scope.launch {
+            try {
+                while (busy) delay(100)
+                if (open !== o) return@launch
+                busy = true
+                try {
+                    val keys = listOfNotNull(o.key, o.fileKey).distinct()
+                    val other = try {
+                        withContext(io) { openCopy(copy.file, keys) }
+                    } catch (_: KdbxException.InvalidCredentials) {
+                        mergeResult = MergeResult.OtherKey(copy.file.name)
+                        return@launch
+                    } catch (e: KdbxException) {
+                        mergeResult = MergeResult.Failed(e.message ?: e.javaClass.simpleName)
+                        return@launch
+                    } catch (_: Exception) {
+                        mergeResult = MergeResult.Unreachable
+                        return@launch
+                    } catch (_: OutOfMemoryError) {
+                        mergeResult = MergeResult.Unreachable
+                        return@launch
+                    }
+                    if (open !== o) return@launch
+                    o.db.merge(other)
+                    o.onChanged()
+                    // Keep the copy until the merged database is safely saved.
+                    if (!runSaves(false) || open !== o) return@launch
+                    val deleted = withContext(io) { runCatching { Files.deleteIfExists(copy.file.toPath()) }.getOrDefault(false) }
+                    ignoredCopies.add(copy.id)
+                    conflictCopies = conflictCopies - copy
+                    mergeResult = MergeResult.Merged(copy.file.name, deleted)
+                } finally {
+                    busy = false
+                    if (pending) save()
+                }
+            } finally {
+                merging = null
+            }
+        }
+    }
+
+    /** Opens a conflict copy with the database's key (the one the file was read with too, after "Change master key"). */
+    private fun openCopy(file: File, keys: List<CompositeKey>): Database {
+        val data = file.readBytes()
+        for (k in keys) {
+            try {
+                return Kdbx.open(data, k)
+            } catch (_: KdbxException.InvalidCredentials) {
+            }
+        }
+        throw KdbxException.InvalidCredentials
     }
 
     /** A new master key: the file is still read with the old one until the next save. */
@@ -294,3 +397,22 @@ class DatabaseSaver(
         Look.Failed(SaveError.Other(e.message ?: "Out of memory"))
     }
 }
+
+/** A copy a sync tool left next to the database. */
+data class ConflictCopy(val file: File, val modified: Long) {
+    val id: String get() = "${file.name}:$modified"
+}
+
+sealed interface MergeResult {
+    data class Merged(val name: String, val deleted: Boolean) : MergeResult
+    data class OtherKey(val name: String) : MergeResult
+    data class Failed(val message: String) : MergeResult
+    data object Unreachable : MergeResult
+}
+
+/** Conflict copies of [file] in its folder, newest first. */
+fun findConflictCopies(file: File): List<ConflictCopy> =
+    (file.absoluteFile.parentFile?.listFiles() ?: emptyArray())
+        .filter { it.isFile && SyncConflictCopies.isConflictCopy(it.name, file.name) }
+        .map { ConflictCopy(it, it.lastModified()) }
+        .sortedByDescending { it.modified }

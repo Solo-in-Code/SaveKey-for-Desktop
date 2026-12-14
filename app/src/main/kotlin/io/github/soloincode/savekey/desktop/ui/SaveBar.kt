@@ -36,6 +36,23 @@ import io.github.soloincode.savekey.desktop.resources.not_saved_changed_elsewher
 import io.github.soloincode.savekey.desktop.resources.opened_read_only
 import io.github.soloincode.savekey.desktop.resources.save_not_verified
 import io.github.soloincode.savekey.desktop.resources.try_again
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.ui.text.font.FontFamily
+import io.github.soloincode.savekey.desktop.data.MergeResult
+import io.github.soloincode.savekey.desktop.resources.conflict_copy_found
+import io.github.soloincode.savekey.desktop.resources.conflict_copy_text
+import io.github.soloincode.savekey.desktop.resources.merging
+import io.github.soloincode.savekey.desktop.resources.merge
+import io.github.soloincode.savekey.desktop.resources.ignore_for_now
+import io.github.soloincode.savekey.desktop.resources.merged_copy_deleted
+import io.github.soloincode.savekey.desktop.resources.merged_copy_delete_yourself
+import io.github.soloincode.savekey.desktop.resources.merge_failed_title
+import io.github.soloincode.savekey.desktop.resources.merge_other_key
+import io.github.soloincode.savekey.desktop.resources.ok
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -89,5 +106,63 @@ private fun Bar(title: String, text: String?, actions: @Composable () -> Unit) {
             text?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = SK.colors.secondaryText) }
         }
         actions()
+    }
+}
+
+/**
+ * Conflict copies of the open database (as on iPhone and Android): each with its name, what it
+ * is, Merge and Ignore for now. After a merge, a note says whether the copy was deleted; a merge
+ * that couldn't be done explains why.
+ */
+@Composable
+fun ConflictCopies(state: AppState) {
+    val saver = state.saver
+    val c = SK.colors
+    for (copy in saver.conflictCopies) {
+        val mergingThis = saver.merging == copy.file.name
+        Row(Modifier.fillMaxWidth().background(c.row).padding(horizontal = 16.dp, vertical = 8.dp).testTag("conflict copy"),
+            verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(stringResource(Res.string.conflict_copy_found), fontWeight = FontWeight.SemiBold)
+                Text(copy.file.name, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(Res.string.conflict_copy_text), style = MaterialTheme.typography.bodySmall, color = c.secondaryText)
+            }
+            if (mergingThis) {
+                CircularProgressIndicator(strokeWidth = 2.dp, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+                Text(stringResource(Res.string.merging), color = c.secondaryText)
+            } else {
+                TextButton(onClick = { saver.merge(copy) }, enabled = saver.merging == null, modifier = Modifier.testTag("merge copy")) {
+                    Text(stringResource(Res.string.merge))
+                }
+                TextButton(onClick = { saver.ignore(copy) }, modifier = Modifier.testTag("ignore copy")) {
+                    Text(stringResource(Res.string.ignore_for_now))
+                }
+            }
+        }
+    }
+    when (val r = saver.mergeResult) {
+        is MergeResult.Merged -> {
+            LaunchedEffect(r) {
+                delay(6000)
+                if (saver.mergeResult === r) saver.mergeResult = null
+            }
+            Bar(stringResource(if (r.deleted) Res.string.merged_copy_deleted else Res.string.merged_copy_delete_yourself, r.name), null) {}
+        }
+        null -> {}
+        else -> AlertDialog(
+            onDismissRequest = { saver.mergeResult = null },
+            title = { Text(stringResource(Res.string.merge_failed_title)) },
+            text = {
+                Text(
+                    when (r) {
+                        is MergeResult.OtherKey -> stringResource(Res.string.merge_other_key, r.name)
+                        is MergeResult.Failed -> r.message
+                        else -> stringResource(Res.string.file_unreachable)
+                    },
+                )
+            },
+            confirmButton = { TextButton(onClick = { saver.mergeResult = null }) { Text(stringResource(Res.string.ok)) } },
+        )
     }
 }

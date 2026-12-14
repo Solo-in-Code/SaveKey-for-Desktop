@@ -28,6 +28,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.asCoroutineDispatcher
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -283,6 +284,34 @@ class AppUiTest {
         assertEquals(12_400, entry.attachments.single().data.size)
         onNodeWithText("photo.jpg").assertDoesNotExist()
         onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun openReadOnlyIsRemembered() = runComposeUiTest {
+        val store = DatabaseStore(tmp.newFolder("config"))
+        val file = database()
+        store.add(file)!!
+        val state = state(store)
+        setContent { App(state) }
+        val before = file.readBytes()
+
+        onNodeWithText("Home").performClick()
+        onNodeWithTag("open read-only").performClick()
+        onNodeWithTag("password").performTextInput("secret")
+        onNodeWithText("Unlock").performClick()
+        waitUntil(timeoutMillis = 5000) { state.screen is Screen.Open }
+        assertFalse(state.isWritable)
+        onNodeWithText("Opened read-only. Changes cannot be saved.").assertExists()
+        onNodeWithText("Mail").performClick()
+        onNodeWithTag("edit entry").assertDoesNotExist()
+        onNodeWithText("New entry").assertDoesNotExist()
+        onNodeWithText("Lock").performClick()
+
+        // Next time it opens read-only again.
+        unlock(state)
+        assertFalse(state.isWritable)
+        onNodeWithText("Lock").performClick()
+        assertTrue("the file wasn't touched", before.contentEquals(file.readBytes()))
     }
 
     @Test

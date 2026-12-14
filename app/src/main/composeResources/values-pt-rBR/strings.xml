@@ -272,4 +272,14 @@
     <string name="entry_duplicated">Entrada duplicada</string>
     <string name="move">Mover</string>
     <string name="move_to">Mover para</string>
+    <string name="open_read_only">Abrir somente leitura</string>
+    <string name="conflict_copy_found">Cópia em conflito encontrada</string>
+    <string name="conflict_copy_text">Uma ferramenta de sincronização manteve esta cópia porque o banco de dados foi alterado em dois dispositivos ao mesmo tempo. Mescle-a para manter as alterações de ambos; depois, a cópia é apagada.</string>
+    <string name="merge">Mesclar</string>
+    <string name="ignore_for_now">Ignorar por enquanto</string>
+    <string name="merging">Mesclando…</string>
+    <string name="merge_other_key">“%1$s” foi salvo com outra senha ou outro arquivo de chave, então o SaveKey não pode mesclá-lo. Mescle-o no KeePassXC ou apague-o no seu gerenciador de arquivos.</string>
+    <string name="merged_copy_deleted">“%1$s” mesclado e apagado</string>
+    <string name="merged_copy_delete_yourself">“%1$s” mesclado. Apague a cópia no seu gerenciador de arquivos.</string>
+    <string name="merge_failed_title">Não foi possível mesclar a cópia</string>
 </resources>
