@@ -21,6 +21,8 @@ d="$HOME/.local/share/applications/io.github.soloincode.SaveKey.desktop"
 exe=$(sed -n 's/^Exec="\([^"]*\)".*/\1/p' "$d")
 [ -x "$exe" ] || { echo "FAIL: the menu entry does not start an installed program ($exe)"; exit 1; }
 [ -f "$HOME/.local/share/icons/hicolor/scalable/apps/io.github.soloincode.SaveKey.svg" ]
+# Quick unlock's polkit action ships in the app folder.
+grep -q 'action id="io.github.soloincode.SaveKey.unlock"' "$HOME/.local/lib/savekey/lib/app/io.github.soloincode.SaveKey.policy"
 
 sh install.sh --remove
 if [ -e "$HOME/.local/lib/savekey" ] || [ -e "$HOME/.local/bin/savekey" ] || [ -e "$d" ]; then

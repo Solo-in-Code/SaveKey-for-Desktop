@@ -330,4 +330,12 @@
     <string name="show_website_icons">Mostra icone dei siti web</string>
     <string name="delete_downloaded_icons">Elimina icone scaricate</string>
     <string name="website_icons_footer">Le voci con un indirizzo web mostrano il logo del sito (ad esempio il logo di Netflix in una voce Netflix) invece dell'icona standard. Per ottenere un logo, SaveKey si collega a quel sito web, che può vedere il tuo indirizzo IP ma nulla del tuo database. I loghi vengono conservati solo su questo computer. Le voci con un'icona personalizzata la mantengono.</string>
+    <string name="quick_unlock">Sblocco rapido</string>
+    <string name="quick_unlock_footer">SaveKey conserva la chiave principale di questo database nel tuo portachiavi (GNOME Keyring o KWallet) e ti chiede la password di sistema, o l'impronta, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggere il tuo portachiavi.</string>
+    <string name="quick_unlock_setup">Lo sblocco rapido richiede la richiesta di sistema di SaveKey, che per essere installata richiede i diritti di amministratore. Esegui questo comando una volta in un terminale:</string>
+    <string name="quick_unlock_master_key_changed">La chiave principale è cambiata. Sblocca con la tua password per riattivare lo sblocco rapido.</string>
+    <string name="quick_unlock_missing">Lo sblocco rapido va configurato di nuovo. Sblocca con la tua password principale.</string>
+    <string name="quick_unlock_not_confirmed">Il sistema non ha confermato che sei tu. Sblocca con la tua password principale.</string>
+    <string name="authentication_cancelled">L'autenticazione è stata annullata.</string>
+    <string name="prompt_quick_unlock_automatically">Chiedi automaticamente lo sblocco rapido</string>
 </resources>

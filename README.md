@@ -29,6 +29,12 @@ and OpenGL libraries that every desktop has; if one is missing, `install.sh` pri
 your distribution. Every build is installed and run in clean Arch, Debian, Ubuntu, Fedora and
 openSUSE systems before it counts.
 
+Quick unlock (optional) keeps a database's master key in your keyring (GNOME Keyring or KWallet,
+through `secret-tool`) and asks for your system password, or fingerprint, before using it, through
+polkit. polkit reads SaveKey's small policy file only from `/usr/share/polkit-1/actions`, so
+`install.sh` prints the one `sudo` command that copies it there (and installs it itself when run as
+root).
+
 ## Build it yourself
 
 You need JDK 21 to run Gradle. The package bundles the JDK named in

@@ -60,6 +60,10 @@ class AppSettings(private val dir: File = AppDirs.config) {
     var entrySort by mutableStateOf(EntrySort.TITLE)
         private set
 
+    /** Quick unlock starts by itself on the unlock screen, as on iPhone and Android. */
+    var autoPromptQuickUnlock by mutableStateOf(true)
+        private set
+
     /** Website logos instead of the standard icon; off by default, as on iPhone (it contacts the sites). */
     var showWebsiteIcons by mutableStateOf(false)
         private set
@@ -81,6 +85,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
     fun changeShowRecycleBin(v: Boolean) { showRecycleBin = v; persist() }
     fun changeEntrySort(v: EntrySort) { entrySort = v; persist() }
     fun changeShowWebsiteIcons(v: Boolean) { showWebsiteIcons = v; persist() }
+    fun changeAutoPromptQuickUnlock(v: Boolean) { autoPromptQuickUnlock = v; persist() }
     fun changeLanguage(v: String?) { language = v?.takeIf { it in languages }; persist() }
 
     /** Entries in the chosen order; untitled entries last when sorting by title, as on iPhone. */
@@ -110,6 +115,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         showRecycleBin = bool("showRecycleBin", true)
         entrySort = EntrySort.entries.firstOrNull { it.name == p.getProperty("entrySort") } ?: EntrySort.TITLE
         showWebsiteIcons = bool("showWebsiteIcons", false)
+        autoPromptQuickUnlock = bool("autoPromptQuickUnlock", true)
         language = p.getProperty("language")?.takeIf { it in languages }
     }
 
@@ -124,6 +130,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         p.setProperty("showRecycleBin", showRecycleBin.toString())
         p.setProperty("entrySort", entrySort.name)
         p.setProperty("showWebsiteIcons", showWebsiteIcons.toString())
+        p.setProperty("autoPromptQuickUnlock", autoPromptQuickUnlock.toString())
         language?.let { p.setProperty("language", it) }
         try {
             dir.mkdirs()

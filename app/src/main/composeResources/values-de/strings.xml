@@ -330,4 +330,12 @@
     <string name="show_website_icons">Website-Symbole anzeigen</string>
     <string name="delete_downloaded_icons">Geladene Symbole löschen</string>
     <string name="website_icons_footer">Einträge mit einer Webadresse zeigen das Logo der Website – zum Beispiel das Netflix-Logo bei einem Netflix-Eintrag – statt des Standardsymbols. Um ein Logo zu laden, verbindet sich SaveKey mit dieser Website. Sie sieht deine IP-Adresse, aber nichts aus deiner Datenbank. Logos werden nur auf diesem Computer gespeichert. Einträge mit eigenem Symbol behalten es.</string>
+    <string name="quick_unlock">Schnell entsperren</string>
+    <string name="quick_unlock_footer">SaveKey bewahrt den Hauptschlüssel dieser Datenbank in deinem Schlüsselbund (GNOME Keyring oder KWallet) auf und fragt jedes Mal nach deinem Systempasswort oder Fingerabdruck, bevor es ihn verwendet. Dein Passwort wird nie gespeichert. Solange du angemeldet bist, können andere Programme, die du ausführst, deinen Schlüsselbund lesen.</string>
+    <string name="quick_unlock_setup">Für schnelles Entsperren braucht SaveKey seine Systemabfrage, deren Installation Administratorrechte erfordert. Führe dies einmal in einem Terminal aus:</string>
+    <string name="quick_unlock_master_key_changed">Der Hauptschlüssel hat sich geändert. Entsperre mit deinem Passwort, um schnelles Entsperren wieder einzuschalten.</string>
+    <string name="quick_unlock_missing">Schnelles Entsperren muss neu eingerichtet werden. Entsperre mit deinem Master-Passwort.</string>
+    <string name="quick_unlock_not_confirmed">Dein System hat nicht bestätigt, dass du es bist. Entsperre mit deinem Master-Passwort.</string>
+    <string name="authentication_cancelled">Die Authentifizierung wurde abgebrochen.</string>
+    <string name="prompt_quick_unlock_automatically">Automatisch nach schnellem Entsperren fragen</string>
 </resources>

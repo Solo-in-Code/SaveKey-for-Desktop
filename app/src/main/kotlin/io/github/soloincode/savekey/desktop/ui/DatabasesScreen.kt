@@ -155,7 +155,7 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
             title = { Text(stringResource(Res.string.remove_from_list_question)) },
             text = { Text(stringResource(Res.string.remove_from_list_text, ref.displayName)) },
             confirmButton = {
-                TextButton(onClick = { state.store.remove(ref); removing = null }) {
+                TextButton(onClick = { state.forget(ref); removing = null }) {
                     Text(stringResource(Res.string.remove_from_list), color = SK.colors.red)
                 }
             },

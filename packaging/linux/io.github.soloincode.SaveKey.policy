@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+<!--
+  SaveKey's quick unlock asks for the system's authentication (your password, or your fingerprint
+  where the system offers it) before it uses the master key kept in your keyring. auth_self: your
+  own password, every time (nothing is kept). polkit reads this file only from
+  /usr/share/polkit-1/actions/, so a per-user install copies it there with sudo (install.sh says how).
+-->
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>SaveKey</vendor>
+  <vendor_url>https://github.com/Solo-in-Code/SaveKey-for-Desktop</vendor_url>
+  <icon_name>io.github.soloincode.SaveKey</icon_name>
+  <action id="io.github.soloincode.SaveKey.unlock">
+    <description>Unlock a SaveKey database</description>
+    <description xml:lang="de">Eine SaveKey-Datenbank entsperren</description>
+    <description xml:lang="es">Desbloquear una base de datos de SaveKey</description>
+    <description xml:lang="fr">Déverrouiller une base de données SaveKey</description>
+    <description xml:lang="it">Sbloccare un database SaveKey</description>
+    <description xml:lang="nb">Lås opp en SaveKey-database</description>
+    <description xml:lang="nn">Lås opp ein SaveKey-database</description>
+    <description xml:lang="pt_BR">Desbloquear um banco de dados do SaveKey</description>
+    <description xml:lang="pt">Desbloquear uma base de dados do SaveKey</description>
+    <message>Authentication is required to unlock a SaveKey database</message>
+    <message xml:lang="de">Zum Entsperren einer SaveKey-Datenbank ist eine Authentifizierung erforderlich</message>
+    <message xml:lang="es">Se requiere autenticación para desbloquear una base de datos de SaveKey</message>
+    <message xml:lang="fr">Une authentification est requise pour déverrouiller une base de données SaveKey</message>
+    <message xml:lang="it">È richiesta l'autenticazione per sbloccare un database SaveKey</message>
+    <message xml:lang="nb">Autentisering kreves for å låse opp en SaveKey-database</message>
+    <message xml:lang="nn">Autentisering krevst for å låse opp ein SaveKey-database</message>
+    <message xml:lang="pt_BR">É necessária autenticação para desbloquear um banco de dados do SaveKey</message>
+    <message xml:lang="pt">É necessária autenticação para desbloquear uma base de dados do SaveKey</message>
+    <defaults>
+      <allow_any>auth_self</allow_any>
+      <allow_inactive>auth_self</allow_inactive>
+      <allow_active>auth_self</allow_active>
+    </defaults>
+  </action>
+</policyconfig>

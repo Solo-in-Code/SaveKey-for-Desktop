@@ -35,6 +35,8 @@ class AppState(
     private val scope: CoroutineScope,
     /** Website logos, downloaded only while "Show website icons" is on. */
     val websiteIcons: WebsiteIconStore = WebsiteIconStore(scope),
+    /** Quick unlock on this computer (the keyring and the system's prompt). */
+    val quickUnlock: QuickUnlock = QuickUnlock.forThisComputer(),
 ) {
     var screen by mutableStateOf<Screen>(Screen.Databases)
 
@@ -66,7 +68,7 @@ class AppState(
         screen = Screen.Unlock(ref)
     }
 
-    fun unlocked(ref: DatabaseRef, keyFilePath: String?, unlocked: Unlocked, readOnly: Boolean = ref.opensReadOnly) {
+    fun unlocked(ref: DatabaseRef, keyFilePath: String?, unlocked: Unlocked, readOnly: Boolean = ref.opensReadOnly, quickUnlock: Boolean = ref.quickUnlock) {
         database = unlocked.database
         key = unlocked.key
         // Read-only when asked ("Open read-only"), or when the file can't be written.
@@ -75,7 +77,13 @@ class AppState(
         changes++
         saver.start(ref.file, unlocked.database, unlocked.key, unlocked.fileHash, isWritable) { changes++ }
         // Key files are remembered unless "Remember key files" is off (as on iPhone and Android).
-        screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }, readOnly = readOnly))
+        screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }, readOnly = readOnly, quickUnlock = quickUnlock))
+    }
+
+    /** Removes a database from the start screen, and its quick unlock key from the keyring. */
+    fun forget(ref: DatabaseRef) {
+        store.remove(ref)
+        if (ref.quickUnlock) scope.launch(kotlinx.coroutines.Dispatchers.IO) { quickUnlock.delete(ref.path) }
     }
 
     /**
@@ -88,6 +96,14 @@ class AppState(
         key = newKey
         db.noteMasterKeyChanged()
         saver.keyChanged(newKey)
+        // Quick unlock keeps working with the new key, as on iPhone.
+        (screen as? Screen.Open)?.ref?.takeIf { it.quickUnlock }?.let { ref ->
+            val raw = newKey.rawKey.copyOf()
+            scope.launch(kotlinx.coroutines.Dispatchers.IO) {
+                quickUnlock.store(ref.path, raw)
+                raw.fill(0)
+            }
+        }
         (screen as? Screen.Open)?.let { screen = Screen.Open(store.unlocked(it.ref, keyFilePath.takeIf { settings.rememberKeyFiles })) }
         commit()
     }

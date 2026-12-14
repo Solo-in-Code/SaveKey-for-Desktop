@@ -15,6 +15,8 @@ data class DatabaseRef(
     val lastOpened: Long? = null,
     /** "Open read-only", remembered per database, as on iPhone and Android. */
     val opensReadOnly: Boolean = false,
+    /** Quick unlock is on: the keyring keeps its master key (QuickUnlock). */
+    val quickUnlock: Boolean = false,
 ) {
     val file: File get() = File(path)
 
@@ -56,9 +58,24 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
         persist()
     }
 
+    /** Turns quick unlock off for [ref] (its key is gone or no longer works). */
+    fun quickUnlockOff(ref: DatabaseRef): DatabaseRef {
+        val updated = ref.copy(quickUnlock = false)
+        val i = databases.indexOfFirst { it.path == ref.path }
+        if (i >= 0) databases[i] = updated
+        persist()
+        return updated
+    }
+
     /** After a successful unlock: remembers the key file (or none) and moves the database to the top. */
-    fun unlocked(ref: DatabaseRef, keyFilePath: String?, now: Long = System.currentTimeMillis(), readOnly: Boolean = ref.opensReadOnly): DatabaseRef {
-        val updated = ref.copy(keyFilePath = keyFilePath, lastOpened = now, opensReadOnly = readOnly)
+    fun unlocked(
+        ref: DatabaseRef,
+        keyFilePath: String?,
+        now: Long = System.currentTimeMillis(),
+        readOnly: Boolean = ref.opensReadOnly,
+        quickUnlock: Boolean = ref.quickUnlock,
+    ): DatabaseRef {
+        val updated = ref.copy(keyFilePath = keyFilePath, lastOpened = now, opensReadOnly = readOnly, quickUnlock = quickUnlock)
         databases.removeAll { it.path == ref.path }
         databases.add(0, updated)
         persist()
@@ -77,7 +94,8 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
         return (0 until count).mapNotNull { i ->
             val path = p.getProperty("$i.path") ?: return@mapNotNull null
             DatabaseRef(path, p.getProperty("$i.keyFile"), p.getProperty("$i.lastOpened")?.toLongOrNull(),
-                p.getProperty("$i.readOnly")?.toBooleanStrictOrNull() ?: false)
+                p.getProperty("$i.readOnly")?.toBooleanStrictOrNull() ?: false,
+                p.getProperty("$i.quickUnlock")?.toBooleanStrictOrNull() ?: false)
         }
     }
 
@@ -89,6 +107,7 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
             ref.keyFilePath?.let { p.setProperty("$i.keyFile", it) }
             ref.lastOpened?.let { p.setProperty("$i.lastOpened", it.toString()) }
             if (ref.opensReadOnly) p.setProperty("$i.readOnly", "true")
+            if (ref.quickUnlock) p.setProperty("$i.quickUnlock", "true")
         }
         dir.mkdirs()
         val tmp = File(dir, "databases.properties.tmp")

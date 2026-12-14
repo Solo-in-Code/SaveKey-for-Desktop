@@ -330,4 +330,12 @@
     <string name="show_website_icons">Vis nettstedsikoner</string>
     <string name="delete_downloaded_icons">Slett nedlastede ikoner</string>
     <string name="website_icons_footer">Oppføringer med en nettadresse viser nettstedets logo – for eksempel Netflix-logoen på en Netflix-oppføring – i stedet for standardikonet. For å hente en logo kobler SaveKey seg til nettstedet, som kan se IP-adressen din, men ingenting fra databasen din. Logoer lagres bare på denne datamaskinen. Oppføringer med eget ikon beholder det.</string>
+    <string name="quick_unlock">Rask opplåsing</string>
+    <string name="quick_unlock_footer">SaveKey oppbevarer hovednøkkelen til denne databasen i nøkkelringen din (GNOME Keyring eller KWallet) og ber om systempassordet ditt, eller fingeravtrykket, hver gang før den brukes. Passordet ditt lagres aldri. Så lenge du er logget inn, kan andre programmer du kjører, lese nøkkelringen din.</string>
+    <string name="quick_unlock_setup">Rask opplåsing trenger SaveKeys systemforespørsel, som krever administratorrettigheter for å installeres. Kjør dette én gang i en terminal:</string>
+    <string name="quick_unlock_master_key_changed">Hovednøkkelen er endret. Lås opp med passordet ditt for å slå på rask opplåsing igjen.</string>
+    <string name="quick_unlock_missing">Rask opplåsing må settes opp på nytt. Lås opp med hovedpassordet ditt.</string>
+    <string name="quick_unlock_not_confirmed">Systemet bekreftet ikke at det er deg. Lås opp med hovedpassordet ditt.</string>
+    <string name="authentication_cancelled">Autentiseringen ble avbrutt.</string>
+    <string name="prompt_quick_unlock_automatically">Be om rask opplåsing automatisk</string>
 </resources>

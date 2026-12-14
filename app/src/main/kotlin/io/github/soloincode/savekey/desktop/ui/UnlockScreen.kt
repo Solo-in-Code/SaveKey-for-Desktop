@@ -66,6 +66,20 @@ import io.github.soloincode.savekey.desktop.resources.wrong_password_or_key_file
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import io.github.soloincode.savekey.desktop.resources.authentication_cancelled
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_not_confirmed
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_master_key_changed
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_missing
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_setup
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_footer
+import io.github.soloincode.savekey.desktop.resources.quick_unlock
+import org.jetbrains.compose.resources.StringResource
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.runtime.produceState
+import io.github.soloincode.savekey.core.CompositeKey
+import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.resources.open_read_only
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
@@ -77,6 +91,13 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
     var visible by remember(ref.path) { mutableStateOf(false) }
     var keyFile by remember(ref.path) { mutableStateOf(ref.keyFilePath?.takeIf { state.settings.rememberKeyFiles }?.let(::File)) }
     var readOnly by remember(ref.path) { mutableStateOf(ref.opensReadOnly) }
+    // Quick unlock, as Face ID on iPhone: on when the keyring keeps this database's key.
+    var current by remember(ref.path) { mutableStateOf(ref) }
+    var useQuickUnlock by remember(ref.path) { mutableStateOf(ref.quickUnlock) }
+    val availability by produceState<QuickUnlock.Availability?>(null, ref.path) {
+        value = withContext(Dispatchers.IO) { state.quickUnlock.availability() }
+    }
+    var quickError by remember(ref.path) { mutableStateOf<StringResource?>(null) }
     var busy by remember(ref.path) { mutableStateOf(false) }
     var error by remember(ref.path) { mutableStateOf<UnlockError?>(null) }
     val scope = rememberCoroutineScope()
@@ -92,12 +113,74 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
             busy = false
             result.onSuccess {
                 password = ""
-                state.unlocked(ref, keyFile?.path, it, readOnly = readOnly)
+                // Keep the key for quick unlock (or forget it), as the iPhone app does after an unlock.
+                // Nothing changes while quick unlock isn't known to be ready.
+                val stored = when {
+                    availability != QuickUnlock.Availability.Ready -> current.quickUnlock
+                    useQuickUnlock -> {
+                        val raw = it.key.rawKey.copyOf()
+                        withContext(Dispatchers.IO) { state.quickUnlock.store(ref.path, raw).also { raw.fill(0) } }
+                    }
+                    else -> {
+                        if (current.quickUnlock) withContext(Dispatchers.IO) { state.quickUnlock.delete(ref.path) }
+                        false
+                    }
+                }
+                state.unlocked(current, keyFile?.path, it, readOnly = readOnly, quickUnlock = stored)
             }.onFailure { error = (it as? UnlockFailure)?.error ?: UnlockError.Other(it.message ?: "") }
         }
     }
 
+    fun quickUnlock() {
+        if (busy) return
+        busy = true
+        error = null
+        quickError = null
+        scope.launch {
+            val answer = withContext(Dispatchers.IO) { state.quickUnlock.authenticate() }
+            if (answer != QuickUnlock.Result.OK) {
+                busy = false
+                quickError = if (answer == QuickUnlock.Result.CANCELLED) Res.string.authentication_cancelled else Res.string.quick_unlock_not_confirmed
+                return@launch
+            }
+            val raw = withContext(Dispatchers.IO) { state.quickUnlock.load(ref.path) }
+            if (raw == null) {
+                busy = false
+                current = state.store.quickUnlockOff(current)
+                useQuickUnlock = false
+                quickError = Res.string.quick_unlock_missing
+                return@launch
+            }
+            val key = CompositeKey.fromRawKey(raw)
+            raw.fill(0)
+            val result = withContext(Dispatchers.Default) { Unlocker.open(ref.file, key) }
+            busy = false
+            result.onSuccess {
+                state.unlocked(current, current.keyFilePath, it, readOnly = readOnly, quickUnlock = true)
+            }.onFailure {
+                val why = (it as? UnlockFailure)?.error ?: UnlockError.Other(it.message ?: "")
+                if (why == UnlockError.Wrong) {
+                    // The master key changed elsewhere: the kept key no longer opens it.
+                    withContext(Dispatchers.IO) { state.quickUnlock.delete(ref.path) }
+                    current = state.store.quickUnlockOff(current)
+                    useQuickUnlock = false
+                    quickError = Res.string.quick_unlock_master_key_changed
+                } else {
+                    error = why
+                }
+            }
+        }
+    }
+
     LaunchedEffect(ref.path) { focus.requestFocus() }
+    // Asks at once when quick unlock is on, unless "Ask for quick unlock automatically" is off.
+    var asked by remember(ref.path) { mutableStateOf(false) }
+    LaunchedEffect(ref.path, availability) {
+        if (!asked && availability == QuickUnlock.Availability.Ready && current.quickUnlock && state.settings.autoPromptQuickUnlock) {
+            asked = true
+            quickUnlock()
+        }
+    }
 
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         Column(Modifier.widthIn(max = 520.dp).fillMaxWidth().padding(32.dp)) {
@@ -148,9 +231,43 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
                 Text(stringResource(Res.string.open_read_only), modifier = Modifier.weight(1f))
                 Switch(readOnly, onCheckedChange = { readOnly = it }, enabled = !busy)
             }
+            when (val a = availability) {
+                QuickUnlock.Availability.Ready, is QuickUnlock.Availability.NeedsSetup -> {
+                    val ready = a == QuickUnlock.Availability.Ready
+                    Row(verticalAlignment = Alignment.CenterVertically,
+                        modifier = Modifier.clickable(enabled = !busy && ready) { useQuickUnlock = !useQuickUnlock }.testTag("quick unlock switch")) {
+                        Text(stringResource(Res.string.quick_unlock), modifier = Modifier.weight(1f))
+                        Switch(useQuickUnlock && ready, onCheckedChange = { useQuickUnlock = it }, enabled = !busy && ready)
+                    }
+                    if (a is QuickUnlock.Availability.NeedsSetup) {
+                        Text(stringResource(Res.string.quick_unlock_setup), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                        SelectionContainer {
+                            Text(a.command, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall,
+                                modifier = Modifier.padding(top = 4.dp).testTag("quick unlock command"))
+                        }
+                    } else {
+                        Text(stringResource(Res.string.quick_unlock_footer), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                else -> {}
+            }
             Spacer(Modifier.height(20.dp))
-            Button(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(if (busy) Res.string.unlocking else Res.string.unlock))
+            if (availability == QuickUnlock.Availability.Ready && current.quickUnlock) {
+                Button(onClick = ::quickUnlock, enabled = !busy, modifier = Modifier.fillMaxWidth().testTag("quick unlock")) {
+                    Text(stringResource(Res.string.quick_unlock))
+                }
+                Spacer(Modifier.height(8.dp))
+                OutlinedButton(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (busy) Res.string.unlocking else Res.string.unlock))
+                }
+            } else {
+                Button(onClick = ::unlock, enabled = !busy, modifier = Modifier.fillMaxWidth()) {
+                    Text(stringResource(if (busy) Res.string.unlocking else Res.string.unlock))
+                }
+            }
+            quickError?.let {
+                Spacer(Modifier.height(10.dp))
+                Text(stringResource(it), color = SK.colors.red, modifier = Modifier.testTag("quick unlock error"))
             }
             error?.let {
                 Spacer(Modifier.height(10.dp))
