@@ -357,4 +357,13 @@
     <string name="show_website_icons">Show website icons</string>
     <string name="delete_downloaded_icons">Delete downloaded icons</string>
     <string name="website_icons_footer">Entries with a web address show that site’s logo — for example the Netflix logo on a Netflix entry — instead of the standard icon. To get a logo, SaveKey connects to that website, which can see your IP address but nothing from your database. Logos are kept only on this computer. Entries with their own custom icon keep it.</string>
+    <!-- Quick unlock (Desktop wording: the phones name Face ID or fingerprint) -->
+    <string name="quick_unlock">Quick unlock</string>
+    <string name="quick_unlock_footer">SaveKey keeps this database’s master key in your keyring (GNOME Keyring or KWallet) and asks for your system password, or fingerprint, each time before using it. Your password is never stored. While you are logged in, other programs you run can read your keyring.</string>
+    <string name="quick_unlock_setup">Quick unlock needs SaveKey’s system prompt, which needs administrator rights to install. Run this once in a terminal:</string>
+    <string name="quick_unlock_master_key_changed">The master key has changed. Unlock with your password to turn on quick unlock again.</string>
+    <string name="quick_unlock_missing">Quick unlock needs to be set up again. Unlock with your master password.</string>
+    <string name="quick_unlock_not_confirmed">Your system didn’t confirm it’s you. Unlock with your master password.</string>
+    <string name="authentication_cancelled">Authentication was cancelled.</string>
+    <string name="prompt_quick_unlock_automatically">Ask for quick unlock automatically</string>
 </resources>

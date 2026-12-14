@@ -39,6 +39,11 @@ import androidx.compose.ui.unit.dp
 import io.github.soloincode.savekey.desktop.AppInfo
 import io.github.soloincode.savekey.desktop.data.AppSettings
 import io.github.soloincode.savekey.desktop.data.AppState
+import androidx.compose.runtime.produceState
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import io.github.soloincode.savekey.desktop.data.QuickUnlock
+import io.github.soloincode.savekey.desktop.resources.prompt_quick_unlock_automatically
 import io.github.soloincode.savekey.desktop.resources.Res
 import io.github.soloincode.savekey.desktop.resources.website_icons_footer
 import io.github.soloincode.savekey.desktop.resources.delete_downloaded_icons
@@ -91,6 +96,9 @@ private const val SOURCE_URL = "https://github.com/Solo-in-Code/SaveKey-for-Desk
 @Composable
 fun SettingsScreen(state: AppState) {
     val s = state.settings
+    val quickUnlockHere by produceState(false) {
+        value = withContext(Dispatchers.IO) { state.quickUnlock.availability() } != QuickUnlock.Availability.Unsupported
+    }
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(Res.string.settings), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold,
@@ -117,6 +125,10 @@ fun SettingsScreen(state: AppState) {
                         s.lockTimeout, s::changeLockTimeout)
                     Toggle(stringResource(Res.string.remember_key_files), s.rememberKeyFiles, s::changeRememberKeyFiles)
                     Toggle(stringResource(Res.string.show_passwords_by_default), s.showPasswordsByDefault, s::changeShowPasswordsByDefault)
+                    // Only where this computer has quick unlock.
+                    if (quickUnlockHere) {
+                        Toggle(stringResource(Res.string.prompt_quick_unlock_automatically), s.autoPromptQuickUnlock, s::changeAutoPromptQuickUnlock)
+                    }
                 }
                 Footer(stringResource(Res.string.lock_in_background_footer))
 

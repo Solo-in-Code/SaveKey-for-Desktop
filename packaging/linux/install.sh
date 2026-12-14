@@ -14,6 +14,8 @@ cd "$(dirname "$0")"
 P="${PREFIX:-$HOME/.local}"
 ID_APP=io.github.soloincode.SaveKey
 APP="$P/lib/savekey"
+# Quick unlock's system prompt: polkit reads actions only from this folder.
+POLICY="/usr/share/polkit-1/actions/$ID_APP.policy"
 
 remove_files() {
     rm -rf "$APP"
@@ -26,6 +28,10 @@ remove_files() {
 if [ "${1:-}" = "--remove" ]; then
     remove_files
     echo "SaveKey removed from $P. Your databases and settings are kept."
+    if [ -f "$POLICY" ]; then
+        if [ -w "$(dirname "$POLICY")" ]; then rm -f "$POLICY"
+        else echo "Quick unlock's system prompt is still installed; remove it with:  sudo rm $POLICY"; fi
+    fi
     exit 0
 fi
 
@@ -42,6 +48,18 @@ sed "s|^Exec=savekey |Exec=\"$APP/bin/SaveKey\" |" "share/applications/$ID_APP.d
 command -v update-desktop-database >/dev/null 2>&1 && update-desktop-database -q "$P/share/applications" || true
 command -v gtk-update-icon-cache >/dev/null 2>&1 && gtk-update-icon-cache -q -t "$P/share/icons/hicolor" || true
 echo "Installed SaveKey: $P/bin/savekey (also in your applications menu)"
+
+# Quick unlock (optional) needs SaveKey's polkit action, which only an administrator can install.
+if [ -f "$APP/lib/app/$ID_APP.policy" ] && [ -d "$(dirname "$POLICY")" ] && [ "$(cat "$APP/lib/app/$ID_APP.policy")" != "$(cat "$POLICY" 2>/dev/null)" ]; then
+    if [ -w "$(dirname "$POLICY")" ]; then
+        install -m644 "$APP/lib/app/$ID_APP.policy" "$POLICY"
+        echo "Installed quick unlock's system prompt: $POLICY"
+    else
+        echo
+        echo "For quick unlock (optional), install SaveKey's system prompt once:"
+        echo "  sudo install -Dm644 '$APP/lib/app/$ID_APP.policy' $POLICY"
+    fi
+fi
 
 # Libraries the app needs from the system.
 . /etc/os-release 2>/dev/null || true

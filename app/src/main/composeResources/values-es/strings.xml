@@ -330,4 +330,12 @@
     <string name="show_website_icons">Mostrar iconos de sitios web</string>
     <string name="delete_downloaded_icons">Eliminar iconos descargados</string>
     <string name="website_icons_footer">Las entradas con dirección web muestran el logotipo del sitio —por ejemplo, el de Netflix en una entrada de Netflix— en lugar del icono estándar. Para obtener un logotipo, SaveKey se conecta a ese sitio web, que puede ver tu dirección IP pero nada de tu base de datos. Los logotipos solo se guardan en este ordenador. Las entradas con icono personalizado lo conservan.</string>
+    <string name="quick_unlock">Desbloqueo rápido</string>
+    <string name="quick_unlock_footer">SaveKey guarda la clave maestra de esta base de datos en tu llavero (GNOME Keyring o KWallet) y te pide la contraseña del sistema, o la huella, cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden leer tu llavero.</string>
+    <string name="quick_unlock_setup">El desbloqueo rápido necesita el aviso del sistema de SaveKey, que requiere permisos de administrador para instalarse. Ejecuta esto una vez en una terminal:</string>
+    <string name="quick_unlock_master_key_changed">La clave maestra ha cambiado. Desbloquea con tu contraseña para volver a activar el desbloqueo rápido.</string>
+    <string name="quick_unlock_missing">Hay que volver a configurar el desbloqueo rápido. Desbloquea con tu contraseña maestra.</string>
+    <string name="quick_unlock_not_confirmed">Tu sistema no ha confirmado que eres tú. Desbloquea con tu contraseña maestra.</string>
+    <string name="authentication_cancelled">Se canceló la autenticación.</string>
+    <string name="prompt_quick_unlock_automatically">Pedir el desbloqueo rápido automáticamente</string>
 </resources>

@@ -330,4 +330,12 @@
     <string name="show_website_icons">Afficher les icônes des sites</string>
     <string name="delete_downloaded_icons">Supprimer les icônes téléchargées</string>
     <string name="website_icons_footer">Les entrées avec une adresse web affichent le logo du site (par exemple le logo Netflix sur une entrée Netflix) au lieu de l'icône standard. Pour obtenir un logo, SaveKey se connecte à ce site, qui peut voir votre adresse IP mais rien de votre base de données. Les logos sont conservés uniquement sur cet ordinateur. Les entrées qui ont leur propre icône la conservent.</string>
+    <string name="quick_unlock">Déverrouillage rapide</string>
+    <string name="quick_unlock_footer">SaveKey conserve la clé principale de cette base dans votre trousseau (GNOME Keyring ou KWallet) et vous demande votre mot de passe système, ou votre empreinte, à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que votre session est ouverte, les autres programmes que vous lancez peuvent lire votre trousseau.</string>
+    <string name="quick_unlock_setup">Le déverrouillage rapide a besoin de la demande système de SaveKey, dont l'installation nécessite les droits d'administrateur. Exécutez ceci une fois dans un terminal :</string>
+    <string name="quick_unlock_master_key_changed">La clé principale a changé. Déverrouillez avec votre mot de passe pour réactiver le déverrouillage rapide.</string>
+    <string name="quick_unlock_missing">Le déverrouillage rapide doit être reconfiguré. Déverrouillez avec votre mot de passe principal.</string>
+    <string name="quick_unlock_not_confirmed">Votre système n'a pas confirmé que c'est bien vous. Déverrouillez avec votre mot de passe principal.</string>
+    <string name="authentication_cancelled">L'authentification a été annulée.</string>
+    <string name="prompt_quick_unlock_automatically">Demander le déverrouillage rapide automatiquement</string>
 </resources>

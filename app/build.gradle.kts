@@ -112,6 +112,8 @@ tasks.register<Tar>("linuxPackage") {
             exclude("lib/app/SaveKey.cfg")
         }
         from(launcherSettings) { into("app/lib/app") }
+        // Quick unlock's polkit action; install.sh puts it in /usr/share/polkit-1/actions (or says how).
+        from(linux.file("$id.policy")) { into("app/lib/app") }
         from(linux.file("$id.desktop")) { into("share/applications") }
         from(linux.file("$id.metainfo.xml")) { into("share/metainfo") }
         from(rootProject.file("branding/savekey-icon.svg")) {

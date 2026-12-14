@@ -70,3 +70,49 @@ D("website_icons_footer",
   "Le voci con un indirizzo web mostrano il logo del sito (ad esempio il logo di Netflix in una voce Netflix) invece dell'icona standard. Per ottenere un logo, SaveKey si collega a quel sito web, che può vedere il tuo indirizzo IP ma nulla del tuo database. I loghi vengono conservati solo su questo computer. Le voci con un'icona personalizzata la mantengono.",
   "As entradas com endereço web mostram o logotipo do site — por exemplo, o logotipo da Netflix em uma entrada da Netflix — em vez do ícone padrão. Para obter um logotipo, o SaveKey se conecta a esse site, que pode ver seu endereço IP, mas nada do seu banco de dados. Os logotipos ficam guardados só neste computador. Entradas com ícone personalizado continuam com ele.",
   "As entradas com endereço web mostram o logótipo do site — por exemplo, o logótipo da Netflix numa entrada da Netflix — em vez do ícone padrão. Para obter um logótipo, o SaveKey liga-se a esse site, que pode ver o seu endereço IP, mas nada da sua base de dados. Os logótipos ficam guardados apenas neste computador. As entradas com ícone personalizado mantêm-no.")
+
+# Quick unlock: the phones name Face ID or fingerprint; Desktop uses the system's prompt.
+D("quick_unlock", "Schnell entsperren", "Desbloqueo rápido", "Déverrouillage rapide", "Sblocco rapido",
+  "Desbloqueio rápido", "Desbloqueio rápido")
+D("quick_unlock_footer",
+  "SaveKey bewahrt den Hauptschlüssel dieser Datenbank in deinem Schlüsselbund (GNOME Keyring oder KWallet) auf und fragt jedes Mal nach deinem Systempasswort oder Fingerabdruck, bevor es ihn verwendet. Dein Passwort wird nie gespeichert. Solange du angemeldet bist, können andere Programme, die du ausführst, deinen Schlüsselbund lesen.",
+  "SaveKey guarda la clave maestra de esta base de datos en tu llavero (GNOME Keyring o KWallet) y te pide la contraseña del sistema, o la huella, cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden leer tu llavero.",
+  "SaveKey conserve la clé principale de cette base dans votre trousseau (GNOME Keyring ou KWallet) et vous demande votre mot de passe système, ou votre empreinte, à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que votre session est ouverte, les autres programmes que vous lancez peuvent lire votre trousseau.",
+  "SaveKey conserva la chiave principale di questo database nel tuo portachiavi (GNOME Keyring o KWallet) e ti chiede la password di sistema, o l'impronta, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggere il tuo portachiavi.",
+  "O SaveKey guarda a chave mestra deste banco de dados no seu chaveiro (GNOME Keyring ou KWallet) e pede a senha do sistema, ou a digital, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executa podem ler o seu chaveiro.",
+  "O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves (GNOME Keyring ou KWallet) e pede a palavra-passe do sistema, ou a impressão digital, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver a sessão iniciada, outros programas que executar podem ler o seu porta-chaves.")
+D("quick_unlock_setup",
+  "Für schnelles Entsperren braucht SaveKey seine Systemabfrage, deren Installation Administratorrechte erfordert. Führe dies einmal in einem Terminal aus:",
+  "El desbloqueo rápido necesita el aviso del sistema de SaveKey, que requiere permisos de administrador para instalarse. Ejecuta esto una vez en una terminal:",
+  "Le déverrouillage rapide a besoin de la demande système de SaveKey, dont l'installation nécessite les droits d'administrateur. Exécutez ceci une fois dans un terminal :",
+  "Lo sblocco rapido richiede la richiesta di sistema di SaveKey, che per essere installata richiede i diritti di amministratore. Esegui questo comando una volta in un terminale:",
+  "O desbloqueio rápido precisa do aviso do sistema do SaveKey, que exige permissões de administrador para ser instalado. Execute isto uma vez em um terminal:",
+  "O desbloqueio rápido precisa do pedido do sistema do SaveKey, que exige permissões de administrador para ser instalado. Execute isto uma vez num terminal:")
+D("quick_unlock_master_key_changed",
+  "Der Hauptschlüssel hat sich geändert. Entsperre mit deinem Passwort, um schnelles Entsperren wieder einzuschalten.",
+  "La clave maestra ha cambiado. Desbloquea con tu contraseña para volver a activar el desbloqueo rápido.",
+  "La clé principale a changé. Déverrouillez avec votre mot de passe pour réactiver le déverrouillage rapide.",
+  "La chiave principale è cambiata. Sblocca con la tua password per riattivare lo sblocco rapido.",
+  "A chave mestra mudou. Desbloqueie com sua senha para ativar o desbloqueio rápido de novo.",
+  "A chave mestra mudou. Desbloqueie com a sua palavra-passe para voltar a ativar o desbloqueio rápido.")
+D("quick_unlock_missing",
+  "Schnelles Entsperren muss neu eingerichtet werden. Entsperre mit deinem Master-Passwort.",
+  "Hay que volver a configurar el desbloqueo rápido. Desbloquea con tu contraseña maestra.",
+  "Le déverrouillage rapide doit être reconfiguré. Déverrouillez avec votre mot de passe principal.",
+  "Lo sblocco rapido va configurato di nuovo. Sblocca con la tua password principale.",
+  "O desbloqueio rápido precisa ser configurado de novo. Desbloqueie com sua senha mestra.",
+  "O desbloqueio rápido tem de ser configurado de novo. Desbloqueie com a sua palavra-passe mestra.")
+D("quick_unlock_not_confirmed",
+  "Dein System hat nicht bestätigt, dass du es bist. Entsperre mit deinem Master-Passwort.",
+  "Tu sistema no ha confirmado que eres tú. Desbloquea con tu contraseña maestra.",
+  "Votre système n'a pas confirmé que c'est bien vous. Déverrouillez avec votre mot de passe principal.",
+  "Il sistema non ha confermato che sei tu. Sblocca con la tua password principale.",
+  "Seu sistema não confirmou que é você. Desbloqueie com sua senha mestra.",
+  "O seu sistema não confirmou que é você. Desbloqueie com a sua palavra-passe mestra.")
+D("prompt_quick_unlock_automatically",
+  "Automatisch nach schnellem Entsperren fragen",
+  "Pedir el desbloqueo rápido automáticamente",
+  "Demander le déverrouillage rapide automatiquement",
+  "Chiedi automaticamente lo sblocco rapido",
+  "Pedir o desbloqueio rápido automaticamente",
+  "Pedir o desbloqueio rápido automaticamente")

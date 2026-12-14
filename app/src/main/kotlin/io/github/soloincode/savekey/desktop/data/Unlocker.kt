@@ -53,6 +53,17 @@ object Unlocker {
             Result.failure(UnlockFailure(UnlockError.Other(e.message ?: "Out of memory")))
         }
 
+    /** Opens the database with a key kept by quick unlock. */
+    fun open(file: File, key: CompositeKey): Result<Unlocked> =
+        try {
+            val data = file.readBytes()
+            Result.success(Unlocked(Kdbx.open(data, key), key, DatabaseFile.sha256(data)))
+        } catch (e: Exception) {
+            Result.failure(UnlockFailure(describe(e)))
+        } catch (e: OutOfMemoryError) {
+            Result.failure(UnlockFailure(UnlockError.Other(e.message ?: "Out of memory")))
+        }
+
     fun describe(e: Throwable): UnlockError = when (e) {
         is KdbxException.InvalidCredentials -> UnlockError.Wrong
         is KdbxException.NotAKeePassFile -> UnlockError.NotKeePass
