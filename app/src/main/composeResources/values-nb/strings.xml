@@ -326,4 +326,8 @@
     <string name="edit_all_fields">Rediger alle felt</string>
     <string name="card_expired">Dette kortet utløp %1$s.</string>
     <string name="choose_photo">Velg bilde</string>
+    <string name="website_icons">Nettstedsikoner</string>
+    <string name="show_website_icons">Vis nettstedsikoner</string>
+    <string name="delete_downloaded_icons">Slett nedlastede ikoner</string>
+    <string name="website_icons_footer">Oppføringer med en nettadresse viser nettstedets logo – for eksempel Netflix-logoen på en Netflix-oppføring – i stedet for standardikonet. For å hente en logo kobler SaveKey seg til nettstedet, som kan se IP-adressen din, men ingenting fra databasen din. Logoer lagres bare på denne datamaskinen. Oppføringer med eget ikon beholder det.</string>
 </resources>

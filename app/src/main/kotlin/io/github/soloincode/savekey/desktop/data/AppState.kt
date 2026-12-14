@@ -33,6 +33,8 @@ class AppState(
     val saver: DatabaseSaver,
     val settings: AppSettings,
     private val scope: CoroutineScope,
+    /** Website logos, downloaded only while "Show website icons" is on. */
+    val websiteIcons: WebsiteIconStore = WebsiteIconStore(scope),
 ) {
     var screen by mutableStateOf<Screen>(Screen.Databases)
 

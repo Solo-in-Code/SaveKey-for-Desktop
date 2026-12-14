@@ -40,6 +40,10 @@ import io.github.soloincode.savekey.desktop.AppInfo
 import io.github.soloincode.savekey.desktop.data.AppSettings
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.website_icons_footer
+import io.github.soloincode.savekey.desktop.resources.delete_downloaded_icons
+import io.github.soloincode.savekey.desktop.resources.show_website_icons
+import io.github.soloincode.savekey.desktop.resources.website_icons
 import io.github.soloincode.savekey.desktop.resources.about
 import io.github.soloincode.savekey.desktop.resources.about_eff
 import io.github.soloincode.savekey.desktop.resources.about_free_software
@@ -134,6 +138,16 @@ fun SettingsScreen(state: AppState) {
                         ),
                         s.entrySort, s::changeEntrySort)
                 }
+
+                Section(stringResource(Res.string.website_icons)) {
+                    Toggle(stringResource(Res.string.show_website_icons), s.showWebsiteIcons, s::changeShowWebsiteIcons)
+                    if (s.showWebsiteIcons) {
+                        Line(onClick = { state.websiteIcons.clearCache() }, modifier = Modifier.testTag("delete icons")) {
+                            Text(stringResource(Res.string.delete_downloaded_icons), color = SK.colors.red)
+                        }
+                    }
+                }
+                Footer(stringResource(Res.string.website_icons_footer))
 
                 Section(stringResource(Res.string.language)) {
                     Picker(stringResource(Res.string.language), "language",

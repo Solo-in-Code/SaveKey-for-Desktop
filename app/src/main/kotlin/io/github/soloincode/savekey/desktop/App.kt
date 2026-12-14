@@ -18,6 +18,8 @@ import io.github.soloincode.savekey.desktop.ui.NewDatabaseScreen
 import io.github.soloincode.savekey.desktop.ui.SaveKeyTheme
 import io.github.soloincode.savekey.desktop.ui.SettingsScreen
 import io.github.soloincode.savekey.desktop.ui.UnlockScreen
+import io.github.soloincode.savekey.desktop.ui.LocalWebsiteIcons
+import androidx.compose.runtime.CompositionLocalProvider
 
 /** The main window's content. */
 @Composable
@@ -34,6 +36,8 @@ fun App(state: AppState) {
     // A new language draws everything again, in that language.
     key(locale) {
         SaveKeyTheme(dark) {
+            // Website logos only while "Show website icons" is on.
+            CompositionLocalProvider(LocalWebsiteIcons provides if (settings.showWebsiteIcons) state.websiteIcons else null) {
             Surface(Modifier.fillMaxSize()) {
                 if (state.showingSettings) {
                     SettingsScreen(state)
@@ -48,6 +52,7 @@ fun App(state: AppState) {
                         }
                     }
                 }
+            }
             }
         }
     }

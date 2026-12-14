@@ -77,6 +77,11 @@ import io.github.soloincode.savekey.desktop.resources.security_code_cvv
 import io.github.soloincode.savekey.desktop.resources.valid_thru
 import io.github.soloincode.savekey.desktop.resources.valid_thru_caps
 import io.github.soloincode.savekey.desktop.resources.valid_thru_expired
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.foundation.border
+import io.github.soloincode.savekey.desktop.data.WebsiteIcon
+import io.github.soloincode.savekey.desktop.data.WebsiteIconStore
 import org.jetbrains.compose.resources.stringResource
 
 // Payment cards, drawn like the iPhone app's (CardStyle.swift, PaymentCardViews.swift) and Android's.
@@ -220,11 +225,41 @@ fun CardBadge(brand: CardBrand?, size: Dp, dimmed: Boolean = false) {
     }
 }
 
-/** An entry's icon: its custom icon, a small card for a payment card, or its standard icon. */
+/** The website logos, while "Show website icons" is on; null when it is off. */
+val LocalWebsiteIcons = staticCompositionLocalOf<WebsiteIconStore?> { null }
+
+/**
+ * An entry's icon, as on iPhone: its custom icon, a small card for a payment card, the website's
+ * logo when "Show website icons" is on (and it has been downloaded), or its standard icon.
+ */
 @Composable
 fun EntryIcon(entry: KPEntry, customIcon: CustomIcon?, size: Dp, dimmed: Boolean = false) {
     val card = if (customIcon == null) PaymentCard.from(entry) else null
-    if (card != null) CardBadge(card.resolvedBrand, size, dimmed) else KeePassIcon(entry.iconID, customIcon, size = size, dimmed = dimmed)
+    val store = LocalWebsiteIcons.current
+    val host = if (store != null && customIcon == null && card == null) WebsiteIcon.host(entry) else null
+    if (store != null && host != null) LaunchedEffect(host) { store.request(host) }
+    val logo = host?.let { store?.icons?.get(it) }
+    when {
+        card != null -> CardBadge(card.resolvedBrand, size, dimmed)
+        logo != null -> WebsiteLogo(logo, size, dimmed)
+        else -> KeePassIcon(entry.iconID, customIcon, size = size, dimmed = dimmed)
+    }
+}
+
+/** A website's logo: edge to edge when it fills its square, otherwise on white with a margin. */
+@Composable
+fun WebsiteLogo(icon: WebsiteIconStore.CachedIcon, size: Dp, dimmed: Boolean = false) {
+    val shape = RoundedCornerShape(size * 0.26f)
+    val outline = Modifier.border(0.5.dp, MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f), shape)
+    if (icon.fullBleed) {
+        Image(icon.image, contentDescription = null, contentScale = ContentScale.Crop,
+            modifier = Modifier.size(size).alpha(if (dimmed) 0.45f else 1f).clip(shape).then(outline).testTag("website icon"))
+    } else {
+        Box(Modifier.size(size).alpha(if (dimmed) 0.45f else 1f).clip(shape).background(Color.White).then(outline).testTag("website icon"),
+            contentAlignment = Alignment.Center) {
+            Image(icon.image, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.padding(size * 0.14f).fillMaxSize())
+        }
+    }
 }
 
 /** A card's second line in lists: "Visa •••• 1111 · 08/29". */

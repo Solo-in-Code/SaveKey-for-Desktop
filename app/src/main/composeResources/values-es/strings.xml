@@ -326,4 +326,8 @@
     <string name="edit_all_fields">Editar todos los campos</string>
     <string name="card_expired">Esta tarjeta caducó el %1$s.</string>
     <string name="choose_photo">Elegir foto</string>
+    <string name="website_icons">Iconos de sitios web</string>
+    <string name="show_website_icons">Mostrar iconos de sitios web</string>
+    <string name="delete_downloaded_icons">Eliminar iconos descargados</string>
+    <string name="website_icons_footer">Las entradas con dirección web muestran el logotipo del sitio —por ejemplo, el de Netflix en una entrada de Netflix— en lugar del icono estándar. Para obtener un logotipo, SaveKey se conecta a ese sitio web, que puede ver tu dirección IP pero nada de tu base de datos. Los logotipos solo se guardan en este ordenador. Las entradas con icono personalizado lo conservan.</string>
 </resources>
