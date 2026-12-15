@@ -57,6 +57,16 @@ asks the system who you are before using it:
 - **macOS:** in your login keychain (`security`), asking for Touch ID or your Mac's password
   (LocalAuthentication, through `osascript`).
 
+## Auto-type
+
+The Fill button (or Ctrl+Shift+V, ⌘⇧V on a Mac) types an entry's KeePass sequence, by default
+user name, Tab, password, Enter, into the window used before SaveKey:
+
+- **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.
+- **Linux, X11:** through the X server's XTEST extension.
+- **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
+- **macOS:** through System Events; macOS asks once for the Accessibility permission.
+
 ## Browser integration
 
 Off by default (Settings › Browser integration). Turned on, SaveKey fills passwords in Firefox,
