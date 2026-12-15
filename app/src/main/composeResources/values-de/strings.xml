@@ -362,7 +362,7 @@
     <string name="export_as_bitwarden">Bitwarden (JSON)</string>
     <string name="export_bitwarden_footer">Gruppen werden zu Ordnern; Notizen, eigene Felder, Einmalcodes und Karten bleiben erhalten. Anhänge und Verlauf werden nicht exportiert.</string>
     <string name="export_as_csv">CSV</string>
-    <string name="export_csv_footer">Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen).</string>
+    <string name="export_csv_footer">Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen, Einmalcode).</string>
     <string name="exported">%1$d Einträge nach „%2$s“ exportiert.</string>
     <string name="export_failed">Die Datei konnte nicht geschrieben werden.</string>
 </resources>

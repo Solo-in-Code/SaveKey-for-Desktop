@@ -194,17 +194,21 @@ class PasswordImportExportTest {
     }
 
     @Test
-    fun csvExportIsChromesLayout() {
+    fun csvExportIsChromesLayoutWithOneTimeCodes() {
         val db = Database.create("Home")
-        db.createEntry(db.root).apply { title = "Mail, home"; userName = "ada"; password = "p\"w"; url = "https://mail.example.com" }
+        val mail = db.createEntry(db.root).apply { title = "Mail, home"; userName = "ada"; password = "p\"w"; url = "https://mail.example.com" }
+        OTPConfig.fromUri("otpauth://totp/Mail:ada?secret=$secret&issuer=Mail")!!.applyTo(mail)
         db.createEntry(db.root).apply { title = "Just a note"; notes = "x" }
         val export = PasswordExport.csv(db)
         assertEquals(1, export.count)
         assertEquals(1, export.skipped)
         val rows = Csv.parse(export.text)
-        assertEquals(listOf("name", "url", "username", "password", "note"), rows[0])
-        assertEquals(listOf("Mail, home", "https://mail.example.com", "ada", "p\"w", ""), rows[1])
-        // And it reads back as a Chrome export.
-        assertNotNull(PasswordImport.read(export.text).items.single { it.password == "p\"w" })
+        assertEquals(listOf("name", "url", "username", "password", "note", "OTPAuth"), rows[0])
+        assertEquals(listOf("Mail, home", "https://mail.example.com", "ada", "p\"w", ""), rows[1].take(5))
+        assertTrue(rows[1][5].startsWith("otpauth://totp/") && secret in rows[1][5])
+        // And it reads back, the one-time code with it.
+        val back = PasswordImport.read(export.text)
+        assertEquals(PasswordImport.Source.CHROME, back.source)
+        assertEquals(rows[1][5], back.items.single { it.password == "p\"w" }.otp)
     }
 }

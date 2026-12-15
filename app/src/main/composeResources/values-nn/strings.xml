@@ -362,7 +362,7 @@
     <string name="export_as_bitwarden">Bitwarden (JSON)</string>
     <string name="export_bitwarden_footer">Grupper blir mapper; notat, eigne felt, eingongskodar og kort blir tekne vare på. Vedlegg og historikk blir ikkje eksporterte.</string>
     <string name="export_as_csv">CSV</string>
-    <string name="export_csv_footer">For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat).</string>
+    <string name="export_csv_footer">For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat, eingongskode).</string>
     <string name="exported">%1$d oppføringar eksporterte til «%2$s».</string>
     <string name="export_failed">Fila kunne ikkje skrivast.</string>
 </resources>

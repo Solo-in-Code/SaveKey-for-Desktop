@@ -92,7 +92,7 @@ N("export_bitwarden_footer",
   "Grupper blir mapper; notat, eigne felt, eingongskodar og kort blir tekne vare på. Vedlegg og historikk blir ikkje eksporterte.")
 N("export_as_csv", "CSV", "CSV")
 N("export_csv_footer",
-  "For Apple Passord, Chrome, Edge, Firefox og de fleste andre: bare pålogginger (tittel, nettadresse, brukernavn, passord, notater).",
-  "For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat).")
+  "For Apple Passord, Chrome, Edge, Firefox og de fleste andre: bare pålogginger (tittel, nettadresse, brukernavn, passord, notater, engangskode).",
+  "For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat, eingongskode).")
 N("exported", "%1$d oppføringer eksportert til «%2$s».", "%1$d oppføringar eksporterte til «%2$s».")
 N("export_failed", "Filen kunne ikke skrives.", "Fila kunne ikkje skrivast.")
