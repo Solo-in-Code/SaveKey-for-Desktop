@@ -208,12 +208,12 @@ D("export_bitwarden_footer",
   "Os grupos passam a ser pastas; mantém notas, campos personalizados, códigos de utilização única e cartões. Anexos e histórico não são exportados.")
 D("export_as_csv", "CSV", "CSV", "CSV", "CSV", "CSV", "CSV")
 D("export_csv_footer",
-  "Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen).",
-  "Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas).",
-  "Pour Mots de passe d'Apple, Chrome, Edge, Firefox et la plupart des autres : identifiants seulement (titre, adresse web, nom d'utilisateur, mot de passe, notes).",
-  "Per Password di Apple, Chrome, Edge, Firefox e la maggior parte degli altri: solo accessi (titolo, indirizzo web, nome utente, password, note).",
-  "Para Senhas da Apple, Chrome, Edge, Firefox e a maioria dos outros: só logins (título, endereço web, nome de usuário, senha, notas).",
-  "Para Palavras-passe da Apple, Chrome, Edge, Firefox e a maioria dos outros: só credenciais (título, endereço web, nome de utilizador, palavra-passe, notas).")
+  "Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen, Einmalcode).",
+  "Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas, código de un solo uso).",
+  "Pour Mots de passe d'Apple, Chrome, Edge, Firefox et la plupart des autres : identifiants seulement (titre, adresse web, nom d'utilisateur, mot de passe, notes, code à usage unique).",
+  "Per Password di Apple, Chrome, Edge, Firefox e la maggior parte degli altri: solo accessi (titolo, indirizzo web, nome utente, password, note, codice monouso).",
+  "Para Senhas da Apple, Chrome, Edge, Firefox e a maioria dos outros: só logins (título, endereço web, nome de usuário, senha, notas, código de uso único).",
+  "Para Palavras-passe da Apple, Chrome, Edge, Firefox e a maioria dos outros: só credenciais (título, endereço web, nome de utilizador, palavra-passe, notas, código de utilização única).")
 D("exported", "%1$d Einträge nach „%2$s“ exportiert.", "%1$d entradas exportadas a «%2$s».", "%1$d entrées exportées dans « %2$s ».",
   "%1$d voci esportate in «%2$s».", "%1$d entradas exportadas para “%2$s”.", "%1$d entradas exportadas para «%2$s».")
 D("export_failed", "Die Datei konnte nicht geschrieben werden.", "No se pudo escribir el archivo.", "Le fichier n'a pas pu être écrit.",

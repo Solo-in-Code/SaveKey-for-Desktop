@@ -108,13 +108,14 @@ object PasswordExport {
 
     /**
      * CSV in the layout Chrome exports (name, url, username, password, note), which Chrome, Edge,
-     * Brave, Firefox, Apple Passwords, Bitwarden and most others import. Logins only: notes without
-     * a password or address, and cards, are left out.
+     * Brave, Firefox, Apple Passwords, Bitwarden and most others import, plus Apple's OTPAuth column
+     * (the one-time code as an otpauth:// link), which Apple Passwords and Bitwarden read and the
+     * others skip. Logins only: notes without a password or address, and cards, are left out.
      */
     fun csv(db: Database): Export {
         val logins = entries(db).filter { PaymentCard.from(it) == null && (it.password.isNotEmpty() || it.url.isNotEmpty()) }
-        val rows = listOf(listOf("name", "url", "username", "password", "note")) +
-            logins.map { listOf(it.title, it.url, it.userName, it.password, it.notes) }
+        val rows = listOf(listOf("name", "url", "username", "password", "note", "OTPAuth")) +
+            logins.map { listOf(it.title, it.url, it.userName, it.password, it.notes, OTPConfig.from(it)?.uri.orEmpty()) }
         return Export(Csv.write(rows), logins.size, entries(db).size - logins.size)
     }
 }

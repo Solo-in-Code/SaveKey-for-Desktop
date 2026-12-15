@@ -362,7 +362,7 @@
     <string name="export_as_bitwarden">Bitwarden (JSON)</string>
     <string name="export_bitwarden_footer">Los grupos pasan a ser carpetas; conserva notas, campos personalizados, códigos de un solo uso y tarjetas. Los adjuntos y el historial no se exportan.</string>
     <string name="export_as_csv">CSV</string>
-    <string name="export_csv_footer">Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas).</string>
+    <string name="export_csv_footer">Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas, código de un solo uso).</string>
     <string name="exported">%1$d entradas exportadas a «%2$s».</string>
     <string name="export_failed">No se pudo escribir el archivo.</string>
 </resources>
