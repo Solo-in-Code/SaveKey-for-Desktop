@@ -384,4 +384,5 @@
     <string name="quick_unlock_reason">Eine SaveKey-Datenbank entsperren</string>
     <string name="quick_unlock_footer_windows">SaveKey bewahrt den Hauptschlüssel dieser Datenbank verschlüsselt für dein Windows-Konto auf und fragt jedes Mal nach Windows Hello (Gesicht, Fingerabdruck oder PIN), bevor es ihn verwendet. Dein Passwort wird nie gespeichert. Solange du angemeldet bist, können andere Programme, die du ausführst, ihn entschlüsseln.</string>
     <string name="quick_unlock_footer_mac">SaveKey bewahrt den Hauptschlüssel dieser Datenbank in deinem Anmeldeschlüsselbund auf und fragt jedes Mal nach Touch ID oder dem Passwort deines Mac, bevor es ihn verwendet. Dein Passwort wird nie gespeichert. Solange du angemeldet bist, können andere Programme, die du ausführst, ihn aus dem Schlüsselbund lesen.</string>
+    <string name="auto_type_not_allowed_mac">Auto-Type braucht die Erlaubnis, deinen Mac zu steuern. Schalte SaveKey unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Bedienungshilfen ein und versuche es erneut.</string>
 </resources>

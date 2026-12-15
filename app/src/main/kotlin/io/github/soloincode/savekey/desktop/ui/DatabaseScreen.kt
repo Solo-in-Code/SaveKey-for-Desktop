@@ -119,6 +119,8 @@ import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.StringResource
 import io.github.soloincode.savekey.desktop.resources.auto_type
 import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed
+import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed_mac
+import io.github.soloincode.savekey.desktop.data.MacAutoTyper
 import io.github.soloincode.savekey.desktop.resources.auto_type_unavailable
 import io.github.soloincode.savekey.desktop.resources.fill
 import io.github.soloincode.savekey.desktop.resources.recycle_bin
@@ -169,7 +171,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     val inNotes = SpecialFolder.NOTES.contains(group, db, notesName)
     fun isNote(e: KPEntry) = PaymentCard.from(e) == null && SpecialFolder.NOTES.contains(e, db, notesName)
 
-    // Auto-type: where the desktop offers it (the Remote Desktop portal on Wayland).
+    // Auto-type: where the desktop offers it (Wayland's portal, X11, Windows, macOS).
     val autoTypeHere by produceState(false) { value = withContext(Dispatchers.IO) { state.autoTyper.isAvailable() } }
     var autoTypeMessage by remember { mutableStateOf<StringResource?>(null) }
     val autoTypeScope = rememberCoroutineScope()
@@ -188,9 +190,14 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         // desktop's remembered permission makes the next one silent.
                         state.autoTyper.type(actions).also { state.autoTyper.close() }
                     }
-                    if (typed != AutoTyper.Result.OK) autoTypeMessage = Res.string.auto_type_unavailable
+                    autoTypeMessage = when (typed) {
+                        AutoTyper.Result.OK -> null
+                        AutoTyper.Result.NOT_ALLOWED -> Res.string.auto_type_not_allowed_mac
+                        AutoTyper.Result.UNAVAILABLE -> Res.string.auto_type_unavailable
+                    }
                 }
-                AutoTyper.Result.NOT_ALLOWED -> autoTypeMessage = Res.string.auto_type_not_allowed
+                AutoTyper.Result.NOT_ALLOWED -> autoTypeMessage =
+                    if (state.autoTyper is MacAutoTyper) Res.string.auto_type_not_allowed_mac else Res.string.auto_type_not_allowed
                 AutoTyper.Result.UNAVAILABLE -> autoTypeMessage = Res.string.auto_type_unavailable
             }
         }

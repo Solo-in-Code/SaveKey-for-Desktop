@@ -29,6 +29,17 @@ and OpenGL libraries that every desktop has; if one is missing, `install.sh` pri
 your distribution. Every build is installed and run in clean Arch, Debian, Ubuntu, Fedora and
 openSUSE systems before it counts.
 
+### Windows and macOS
+
+Every push also builds a test version for Windows and for Macs with Apple silicon (Actions ›
+**Windows and macOS**), checked by the app's self-test on that system. They aren't installers and
+aren't signed yet, so the system warns before the first start:
+
+- **Windows:** download **`savekey-windows-x86_64`**, unzip it and run `SaveKey.exe`. If Windows
+  says it protected your PC: **More info › Run anyway**.
+- **macOS:** download **`savekey-macos-aarch64`**, unzip it twice (GitHub zips the zip) to get
+  `SaveKey.app`, then in Terminal `xattr -dr com.apple.quarantine SaveKey.app` once, and open it.
+
 ### Flatpak
 
 The same app, from the same package, as a Flatpak bundle: **`SaveKey-x86_64.flatpak`** (or
@@ -56,6 +67,16 @@ asks the system who you are before using it:
   fingerprint or PIN), through the Windows PowerShell every Windows 10 and 11 has.
 - **macOS:** in your login keychain (`security`), asking for Touch ID or your Mac's password
   (LocalAuthentication, through `osascript`).
+
+## Auto-type
+
+The Fill button (or Ctrl+Shift+V, ⌘⇧V on a Mac) types an entry's KeePass sequence, by default
+user name, Tab, password, Enter, into the window used before SaveKey:
+
+- **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.
+- **Linux, X11:** through the X server's XTEST extension.
+- **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
+- **macOS:** through System Events; macOS asks once for the Accessibility permission.
 
 ## Browser integration
 

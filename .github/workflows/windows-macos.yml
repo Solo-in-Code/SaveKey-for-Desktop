@@ -1,0 +1,113 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Test builds for Windows and macOS: the app folder with its own Java runtime (the exact JDK in
+# tools/jdk-version.txt), checked by the app's self-test on the system it was built on.
+#   savekey-windows-x86_64   the SaveKey folder: run SaveKey.exe
+#   savekey-macos-aarch64    SaveKey-macos-aarch64.zip with SaveKey.app (Apple silicon)
+# Not installers and not signed yet: for trying SaveKey before its first release.
+name: Windows and macOS
+
+on:
+  # Branches are checked by their pull request; pushes only on main, so a change runs once.
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-macos-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  package:
+    name: Test build (${{ matrix.name }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows x86_64
+            os: windows-2025
+            artifact: savekey-windows-x86_64
+          - name: macOS Apple silicon
+            os: macos-15
+            artifact: savekey-macos-aarch64
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: JDK for the app's bundled runtime
+        id: runtime
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 27
+
+      - name: JDK for Gradle
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Check the runtime JDK is the pinned one, and use it for every Gradle step
+        run: |
+          sh tools/check-runtime-jdk.sh "${{ steps.runtime.outputs.path }}"
+          echo "SAVEKEY_RUNTIME_JDK=${{ steps.runtime.outputs.path }}" >> "$GITHUB_ENV"
+
+      # Downloaded dependencies and the Gradle distribution only, as in the other workflows.
+      - name: Keep downloaded dependencies between runs
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            !~/.gradle/caches/modules-2/*.lock
+            !~/.gradle/caches/modules-2/gc.properties
+            ~/.gradle/wrapper/dists
+          key: gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}-windows-macos-${{ github.job }}
+          restore-keys: |
+            gradle-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('gradle/verification-metadata.xml', 'gradle/wrapper/gradle-wrapper.properties') }}
+            gradle-${{ runner.os }}-${{ runner.arch }}-
+
+      - name: Check the Gradle wrapper
+        uses: gradle/actions/wrapper-validation@v6
+
+      - name: Build the app folder
+        run: ./gradlew --no-daemon --no-build-cache :app:createDistributable
+
+      # The database engine, Skia, post-quantum TLS and the browser relay, in the built app. The
+      # output goes through a file: SaveKey's Windows launcher has no console of its own.
+      - name: Self-test
+        run: |
+          case "$RUNNER_OS" in
+            Windows) app=app/build/compose/binaries/main/app/SaveKey/SaveKey.exe ;;
+            *) app=app/build/compose/binaries/main/app/SaveKey.app/Contents/MacOS/SaveKey ;;
+          esac
+          code=0
+          "$app" --self-test > self-test.txt 2>&1 || code=$?
+          cat self-test.txt
+          exit $code
+
+      # ditto keeps the app bundle's links and permissions, which the artifact's own zip doesn't.
+      - name: Zip the macOS app
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p dist
+          ditto -c -k --keepParent app/build/compose/binaries/main/app/SaveKey.app dist/SaveKey-macos-aarch64.zip
+
+      - name: If a download failed, what Maven Central answers now
+        if: failure()
+        run: sh tools/ci/maven-central-status.sh
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ runner.os == 'Windows' && 'app/build/compose/binaries/main/app/SaveKey/' || 'dist/SaveKey-macos-aarch64.zip' }}
+          if-no-files-found: error

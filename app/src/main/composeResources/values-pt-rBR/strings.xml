@@ -384,4 +384,5 @@
     <string name="quick_unlock_reason">Desbloquear um banco de dados do SaveKey</string>
     <string name="quick_unlock_footer_windows">O SaveKey guarda a chave mestra deste banco de dados criptografada para sua conta do Windows e pede o Windows Hello (rosto, digital ou PIN) toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem descriptografá-la.</string>
     <string name="quick_unlock_footer_mac">O SaveKey guarda a chave mestra deste banco de dados nas suas chaves de início de sessão e pede o Touch ID, ou a senha do seu Mac, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem lê-la das chaves.</string>
+    <string name="auto_type_not_allowed_mac">A digitação automática precisa de permissão para controlar seu Mac. Em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade, ative o SaveKey e tente de novo.</string>
 </resources>

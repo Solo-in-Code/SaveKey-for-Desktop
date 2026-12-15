@@ -31,14 +31,20 @@ interface AutoTyper {
 
     companion object {
         /**
-         * This desktop's auto-type: the Remote Desktop portal on Wayland (SaveKey itself runs through
-         * XWayland there, whose XTEST reaches only other X11 apps), XTEST on X11; none elsewhere yet.
+         * This desktop's auto-type: on Linux, the Remote Desktop portal on Wayland (SaveKey itself
+         * runs through XWayland there, whose XTEST reaches only other X11 apps) and XTEST on X11;
+         * SendInput on Windows; System Events on macOS.
          */
-        fun forThisDesktop(): AutoTyper = when {
-            !System.getProperty("os.name").lowercase().startsWith("linux") -> None
-            System.getenv("WAYLAND_DISPLAY") != null -> PortalAutoTyper()
-            System.getenv("DISPLAY") != null -> X11AutoTyper()
-            else -> None
+        fun forThisDesktop(): AutoTyper {
+            val os = System.getProperty("os.name").lowercase()
+            return when {
+                os.startsWith("windows") -> WindowsAutoTyper()
+                os.startsWith("mac") -> MacAutoTyper()
+                !os.startsWith("linux") -> None
+                System.getenv("WAYLAND_DISPLAY") != null -> PortalAutoTyper()
+                System.getenv("DISPLAY") != null -> X11AutoTyper()
+                else -> None
+            }
         }
     }
 
