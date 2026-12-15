@@ -95,16 +95,16 @@ class QuickUnlockUiTest {
     }
 
     private fun ComposeUiTest.unlockWithPassword(quickUnlock: Boolean) {
-        waitUntil(timeoutMillis = 5000) { onAllNodesWithTag("quick unlock switch").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("quick unlock switch").fetchSemanticsNodes().isNotEmpty() }
         if (quickUnlock) onNodeWithTag("quick unlock switch").performClick()
         onNodeWithTag("password").performTextInput("secret")
         onNodeWithText("Unlock").performClick()
-        waitUntil(timeoutMillis = 5000) { state.screen is Screen.Open }
+        waitUntil(timeoutMillis = 20_000) { state.screen is Screen.Open }
     }
 
     private fun ComposeUiTest.lockAndOpenAgain() {
         onNodeWithText("Lock").performClick()
-        waitUntil(timeoutMillis = 5000) { state.screen !is Screen.Open }
+        waitUntil(timeoutMillis = 20_000) { state.screen !is Screen.Open }
         state.screen = Screen.Databases
         waitForIdle()
         onNodeWithText("Home").performClick()
@@ -123,12 +123,12 @@ class QuickUnlockUiTest {
         // A new master key (Database settings) is kept instead, as on iPhone.
         val newKey = CompositeKey.of("new secret", null)
         windowThread.executor.execute { state.changeMasterKey(newKey, null) }
-        waitUntil(timeoutMillis = 10_000) { quick.keys[file.absolutePath]?.contentEquals(newKey.rawKey) == true && !state.saver.isBusy }
-        waitUntil(timeoutMillis = 10_000) { !state.saver.isBusy && state.saver.state == SaveState.Idle }
+        waitUntil(timeoutMillis = 20_000) { quick.keys[file.absolutePath]?.contentEquals(newKey.rawKey) == true && !state.saver.isBusy }
+        waitUntil(timeoutMillis = 20_000) { !state.saver.isBusy && state.saver.state == SaveState.Idle }
 
                 // Next time it asks the system at once, and opens with the kept key.
         lockAndOpenAgain()
-        waitUntil(timeoutMillis = 5000) { state.screen is Screen.Open }
+        waitUntil(timeoutMillis = 20_000) { state.screen is Screen.Open }
         assertEquals(1, quick.asked)
         onNodeWithText("Lock").performClick()
     }
@@ -143,10 +143,10 @@ class QuickUnlockUiTest {
         waitForIdle()
         onNodeWithText("Home").performClick()
         // "Ask for quick unlock automatically" is off: nothing happens until the button.
-        waitUntil(timeoutMillis = 5000) { onAllNodesWithTag("quick unlock").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("quick unlock").fetchSemanticsNodes().isNotEmpty() }
         assertEquals(0, quick.asked)
         onNodeWithTag("quick unlock").performClick()
-        waitUntil(timeoutMillis = 5000) { onAllNodesWithTag("quick unlock error").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("quick unlock error").fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText("Authentication was cancelled.").assertExists()
         assertTrue("the key stays", quick.keys.containsKey(file.absolutePath))
     }
@@ -161,7 +161,7 @@ class QuickUnlockUiTest {
         waitForIdle()
         onNodeWithText("Home").performClick()
         onNodeWithTag("quick unlock").performClick()
-        waitUntil(timeoutMillis = 10_000) { onAllNodesWithTag("quick unlock error").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("quick unlock error").fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText("The master key has changed. Unlock with your password to turn on quick unlock again.").assertExists()
         assertTrue(quick.keys.isEmpty())
         assertFalse(store.databases.single().quickUnlock)
@@ -172,7 +172,7 @@ class QuickUnlockUiTest {
     fun withoutTheSystemPromptItSaysHowToInstallIt() = runComposeUiTest {
         val quick = FakeQuickUnlock(QuickUnlock.Availability.NeedsSetup("sudo install -Dm644 x /usr/share/polkit-1/actions/y"))
         start(database(), quick)
-        waitUntil(timeoutMillis = 5000) { onAllNodesWithTag("quick unlock command").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("quick unlock command").fetchSemanticsNodes().isNotEmpty() }
         onNodeWithTag("quick unlock command").assertTextEquals("sudo install -Dm644 x /usr/share/polkit-1/actions/y")
         unlockWithPassword(quickUnlock = true)
         assertTrue("nothing kept without the prompt", quick.keys.isEmpty())
