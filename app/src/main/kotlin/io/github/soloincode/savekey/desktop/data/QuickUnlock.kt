@@ -30,41 +30,14 @@ interface QuickUnlock {
     /** Keeps [rawKey] for the database at [path]; false if the keyring refused. */
     fun store(path: String, rawKey: ByteArray): Boolean
 
-    /** Asks for the system's authentication. */
-    fun authenticate(): Result
+    /** Asks for the system's authentication. [reason] is shown in the system's prompt where it has room for one. */
+    fun authenticate(reason: String = ""): Result
 
     /** The key kept for [path], or null (none, or the keyring is unavailable). Call only after [authenticate]. */
     fun load(path: String): ByteArray?
 
     fun delete(path: String)
 
-    companion object {
-        /** This computer's quick unlock: the keyring and polkit on Linux; none elsewhere yet. */
-        fun forThisComputer(): QuickUnlock =
-            if (System.getProperty("os.name").lowercase().startsWith("linux")) LinuxQuickUnlock() else None
-    }
-
-    /** No quick unlock. */
-    object None : QuickUnlock {
-        override fun availability() = Availability.Unsupported
-        override fun store(path: String, rawKey: ByteArray) = false
-        override fun authenticate() = Result.FAILED
-        override fun load(path: String): ByteArray? = null
-        override fun delete(path: String) {}
-    }
-}
-
-/**
- * Linux: the key in the Secret Service keyring (GNOME Keyring, KWallet), through `secret-tool`;
- * the system's authentication through polkit (`pkcheck`), with SaveKey's action
- * io.github.soloincode.SaveKey.unlock (auth_self: the person's own password, or fingerprint
- * where the system offers it, every time). No third-party code: both tools come with the desktop.
- */
-class LinuxQuickUnlock(
-    private val commands: Commands = Commands.System,
-    /** The policy file shipped in the app folder, for the setup command. */
-    private val policyFile: File? = defaultPolicyFile(),
-) : QuickUnlock {
     /** Runs a command: its exit code and standard output, or null if it isn't installed. */
     fun interface Commands {
         fun run(command: List<String>, input: ByteArray?, interactive: Boolean): Pair<Int, ByteArray>?
@@ -88,6 +61,43 @@ class LinuxQuickUnlock(
         }
     }
 
+    companion object {
+        /**
+         * This computer's quick unlock: the keyring and polkit on Linux, Windows Hello on Windows,
+         * Touch ID (or the Mac's password) on macOS.
+         */
+        fun forThisComputer(): QuickUnlock {
+            val os = java.lang.System.getProperty("os.name").lowercase()
+            return when {
+                os.startsWith("linux") -> LinuxQuickUnlock()
+                os.startsWith("windows") -> WindowsQuickUnlock()
+                os.startsWith("mac") -> MacQuickUnlock()
+                else -> None
+            }
+        }
+    }
+
+    /** No quick unlock. */
+    object None : QuickUnlock {
+        override fun availability() = Availability.Unsupported
+        override fun store(path: String, rawKey: ByteArray) = false
+        override fun authenticate(reason: String) = Result.FAILED
+        override fun load(path: String): ByteArray? = null
+        override fun delete(path: String) {}
+    }
+}
+
+/**
+ * Linux: the key in the Secret Service keyring (GNOME Keyring, KWallet), through `secret-tool`;
+ * the system's authentication through polkit (`pkcheck`), with SaveKey's action
+ * io.github.soloincode.SaveKey.unlock (auth_self: the person's own password, or fingerprint
+ * where the system offers it, every time). No third-party code: both tools come with the desktop.
+ */
+class LinuxQuickUnlock(
+    private val commands: QuickUnlock.Commands = QuickUnlock.Commands.System,
+    /** The policy file shipped in the app folder, for the setup command. */
+    private val policyFile: File? = defaultPolicyFile(),
+) : QuickUnlock {
     override fun availability(): QuickUnlock.Availability {
         // secret-tool --help exits 2 but proves it is there; without it there is no keyring to use.
         commands.run(listOf("secret-tool", "--help"), null, false) ?: return QuickUnlock.Availability.Unsupported
@@ -105,7 +115,8 @@ class LinuxQuickUnlock(
         return result?.first == 0
     }
 
-    override fun authenticate(): QuickUnlock.Result {
+    override fun authenticate(reason: String): QuickUnlock.Result {
+        // polkit shows the policy's own message, translated in the policy file.
         val pid = ProcessHandle.current().pid().toString()
         val (code, _) = commands.run(listOf("pkcheck", "--action-id", ACTION, "--process", pid, "--allow-user-interaction"), null, true)
             ?: return QuickUnlock.Result.FAILED

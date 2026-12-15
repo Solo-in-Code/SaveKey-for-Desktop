@@ -48,6 +48,7 @@ import io.github.soloincode.savekey.desktop.data.UnlockError
 import io.github.soloincode.savekey.desktop.data.UnlockFailure
 import io.github.soloincode.savekey.desktop.data.Unlocker
 import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_reason
 import io.github.soloincode.savekey.desktop.resources.back
 import io.github.soloincode.savekey.desktop.resources.choose
 import io.github.soloincode.savekey.desktop.resources.file_unreachable
@@ -71,6 +72,10 @@ import io.github.soloincode.savekey.desktop.resources.quick_unlock_master_key_ch
 import io.github.soloincode.savekey.desktop.resources.quick_unlock_missing
 import io.github.soloincode.savekey.desktop.resources.quick_unlock_setup
 import io.github.soloincode.savekey.desktop.resources.quick_unlock_footer
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_footer_mac
+import io.github.soloincode.savekey.desktop.resources.quick_unlock_footer_windows
+import io.github.soloincode.savekey.desktop.data.MacQuickUnlock
+import io.github.soloincode.savekey.desktop.data.WindowsQuickUnlock
 import io.github.soloincode.savekey.desktop.resources.quick_unlock
 import org.jetbrains.compose.resources.StringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -80,6 +85,7 @@ import androidx.compose.runtime.produceState
 import io.github.soloincode.savekey.core.CompositeKey
 import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.resources.open_read_only
+import org.jetbrains.compose.resources.getString
 import org.jetbrains.compose.resources.stringResource
 import java.io.File
 
@@ -136,7 +142,8 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
         error = null
         quickError = null
         scope.launch {
-            val answer = withContext(Dispatchers.IO) { state.quickUnlock.authenticate() }
+            val reason = getString(Res.string.quick_unlock_reason)
+            val answer = withContext(Dispatchers.IO) { state.quickUnlock.authenticate(reason) }
             if (answer != QuickUnlock.Result.OK) {
                 busy = false
                 quickError = if (answer == QuickUnlock.Result.CANCELLED) Res.string.authentication_cancelled else Res.string.quick_unlock_not_confirmed
@@ -245,7 +252,11 @@ fun UnlockScreen(state: AppState, ref: DatabaseRef, choose: (String) -> File? = 
                                 modifier = Modifier.padding(top = 4.dp).testTag("quick unlock command"))
                         }
                     } else {
-                        Text(stringResource(Res.string.quick_unlock_footer), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                        Text(stringResource(when (state.quickUnlock) {
+                            is WindowsQuickUnlock -> Res.string.quick_unlock_footer_windows
+                            is MacQuickUnlock -> Res.string.quick_unlock_footer_mac
+                            else -> Res.string.quick_unlock_footer
+                        }), color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
                     }
                 }
                 else -> {}

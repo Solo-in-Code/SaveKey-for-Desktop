@@ -75,7 +75,7 @@ class QuickUnlockUiTest {
         var asked = 0
         override fun availability() = availability
         override fun store(path: String, rawKey: ByteArray): Boolean { keys[path] = rawKey.copyOf(); return true }
-        override fun authenticate(): QuickUnlock.Result { asked++; return answer }
+        override fun authenticate(reason: String): QuickUnlock.Result { asked++; return answer }
         override fun load(path: String) = keys[path]?.copyOf()
         override fun delete(path: String) { keys.remove(path) }
     }

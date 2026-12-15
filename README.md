@@ -29,11 +29,17 @@ and OpenGL libraries that every desktop has; if one is missing, `install.sh` pri
 your distribution. Every build is installed and run in clean Arch, Debian, Ubuntu, Fedora and
 openSUSE systems before it counts.
 
-Quick unlock (optional) keeps a database's master key in your keyring (GNOME Keyring or KWallet,
-through `secret-tool`) and asks for your system password, or fingerprint, before using it, through
-polkit. polkit reads SaveKey's small policy file only from `/usr/share/polkit-1/actions`, so
-`install.sh` prints the one `sudo` command that copies it there (and installs it itself when run as
-root).
+Quick unlock (optional) keeps a database's master key (never the password) with the system, and
+asks the system who you are before using it:
+
+- **Linux:** in your keyring (GNOME Keyring or KWallet, through `secret-tool`), asking for your
+  system password, or fingerprint, through polkit. polkit reads SaveKey's small policy file only
+  from `/usr/share/polkit-1/actions`, so `install.sh` prints the one `sudo` command that copies it
+  there (and installs it itself when run as root).
+- **Windows:** encrypted for your Windows account (DPAPI), asking for Windows Hello (face,
+  fingerprint or PIN), through the Windows PowerShell every Windows 10 and 11 has.
+- **macOS:** in your login keychain (`security`), asking for Touch ID or your Mac's password
+  (LocalAuthentication, through `osascript`).
 
 ## Browser integration
 

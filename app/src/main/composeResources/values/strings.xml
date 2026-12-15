@@ -412,4 +412,7 @@
     <string name="connect">Connect</string>
     <string name="browser_connections">Browser connections</string>
     <string name="browser_connections_footer">Browsers that can fill passwords from this database. A removed browser has to ask again.</string>
+    <string name="quick_unlock_reason">Unlock a SaveKey database</string>
+    <string name="quick_unlock_footer_windows">SaveKey keeps this database’s master key encrypted for your Windows account and asks for Windows Hello (face, fingerprint or PIN) each time before using it. Your password is never stored. While you are signed in, other programs you run can decrypt it.</string>
+    <string name="quick_unlock_footer_mac">SaveKey keeps this database’s master key in your login keychain and asks for Touch ID, or your Mac’s password, each time before using it. Your password is never stored. While you are logged in, other programs you run can read it from the keychain.</string>
 </resources>

@@ -122,3 +122,11 @@ N("browser_connections", "Nettlesertilkoblinger", "Nettlesartilkoplingar")
 N("browser_connections_footer",
   "Nettlesere som kan fylle ut passord fra denne databasen. En fjernet nettleser må spørre på nytt.",
   "Nettlesarar som kan fylle ut passord frå denne databasen. Ein fjerna nettlesar må spørje på nytt.")
+
+N("quick_unlock_reason", "Låse opp en SaveKey-database", "Låse opp ein SaveKey-database")
+N("quick_unlock_footer_windows",
+  "SaveKey oppbevarer hovednøkkelen til denne databasen kryptert for Windows-kontoen din og ber om Windows Hello (ansikt, fingeravtrykk eller PIN) hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, dekryptere den.",
+  "SaveKey tek vare på hovudnøkkelen til denne databasen kryptert for Windows-kontoen din og ber om Windows Hello (andlet, fingeravtrykk eller PIN) kvar gong før han blir brukt. Passordet ditt blir aldri lagra. Medan du er pålogga, kan andre program du køyrer, dekryptere han.")
+N("quick_unlock_footer_mac",
+  "SaveKey oppbevarer hovednøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, lese den fra nøkkelringen.",
+  "SaveKey tek vare på hovudnøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, kvar gong før han blir brukt. Passordet ditt blir aldri lagra. Medan du er pålogga, kan andre program du køyrer, lese han frå nøkkelringen.")

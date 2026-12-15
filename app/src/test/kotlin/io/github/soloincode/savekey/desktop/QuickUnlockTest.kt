@@ -20,7 +20,7 @@ class QuickUnlockTest {
     @get:Rule val tmp = TemporaryFolder()
 
     /** Pretend system: answers commands from [answers] (by their first two words), records them. */
-    private class FakeCommands(val answers: Map<String, Pair<Int, ByteArray>?>) : LinuxQuickUnlock.Commands {
+    private class FakeCommands(val answers: Map<String, Pair<Int, ByteArray>?>) : QuickUnlock.Commands {
         val ran = mutableListOf<Pair<List<String>, String?>>()
         override fun run(command: List<String>, input: ByteArray?, interactive: Boolean): Pair<Int, ByteArray>? {
             ran += command to input?.toString(Charsets.US_ASCII)
