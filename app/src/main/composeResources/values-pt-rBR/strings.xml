@@ -365,4 +365,20 @@
     <string name="export_csv_footer">Para Senhas da Apple, Chrome, Edge, Firefox e a maioria dos outros: só logins (título, endereço web, nome de usuário, senha, notas, código de uso único).</string>
     <string name="exported">%1$d entradas exportadas para “%2$s”.</string>
     <string name="export_failed">Não foi possível gravar o arquivo.</string>
+    <string name="browser_integration">Integração com navegadores</string>
+    <string name="fill_in_browsers">Preencher senhas nos navegadores</string>
+    <string name="browser_set_up_in">Configurado em</string>
+    <string name="no_browser_found">Nenhum navegador encontrado</string>
+    <string name="get_browser_extension">Obter a extensão KeePassXC-Browser</string>
+    <string name="browser_integration_footer">Preenche senhas no Firefox, Chrome, Edge, Brave e outros navegadores com a extensão KeePassXC-Browser enquanto o SaveKey está aberto. Cada navegador pede aqui uma vez antes de poder usar um banco de dados.</string>
+    <string name="browser_not_packaged">A integração com navegadores só funciona no SaveKey instalado.</string>
+    <string name="browser_other_instance">Outra janela do SaveKey já está conectada aos navegadores.</string>
+    <string name="browser_keepassxc_kept_aside">A conexão com navegadores do próprio KeePassXC fica pausada enquanto isto está ativado, e volta quando você desativar.</string>
+    <string name="connect_browser_title">Conectar um navegador?</string>
+    <string name="connect_browser_message">Um navegador pede para preencher senhas de “%1$s”. Dê um nome a esta conexão para permitir.</string>
+    <string name="connection_name">Nome da conexão</string>
+    <string name="connection_name_taken">Outro navegador já usa este nome.</string>
+    <string name="connect">Conectar</string>
+    <string name="browser_connections">Conexões de navegadores</string>
+    <string name="browser_connections_footer">Navegadores que podem preencher senhas deste banco de dados. Um navegador removido precisa pedir de novo.</string>
 </resources>

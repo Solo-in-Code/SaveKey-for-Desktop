@@ -365,4 +365,20 @@
     <string name="export_csv_footer">Für Apple Passwörter, Chrome, Edge, Firefox und die meisten anderen: nur Anmeldedaten (Titel, Webadresse, Benutzername, Passwort, Notizen, Einmalcode).</string>
     <string name="exported">%1$d Einträge nach „%2$s“ exportiert.</string>
     <string name="export_failed">Die Datei konnte nicht geschrieben werden.</string>
+    <string name="browser_integration">Browser-Integration</string>
+    <string name="fill_in_browsers">Passwörter in Browsern ausfüllen</string>
+    <string name="browser_set_up_in">Eingerichtet in</string>
+    <string name="no_browser_found">Kein Browser gefunden</string>
+    <string name="get_browser_extension">Erweiterung KeePassXC-Browser holen</string>
+    <string name="browser_integration_footer">Füllt Passwörter in Firefox, Chrome, Edge, Brave und anderen Browsern mit der Erweiterung KeePassXC-Browser aus, solange SaveKey geöffnet ist. Jeder Browser fragt hier einmal, bevor er eine Datenbank verwenden kann.</string>
+    <string name="browser_not_packaged">Die Browser-Integration funktioniert nur im installierten SaveKey.</string>
+    <string name="browser_other_instance">Ein anderes SaveKey-Fenster ist bereits mit den Browsern verbunden.</string>
+    <string name="browser_keepassxc_kept_aside">Die eigene Browser-Verbindung von KeePassXC ruht, solange dies eingeschaltet ist, und kehrt zurück, wenn du es ausschaltest.</string>
+    <string name="connect_browser_title">Browser verbinden?</string>
+    <string name="connect_browser_message">Ein Browser möchte Passwörter aus „%1$s“ ausfüllen. Gib dieser Verbindung einen Namen, um es zu erlauben.</string>
+    <string name="connection_name">Name der Verbindung</string>
+    <string name="connection_name_taken">Ein anderer Browser verwendet diesen Namen bereits.</string>
+    <string name="connect">Verbinden</string>
+    <string name="browser_connections">Browser-Verbindungen</string>
+    <string name="browser_connections_footer">Browser, die Passwörter aus dieser Datenbank ausfüllen können. Ein entfernter Browser muss erneut fragen.</string>
 </resources>

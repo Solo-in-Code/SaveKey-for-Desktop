@@ -218,3 +218,60 @@ D("exported", "%1$d Einträge nach „%2$s“ exportiert.", "%1$d entradas expor
   "%1$d voci esportate in «%2$s».", "%1$d entradas exportadas para “%2$s”.", "%1$d entradas exportadas para «%2$s».")
 D("export_failed", "Die Datei konnte nicht geschrieben werden.", "No se pudo escribir el archivo.", "Le fichier n'a pas pu être écrit.",
   "Impossibile scrivere il file.", "Não foi possível gravar o arquivo.", "Não foi possível escrever o ficheiro.")
+
+# Browser integration (KeePassXC-Browser).
+D("browser_integration", "Browser-Integration", "Integración con navegadores", "Intégration aux navigateurs",
+  "Integrazione con i browser", "Integração com navegadores", "Integração com navegadores")
+D("fill_in_browsers", "Passwörter in Browsern ausfüllen", "Rellenar contraseñas en navegadores", "Remplir les mots de passe dans les navigateurs",
+  "Compila le password nei browser", "Preencher senhas nos navegadores", "Preencher palavras-passe nos navegadores")
+D("browser_set_up_in", "Eingerichtet in", "Configurado en", "Configuré dans", "Configurato in", "Configurado em", "Configurado em")
+D("no_browser_found", "Kein Browser gefunden", "No se encontró ningún navegador", "Aucun navigateur trouvé",
+  "Nessun browser trovato", "Nenhum navegador encontrado", "Nenhum navegador encontrado")
+D("get_browser_extension", "Erweiterung KeePassXC-Browser holen", "Obtener la extensión KeePassXC-Browser", "Obtenir l'extension KeePassXC-Browser",
+  "Scarica l'estensione KeePassXC-Browser", "Obter a extensão KeePassXC-Browser", "Obter a extensão KeePassXC-Browser")
+D("browser_integration_footer",
+  "Füllt Passwörter in Firefox, Chrome, Edge, Brave und anderen Browsern mit der Erweiterung KeePassXC-Browser aus, solange SaveKey geöffnet ist. Jeder Browser fragt hier einmal, bevor er eine Datenbank verwenden kann.",
+  "Rellena contraseñas en Firefox, Chrome, Edge, Brave y otros navegadores con la extensión KeePassXC-Browser mientras SaveKey está abierto. Cada navegador lo pide aquí una vez antes de poder usar una base de datos.",
+  "Remplit les mots de passe dans Firefox, Chrome, Edge, Brave et d'autres navigateurs avec l'extension KeePassXC-Browser tant que SaveKey est ouvert. Chaque navigateur le demande ici une fois avant de pouvoir utiliser une base de données.",
+  "Compila le password in Firefox, Chrome, Edge, Brave e altri browser con l'estensione KeePassXC-Browser mentre SaveKey è aperto. Ogni browser lo chiede qui una volta prima di poter usare un database.",
+  "Preenche senhas no Firefox, Chrome, Edge, Brave e outros navegadores com a extensão KeePassXC-Browser enquanto o SaveKey está aberto. Cada navegador pede aqui uma vez antes de poder usar um banco de dados.",
+  "Preenche palavras-passe no Firefox, Chrome, Edge, Brave e outros navegadores com a extensão KeePassXC-Browser enquanto o SaveKey está aberto. Cada navegador pede aqui uma vez antes de poder usar uma base de dados.")
+D("browser_not_packaged", "Die Browser-Integration funktioniert nur im installierten SaveKey.",
+  "La integración con navegadores solo funciona en SaveKey instalado.", "L'intégration aux navigateurs ne fonctionne que dans SaveKey installé.",
+  "L'integrazione con i browser funziona solo in SaveKey installato.", "A integração com navegadores só funciona no SaveKey instalado.",
+  "A integração com navegadores só funciona no SaveKey instalado.")
+D("browser_other_instance", "Ein anderes SaveKey-Fenster ist bereits mit den Browsern verbunden.",
+  "Otra ventana de SaveKey ya está conectada a los navegadores.", "Une autre fenêtre SaveKey est déjà connectée aux navigateurs.",
+  "Un'altra finestra di SaveKey è già collegata ai browser.", "Outra janela do SaveKey já está conectada aos navegadores.",
+  "Outra janela do SaveKey já está ligada aos navegadores.")
+D("browser_keepassxc_kept_aside",
+  "Die eigene Browser-Verbindung von KeePassXC ruht, solange dies eingeschaltet ist, und kehrt zurück, wenn du es ausschaltest.",
+  "La conexión con navegadores propia de KeePassXC queda en pausa mientras esto está activado, y vuelve cuando lo desactivas.",
+  "La connexion aux navigateurs propre à KeePassXC est en pause tant que ceci est activé, et revient quand vous le désactivez.",
+  "La connessione ai browser di KeePassXC resta in pausa finché questa opzione è attiva, e torna quando la disattivi.",
+  "A conexão com navegadores do próprio KeePassXC fica pausada enquanto isto está ativado, e volta quando você desativar.",
+  "A ligação aos navegadores do próprio KeePassXC fica em pausa enquanto isto está ativado, e volta quando o desativar.")
+D("connect_browser_title", "Browser verbinden?", "¿Conectar un navegador?", "Connecter un navigateur ?",
+  "Collegare un browser?", "Conectar um navegador?", "Ligar um navegador?")
+D("connect_browser_message",
+  "Ein Browser möchte Passwörter aus „%1$s“ ausfüllen. Gib dieser Verbindung einen Namen, um es zu erlauben.",
+  "Un navegador quiere rellenar contraseñas de «%1$s». Pon un nombre a esta conexión para permitirlo.",
+  "Un navigateur demande à remplir des mots de passe depuis « %1$s ». Nommez cette connexion pour l'autoriser.",
+  "Un browser chiede di compilare le password da «%1$s». Dai un nome a questa connessione per consentirlo.",
+  "Um navegador pede para preencher senhas de “%1$s”. Dê um nome a esta conexão para permitir.",
+  "Um navegador pede para preencher palavras-passe de «%1$s». Dê um nome a esta ligação para o permitir.")
+D("connection_name", "Name der Verbindung", "Nombre de la conexión", "Nom de la connexion", "Nome della connessione",
+  "Nome da conexão", "Nome da ligação")
+D("connection_name_taken", "Ein anderer Browser verwendet diesen Namen bereits.", "Otro navegador ya usa este nombre.",
+  "Un autre navigateur utilise déjà ce nom.", "Un altro browser usa già questo nome.", "Outro navegador já usa este nome.",
+  "Outro navegador já usa este nome.")
+D("connect", "Verbinden", "Conectar", "Connecter", "Collega", "Conectar", "Ligar")
+D("browser_connections", "Browser-Verbindungen", "Conexiones de navegadores", "Connexions de navigateurs", "Connessioni dei browser",
+  "Conexões de navegadores", "Ligações de navegadores")
+D("browser_connections_footer",
+  "Browser, die Passwörter aus dieser Datenbank ausfüllen können. Ein entfernter Browser muss erneut fragen.",
+  "Navegadores que pueden rellenar contraseñas de esta base de datos. Un navegador eliminado tiene que volver a pedirlo.",
+  "Navigateurs qui peuvent remplir des mots de passe depuis cette base de données. Un navigateur retiré devra redemander.",
+  "Browser che possono compilare le password da questo database. Un browser rimosso deve chiederlo di nuovo.",
+  "Navegadores que podem preencher senhas deste banco de dados. Um navegador removido precisa pedir de novo.",
+  "Navegadores que podem preencher palavras-passe desta base de dados. Um navegador removido tem de pedir de novo.")

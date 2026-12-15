@@ -96,3 +96,29 @@ N("export_csv_footer",
   "For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat, eingongskode).")
 N("exported", "%1$d oppføringer eksportert til «%2$s».", "%1$d oppføringar eksporterte til «%2$s».")
 N("export_failed", "Filen kunne ikke skrives.", "Fila kunne ikkje skrivast.")
+
+# Browser integration (KeePassXC-Browser).
+N("browser_integration", "Nettleserintegrasjon", "Nettlesarintegrasjon")
+N("fill_in_browsers", "Fyll ut passord i nettlesere", "Fyll ut passord i nettlesarar")
+N("browser_set_up_in", "Satt opp i", "Sett opp i")
+N("no_browser_found", "Fant ingen nettleser", "Fann ingen nettlesar")
+N("get_browser_extension", "Hent utvidelsen KeePassXC-Browser", "Hent utvidinga KeePassXC-Browser")
+N("browser_integration_footer",
+  "Fyller ut passord i Firefox, Chrome, Edge, Brave og andre nettlesere med utvidelsen KeePassXC-Browser mens SaveKey er åpen. Hver nettleser spør her én gang før den kan bruke en database.",
+  "Fyller ut passord i Firefox, Chrome, Edge, Brave og andre nettlesarar med utvidinga KeePassXC-Browser medan SaveKey er open. Kvar nettlesar spør her éin gong før han kan bruke ein database.")
+N("browser_not_packaged", "Nettleserintegrasjon virker bare i installert SaveKey.", "Nettlesarintegrasjon verkar berre i installert SaveKey.")
+N("browser_other_instance", "Et annet SaveKey-vindu er allerede koblet til nettleserne.", "Eit anna SaveKey-vindauge er alt kopla til nettlesarane.")
+N("browser_keepassxc_kept_aside",
+  "KeePassXCs egen nettlesertilkobling er satt på pause mens dette er på, og kommer tilbake når du slår det av.",
+  "KeePassXC si eiga nettlesartilkopling er sett på pause medan dette er på, og kjem tilbake når du slår det av.")
+N("connect_browser_title", "Koble til en nettleser?", "Kople til ein nettlesar?")
+N("connect_browser_message",
+  "En nettleser ber om å fylle ut passord fra «%1$s». Gi denne tilkoblingen et navn for å tillate det.",
+  "Ein nettlesar ber om å fylle ut passord frå «%1$s». Gi denne tilkoplinga eit namn for å tillate det.")
+N("connection_name", "Navn på tilkoblingen", "Namn på tilkoplinga")
+N("connection_name_taken", "En annen nettleser bruker allerede dette navnet.", "Ein annan nettlesar brukar alt dette namnet.")
+N("connect", "Koble til", "Kople til")
+N("browser_connections", "Nettlesertilkoblinger", "Nettlesartilkoplingar")
+N("browser_connections_footer",
+  "Nettlesere som kan fylle ut passord fra denne databasen. En fjernet nettleser må spørre på nytt.",
+  "Nettlesarar som kan fylle ut passord frå denne databasen. Ein fjerna nettlesar må spørje på nytt.")

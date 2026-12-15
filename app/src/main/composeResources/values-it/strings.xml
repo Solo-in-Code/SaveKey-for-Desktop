@@ -365,4 +365,20 @@
     <string name="export_csv_footer">Per Password di Apple, Chrome, Edge, Firefox e la maggior parte degli altri: solo accessi (titolo, indirizzo web, nome utente, password, note, codice monouso).</string>
     <string name="exported">%1$d voci esportate in «%2$s».</string>
     <string name="export_failed">Impossibile scrivere il file.</string>
+    <string name="browser_integration">Integrazione con i browser</string>
+    <string name="fill_in_browsers">Compila le password nei browser</string>
+    <string name="browser_set_up_in">Configurato in</string>
+    <string name="no_browser_found">Nessun browser trovato</string>
+    <string name="get_browser_extension">Scarica l'estensione KeePassXC-Browser</string>
+    <string name="browser_integration_footer">Compila le password in Firefox, Chrome, Edge, Brave e altri browser con l'estensione KeePassXC-Browser mentre SaveKey è aperto. Ogni browser lo chiede qui una volta prima di poter usare un database.</string>
+    <string name="browser_not_packaged">L'integrazione con i browser funziona solo in SaveKey installato.</string>
+    <string name="browser_other_instance">Un'altra finestra di SaveKey è già collegata ai browser.</string>
+    <string name="browser_keepassxc_kept_aside">La connessione ai browser di KeePassXC resta in pausa finché questa opzione è attiva, e torna quando la disattivi.</string>
+    <string name="connect_browser_title">Collegare un browser?</string>
+    <string name="connect_browser_message">Un browser chiede di compilare le password da «%1$s». Dai un nome a questa connessione per consentirlo.</string>
+    <string name="connection_name">Nome della connessione</string>
+    <string name="connection_name_taken">Un altro browser usa già questo nome.</string>
+    <string name="connect">Collega</string>
+    <string name="browser_connections">Connessioni dei browser</string>
+    <string name="browser_connections_footer">Browser che possono compilare le password da questo database. Un browser rimosso deve chiederlo di nuovo.</string>
 </resources>

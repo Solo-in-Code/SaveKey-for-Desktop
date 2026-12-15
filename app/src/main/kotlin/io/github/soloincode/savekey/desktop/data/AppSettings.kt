@@ -74,6 +74,10 @@ class AppSettings(private val dir: File = AppDirs.config) {
     var showWebsiteIcons by mutableStateOf(false)
         private set
 
+    /** Browser integration with the KeePassXC-Browser extension; off by default. */
+    var browserIntegration by mutableStateOf(false)
+        private set
+
     /** The chosen language, or null to follow the computer's. */
     var language by mutableStateOf<String?>(null)
         private set
@@ -93,6 +97,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
     fun changeShowWebsiteIcons(v: Boolean) { showWebsiteIcons = v; persist() }
     fun changeAutoPromptQuickUnlock(v: Boolean) { autoPromptQuickUnlock = v; persist() }
     fun changeColours(v: Colours) { colours = v; persist() }
+    fun changeBrowserIntegration(v: Boolean) { browserIntegration = v; persist() }
     fun changeLanguage(v: String?) { language = v?.takeIf { it in languages }; persist() }
 
     /** Entries in the chosen order; untitled entries last when sorting by title, as on iPhone. */
@@ -124,6 +129,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         showWebsiteIcons = bool("showWebsiteIcons", false)
         autoPromptQuickUnlock = bool("autoPromptQuickUnlock", true)
         colours = Colours.entries.firstOrNull { it.name == p.getProperty("colours") } ?: Colours.BLUE
+        browserIntegration = bool("browserIntegration", false)
         language = p.getProperty("language")?.takeIf { it in languages }
     }
 
@@ -140,6 +146,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         p.setProperty("showWebsiteIcons", showWebsiteIcons.toString())
         p.setProperty("autoPromptQuickUnlock", autoPromptQuickUnlock.toString())
         p.setProperty("colours", colours.name)
+        p.setProperty("browserIntegration", browserIntegration.toString())
         language?.let { p.setProperty("language", it) }
         try {
             dir.mkdirs()

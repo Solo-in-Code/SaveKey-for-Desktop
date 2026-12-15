@@ -365,4 +365,20 @@
     <string name="export_csv_footer">Para Palavras-passe da Apple, Chrome, Edge, Firefox e a maioria dos outros: só credenciais (título, endereço web, nome de utilizador, palavra-passe, notas, código de utilização única).</string>
     <string name="exported">%1$d entradas exportadas para «%2$s».</string>
     <string name="export_failed">Não foi possível escrever o ficheiro.</string>
+    <string name="browser_integration">Integração com navegadores</string>
+    <string name="fill_in_browsers">Preencher palavras-passe nos navegadores</string>
+    <string name="browser_set_up_in">Configurado em</string>
+    <string name="no_browser_found">Nenhum navegador encontrado</string>
+    <string name="get_browser_extension">Obter a extensão KeePassXC-Browser</string>
+    <string name="browser_integration_footer">Preenche palavras-passe no Firefox, Chrome, Edge, Brave e outros navegadores com a extensão KeePassXC-Browser enquanto o SaveKey está aberto. Cada navegador pede aqui uma vez antes de poder usar uma base de dados.</string>
+    <string name="browser_not_packaged">A integração com navegadores só funciona no SaveKey instalado.</string>
+    <string name="browser_other_instance">Outra janela do SaveKey já está ligada aos navegadores.</string>
+    <string name="browser_keepassxc_kept_aside">A ligação aos navegadores do próprio KeePassXC fica em pausa enquanto isto está ativado, e volta quando o desativar.</string>
+    <string name="connect_browser_title">Ligar um navegador?</string>
+    <string name="connect_browser_message">Um navegador pede para preencher palavras-passe de «%1$s». Dê um nome a esta ligação para o permitir.</string>
+    <string name="connection_name">Nome da ligação</string>
+    <string name="connection_name_taken">Outro navegador já usa este nome.</string>
+    <string name="connect">Ligar</string>
+    <string name="browser_connections">Ligações de navegadores</string>
+    <string name="browser_connections_footer">Navegadores que podem preencher palavras-passe desta base de dados. Um navegador removido tem de pedir de novo.</string>
 </resources>

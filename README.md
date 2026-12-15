@@ -35,6 +35,23 @@ polkit. polkit reads SaveKey's small policy file only from `/usr/share/polkit-1/
 `install.sh` prints the one `sudo` command that copies it there (and installs it itself when run as
 root).
 
+## Browser integration
+
+Off by default (Settings › Browser integration). Turned on, SaveKey fills passwords in Firefox,
+Chrome, Chromium, Brave, Edge and Vivaldi through the
+[KeePassXC-Browser](https://keepassxc.org/download/#browser) extension, while SaveKey is open. The
+extension only knows how to reach KeePassXC, so SaveKey speaks KeePassXC's protocol with its own
+code (NaCl boxes: X25519 from Java, XSalsa20 and Poly1305 written here), and registers itself
+under KeePassXC's name in each browser on the computer. If KeePassXC was registered there, its
+registration is kept aside and put back when you turn browser integration off; the two can't
+serve the browsers at the same time.
+
+Each browser asks once, in SaveKey, before it can use a database. The permission is kept in the
+database the way KeePassXC keeps it, so a database connected with KeePassXC works here too, and
+Database settings › Browser connections lists the browsers and removes them. Nothing goes over the
+network: the browser starts SaveKey's relay (`SaveKey --browser-proxy`), which talks to the open
+app through a socket only your user can open.
+
 ## Build it yourself
 
 You need JDK 21 to run Gradle. The package bundles the JDK named in
