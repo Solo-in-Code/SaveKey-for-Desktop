@@ -25,8 +25,25 @@ remove_files() {
           "$P/share/icons/hicolor/scalable/apps/$ID_APP.svg"
 }
 
+# Browser integration: SaveKey's manifests go, and KeePassXC's, if SaveKey kept them aside, come back.
+remove_browsers() {
+    cfg="${XDG_CONFIG_HOME:-$HOME/.config}"
+    kept="$cfg/savekey/browser/kept-aside"
+    for pair in "firefox:$HOME/.mozilla/native-messaging-hosts" "librewolf:$HOME/.librewolf/native-messaging-hosts" \
+        "google-chrome:$cfg/google-chrome/NativeMessagingHosts" "chromium:$cfg/chromium/NativeMessagingHosts" \
+        "brave:$cfg/BraveSoftware/Brave-Browser/NativeMessagingHosts" "microsoft-edge:$cfg/microsoft-edge/NativeMessagingHosts" \
+        "vivaldi:$cfg/vivaldi/NativeMessagingHosts"; do
+        f="${pair#*:}/org.keepassxc.keepassxc_browser.json"
+        if [ -f "$f" ] && grep -q "SaveKey: fills passwords" "$f"; then
+            if [ -f "$kept/${pair%%:*}.json" ]; then mv "$kept/${pair%%:*}.json" "$f"; else rm -f "$f"; fi
+        fi
+    done
+    rm -rf "$cfg/savekey/browser"
+}
+
 if [ "${1:-}" = "--remove" ]; then
     remove_files
+    remove_browsers
     echo "SaveKey removed from $P. Your databases and settings are kept."
     if [ -f "$POLICY" ]; then
         if [ -w "$(dirname "$POLICY")" ]; then rm -f "$POLICY"

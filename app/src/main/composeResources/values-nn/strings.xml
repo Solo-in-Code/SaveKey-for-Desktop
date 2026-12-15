@@ -365,4 +365,20 @@
     <string name="export_csv_footer">For Apple Passord, Chrome, Edge, Firefox og dei fleste andre: berre innloggingar (tittel, nettadresse, brukarnamn, passord, notat, eingongskode).</string>
     <string name="exported">%1$d oppføringar eksporterte til «%2$s».</string>
     <string name="export_failed">Fila kunne ikkje skrivast.</string>
+    <string name="browser_integration">Nettlesarintegrasjon</string>
+    <string name="fill_in_browsers">Fyll ut passord i nettlesarar</string>
+    <string name="browser_set_up_in">Sett opp i</string>
+    <string name="no_browser_found">Fann ingen nettlesar</string>
+    <string name="get_browser_extension">Hent utvidinga KeePassXC-Browser</string>
+    <string name="browser_integration_footer">Fyller ut passord i Firefox, Chrome, Edge, Brave og andre nettlesarar med utvidinga KeePassXC-Browser medan SaveKey er open. Kvar nettlesar spør her éin gong før han kan bruke ein database.</string>
+    <string name="browser_not_packaged">Nettlesarintegrasjon verkar berre i installert SaveKey.</string>
+    <string name="browser_other_instance">Eit anna SaveKey-vindauge er alt kopla til nettlesarane.</string>
+    <string name="browser_keepassxc_kept_aside">KeePassXC si eiga nettlesartilkopling er sett på pause medan dette er på, og kjem tilbake når du slår det av.</string>
+    <string name="connect_browser_title">Kople til ein nettlesar?</string>
+    <string name="connect_browser_message">Ein nettlesar ber om å fylle ut passord frå «%1$s». Gi denne tilkoplinga eit namn for å tillate det.</string>
+    <string name="connection_name">Namn på tilkoplinga</string>
+    <string name="connection_name_taken">Ein annan nettlesar brukar alt dette namnet.</string>
+    <string name="connect">Kople til</string>
+    <string name="browser_connections">Nettlesartilkoplingar</string>
+    <string name="browser_connections_footer">Nettlesarar som kan fylle ut passord frå denne databasen. Ein fjerna nettlesar må spørje på nytt.</string>
 </resources>

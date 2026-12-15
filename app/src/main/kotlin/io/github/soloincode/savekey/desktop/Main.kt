@@ -5,6 +5,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.dp
+import io.github.soloincode.savekey.desktop.browser.BrowserChannel
 import io.github.soloincode.savekey.desktop.data.AppSettings
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseSaver
@@ -26,6 +27,17 @@ fun main(args: Array<String>) {
             return
         }
         "--self-test" in args -> exitProcess(if (SelfTest.run(::println)) 0 else 1)
+        "--browser-self-test" in args -> {
+            val ok = SelfTest.browserRelay(::println)
+            println(if (ok) "ok   Browser integration: the relay, started as a browser starts it" else "FAIL Browser integration: the relay")
+            exitProcess(if (ok) 0 else 1)
+        }
+        // Started by a browser (browser integration): relays between it and the running SaveKey.
+        "--browser-proxy" in args -> {
+            val stdout = java.io.FileOutputStream(java.io.FileDescriptor.out)
+            val code = BrowserChannel.relay(args.toList(), System.`in`, stdout, onAppClosed = { exitProcess(0) })
+            exitProcess(code)
+        }
     }
 
     // Attachments left from a run that didn't end normally.
@@ -49,6 +61,11 @@ fun main(args: Array<String>) {
             state = windowState,
         ) {
             state.minimizeWindow = { windowState.isMinimized = true }
+            state.bringToFront = {
+                windowState.isMinimized = false
+                window.toFront()
+                window.requestFocus()
+            }
             App(state)
         }
     }

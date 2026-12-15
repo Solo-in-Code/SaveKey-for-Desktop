@@ -365,4 +365,20 @@
     <string name="export_csv_footer">Para Contraseñas de Apple, Chrome, Edge, Firefox y la mayoría de los demás: solo inicios de sesión (título, dirección web, nombre de usuario, contraseña, notas, código de un solo uso).</string>
     <string name="exported">%1$d entradas exportadas a «%2$s».</string>
     <string name="export_failed">No se pudo escribir el archivo.</string>
+    <string name="browser_integration">Integración con navegadores</string>
+    <string name="fill_in_browsers">Rellenar contraseñas en navegadores</string>
+    <string name="browser_set_up_in">Configurado en</string>
+    <string name="no_browser_found">No se encontró ningún navegador</string>
+    <string name="get_browser_extension">Obtener la extensión KeePassXC-Browser</string>
+    <string name="browser_integration_footer">Rellena contraseñas en Firefox, Chrome, Edge, Brave y otros navegadores con la extensión KeePassXC-Browser mientras SaveKey está abierto. Cada navegador lo pide aquí una vez antes de poder usar una base de datos.</string>
+    <string name="browser_not_packaged">La integración con navegadores solo funciona en SaveKey instalado.</string>
+    <string name="browser_other_instance">Otra ventana de SaveKey ya está conectada a los navegadores.</string>
+    <string name="browser_keepassxc_kept_aside">La conexión con navegadores propia de KeePassXC queda en pausa mientras esto está activado, y vuelve cuando lo desactivas.</string>
+    <string name="connect_browser_title">¿Conectar un navegador?</string>
+    <string name="connect_browser_message">Un navegador quiere rellenar contraseñas de «%1$s». Pon un nombre a esta conexión para permitirlo.</string>
+    <string name="connection_name">Nombre de la conexión</string>
+    <string name="connection_name_taken">Otro navegador ya usa este nombre.</string>
+    <string name="connect">Conectar</string>
+    <string name="browser_connections">Conexiones de navegadores</string>
+    <string name="browser_connections_footer">Navegadores que pueden rellenar contraseñas de esta base de datos. Un navegador eliminado tiene que volver a pedirlo.</string>
 </resources>
