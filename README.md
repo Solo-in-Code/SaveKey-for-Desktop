@@ -29,6 +29,22 @@ and OpenGL libraries that every desktop has; if one is missing, `install.sh` pri
 your distribution. Every build is installed and run in clean Arch, Debian, Ubuntu, Fedora and
 openSUSE systems before it counts.
 
+### Flatpak
+
+The same app, from the same package, as a Flatpak bundle: **`SaveKey-x86_64.flatpak`** (or
+**`SaveKey-aarch64.flatpak`**) in the same download. It uses the Freedesktop runtime from Flathub,
+which `flatpak` offers to install with it:
+
+```sh
+flatpak install --user SaveKey-x86_64.flatpak
+```
+
+The sandbox lets SaveKey reach only what its features need: the home folder (databases, key files,
+and the browsers' manifests for browser integration), the network (website icons, off by default),
+the keyring and polkit (quick unlock), X11 and Wayland (the window and auto-type). Quick unlock's
+polkit action has to be installed on the computer once, as with the package: SaveKey shows the
+`sudo` command. The bundle is reproducible too (`tools/flatpak/build.sh`); Flathub can come later.
+
 Quick unlock (optional) keeps a database's master key (never the password) with the system, and
 asks the system who you are before using it:
 

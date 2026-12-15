@@ -23,6 +23,8 @@ class BrowserHosts(
     private val dir: File,
     private val env: (String) -> String? = System::getenv,
     private val registry: Registry = Registry.Windows,
+    /** SaveKey's Flatpak ID when it runs as a Flatpak: the browsers, outside, start it with `flatpak run`. */
+    private val flatpakId: String? = null,
 ) {
     enum class Os { LINUX, MAC, WINDOWS }
 
@@ -63,7 +65,11 @@ class BrowserHosts(
 
     val browsers: List<Browser> = when (os) {
         Os.LINUX -> {
-            val config = File(env("XDG_CONFIG_HOME")?.takeIf { it.isNotBlank() } ?: File(home, ".config").path)
+            // In the Flatpak, XDG_CONFIG_HOME is SaveKey's own folder; the browsers use the computer's.
+            val config = File(
+                (if (flatpakId != null) env("HOST_XDG_CONFIG_HOME") else env("XDG_CONFIG_HOME"))?.takeIf { it.isNotBlank() }
+                    ?: File(home, ".config").path,
+            )
             fun chromium(name: String, folder: String) =
                 File(config, folder).let { Browser(name, false, listOf(it), File(it, "NativeMessagingHosts/$HOST.json"), null) }
             listOf(
@@ -116,7 +122,7 @@ class BrowserHosts(
     fun install(): List<Browser> {
         val launcher = launcher ?: return emptyList()
         dir.mkdirs()
-        val script = writeScript(launcher) ?: return emptyList()
+        val script = writeScript(launcher, viaFlatpak = flatpakId != null) ?: return emptyList()
         return browsers.filter { it.present }.filter { b ->
             try {
                 when {
@@ -175,15 +181,19 @@ class BrowserHosts(
 
     val scriptName get() = if (os == Os.WINDOWS) "savekey-browser.bat" else "savekey-browser"
 
-    /** The script the browsers start: `SaveKey --browser-proxy`, with the browser's arguments. */
-    fun writeScript(launcher: String): File? = try {
+    /**
+     * The script the browsers start: `SaveKey --browser-proxy`, with the browser's arguments; for
+     * the Flatpak, `flatpak run` starts it in its sandbox (which shares the socket's folder).
+     */
+    fun writeScript(launcher: String, viaFlatpak: Boolean = false): File? = try {
         val f = File(dir, scriptName)
         // A browser started from SaveKey (a link in it) inherits jpackage's _JPACKAGE_LAUNCHER, which
         // makes SaveKey's launcher pass its arguments to Java; the scripts clear it first.
         if (os == Os.WINDOWS) {
             f.writeText("@echo off\r\nset _JPACKAGE_LAUNCHER=\r\n\"$launcher\" --browser-proxy %*\r\n")
         } else {
-            f.writeText("#!/bin/sh\n# $MARKER\nunset _JPACKAGE_LAUNCHER\nexec '${launcher.replace("'", "'\\''")}' --browser-proxy \"\$@\"\n")
+            val run = if (viaFlatpak) "flatpak run --command=savekey $flatpakId" else "'${launcher.replace("'", "'\\''")}'"
+            f.writeText("#!/bin/sh\n# $MARKER\nunset _JPACKAGE_LAUNCHER\nexec $run --browser-proxy \"\$@\"\n")
             f.setExecutable(true, true)
         }
         f
@@ -222,7 +232,8 @@ class BrowserHosts(
             }
             // jpackage's launchers set this to their own path.
             val launcher = System.getProperty("jpackage.app-path")?.takeIf { File(it).isFile }
-            return BrowserHosts(os, File(System.getProperty("user.home")), launcher, dir)
+            val flatpak = System.getenv("FLATPAK_ID")?.takeIf { it.isNotBlank() && File("/.flatpak-info").isFile }
+            return BrowserHosts(os, File(System.getProperty("user.home")), launcher, dir, flatpakId = flatpak)
         }
     }
 }

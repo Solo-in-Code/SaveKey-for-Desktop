@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicInteger
 
 /**
  * A small D-Bus client on Java's own Unix sockets (no third-party code), with only what SaveKey
- * needs to talk to the desktop's portals: method calls and their replies, signals, and (for tests)
+ * needs to talk to the desktop's portals, the keyring and polkit: method calls and their replies, signals, and (for tests)
  * answering calls. The D-Bus wire format: https://dbus.freedesktop.org/doc/dbus-specification.html
  */
 class DBusConnection private constructor(private val channel: SocketChannel) : Closeable {
@@ -420,6 +420,10 @@ class DBusConnection private constructor(private val channel: SocketChannel) : C
 
         /** The session bus of the person's desktop. */
         fun session(): DBusConnection? = connect(System.getenv("DBUS_SESSION_BUS_ADDRESS"))
+
+        /** The system bus (polkit). */
+        fun system(): DBusConnection? =
+            connect(System.getenv("DBUS_SYSTEM_BUS_ADDRESS")?.takeIf { it.isNotBlank() } ?: "unix:path=/var/run/dbus/system_bus_socket")
 
         private fun unescape(s: String) = Regex("%([0-9a-fA-F]{2})").replace(s) { it.groupValues[1].toInt(16).toChar().toString() }
 

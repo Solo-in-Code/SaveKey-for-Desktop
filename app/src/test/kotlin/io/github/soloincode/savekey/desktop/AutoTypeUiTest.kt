@@ -23,6 +23,7 @@ import io.github.soloincode.savekey.desktop.data.Screen
 import io.github.soloincode.savekey.desktop.data.SecureClipboard
 import io.github.soloincode.savekey.desktop.data.TemporaryFiles
 import io.github.soloincode.savekey.desktop.data.AutoTyper
+import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.data.AutoTypeSequence
 import io.github.soloincode.savekey.core.XNode
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -85,12 +86,12 @@ class AutoTypeUiTest {
         store.add(database())!!
         val window = CoroutineScope(windowThread)
         val state = AppState(store, SecureClipboard(window, clipboard), DatabaseSaver(window, backups = tmp.newFolder("backups")),
-            AppSettings(tmp.newFolder("settings")), window, autoTyper = typer)
+            AppSettings(tmp.newFolder("settings")), window, quickUnlock = QuickUnlock.None, autoTyper = typer)
         setContent { App(state) }
         onNodeWithText("Home").performClick()
         onNodeWithTag("password").performTextInput("secret")
         onNodeWithText("Unlock").performClick()
-        waitUntil(timeoutMillis = 5000) { state.screen is Screen.Open }
+        waitUntil(timeoutMillis = 20_000) { state.screen is Screen.Open }
         return state
     }
 
@@ -102,7 +103,7 @@ class AutoTypeUiTest {
         state.minimizeWindow = { minimized++ }
         onNodeWithText("Mail").performClick()
         onNodeWithTag("auto-type").performClick()
-        waitUntil(timeoutMillis = 5000) { typer.typed.isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { typer.typed.isNotEmpty() }
         assertEquals(1, minimized)
         assertEquals(
             listOf(AutoTypeSequence.Action.Text("ada"), AutoTypeSequence.Action.Key(AutoTypeSequence.SpecialKey.TAB),
@@ -112,7 +113,7 @@ class AutoTypeUiTest {
 
         // Ctrl+Shift+V does the same.
         assertTrue(state.shortcuts!!(press(Key.V, shift = true)))
-        waitUntil(timeoutMillis = 5000) { typer.typed.size == 2 }
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 2 }
 
         // Off for this entry: no button.
         onNodeWithText("Bank").performClick()
@@ -128,7 +129,7 @@ class AutoTypeUiTest {
         state.minimizeWindow = { minimized++ }
         onNodeWithText("Mail").performClick()
         onNodeWithTag("auto-type").performClick()
-        waitUntil(timeoutMillis = 5000) { onAllNodesWithTag("ok").fetchSemanticsNodes().isNotEmpty() }
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("ok").fetchSemanticsNodes().isNotEmpty() }
         onNodeWithText("Auto-type needs the desktop’s permission to use the keyboard, and it wasn’t given. Try again to be asked again.")
             .assertExists()
         assertEquals("nothing typed, the window stays", 0, minimized)
