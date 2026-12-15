@@ -10,14 +10,10 @@ import io.github.soloincode.savekey.core.Database
 import io.github.soloincode.savekey.core.DatabaseSettings
 import io.github.soloincode.savekey.core.applySettings
 import io.github.soloincode.savekey.core.noteMasterKeyChanged
-import io.github.soloincode.savekey.desktop.browser.BrowserChannel
-import io.github.soloincode.savekey.desktop.browser.BrowserHosts
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.io.File
-import java.nio.file.Path
 
 /** The screens of the window. */
 sealed interface Screen {
@@ -43,14 +39,8 @@ class AppState(
     val quickUnlock: QuickUnlock = QuickUnlock.forThisComputer(),
     /** Types into other apps (the desktop's Remote Desktop portal on Wayland). */
     val autoTyper: AutoTyper = AutoTyper.forThisDesktop(),
-    /** Where browser integration sets SaveKey up in the browsers, and the socket they reach it on. */
-    browserHosts: BrowserHosts = BrowserHosts.forThisComputer(File(AppDirs.config, "browser")),
-    browserSocket: Path = BrowserChannel.socketPath(),
 ) {
-    /** Browser integration (KeePassXC-Browser), on while its setting is. */
-    val browser = BrowserIntegration(this, scope, browserHosts, browserSocket)
-
-    /** Shows SaveKey's window (a browser asks for something). */
+    /** Shows SaveKey's window again. */
     var bringToFront: () -> Unit = {}
 
     /** Minimises SaveKey's window, so the app used before it gets the keyboard back (auto-type). */
@@ -96,23 +86,6 @@ class AppState(
         saver.start(ref.file, unlocked.database, unlocked.key, unlocked.fileHash, isWritable) { changes++ }
         // Key files are remembered unless "Remember key files" is off (as on iPhone and Android).
         screen = Screen.Open(store.unlocked(ref, keyFilePath.takeIf { settings.rememberKeyFiles }, readOnly = readOnly, quickUnlock = quickUnlock))
-        browser.databaseChanged(open = true)
-    }
-
-    /**
-     * The browser extension asked to unlock: the unlock screen of the database used last, unless
-     * another screen is in use.
-     */
-    fun unlockForBrowser() {
-        if (database != null) return
-        if (screen == Screen.Databases && !showingSettings) store.databases.firstOrNull()?.let(::unlock)
-        bringToFront()
-    }
-
-    /** Browser integration's switch in Settings. */
-    fun changeBrowserIntegration(on: Boolean) {
-        settings.changeBrowserIntegration(on)
-        browser.apply(on)
     }
 
     /** Removes a database from the start screen, and its quick unlock key from the keyring. */
@@ -161,8 +134,6 @@ class AppState(
         background?.cancel()
         background = null
         saver.stop()
-        val wasOpen = database != null
-        browser.pending?.refuse()
         database = null
         key = null
         editing = false
@@ -170,7 +141,6 @@ class AppState(
         // Attachments opened in other apps go with the database (as on Android).
         TemporaryFiles.clear()
         screen = Screen.Databases
-        if (wasOpen) browser.databaseChanged(open = false)
     }
 
     /**
@@ -180,11 +150,6 @@ class AppState(
     fun quit() {
         lock(clearClipboard = true)
         autoTyper.close()
-        browser.close()
-    }
-
-    init {
-        if (settings.browserIntegration) browser.apply(true)
     }
 
     private var background: Job? = null

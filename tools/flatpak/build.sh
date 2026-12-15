@@ -38,8 +38,7 @@ printf '[Application]\nname=%s\nruntime=org.freedesktop.Platform/%s/%s\nsdk=org.
 # The window: Compose for Desktop draws through Java's AWT, which uses X11 (XWayland on Wayland
 # desktops); the Wayland socket tells auto-type that it is on Wayland (and uses its portal).
 set -- --socket=x11 --socket=wayland --share=ipc --device=dri
-# Databases and key files wherever they are in the home folder; browser integration writes the
-# browsers' manifests in ~/.mozilla and ~/.config.
+# Databases and key files wherever they are in the home folder.
 set -- "$@" --filesystem=home
 # Website icons (off by default).
 set -- "$@" --share=network

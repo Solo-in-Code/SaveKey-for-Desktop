@@ -35,10 +35,6 @@ import io.github.soloincode.savekey.core.updateGeneral
 import io.github.soloincode.savekey.desktop.data.AppState
 import io.github.soloincode.savekey.desktop.data.DatabaseRef
 import io.github.soloincode.savekey.desktop.resources.Res
-import io.github.soloincode.savekey.desktop.resources.remove
-import io.github.soloincode.savekey.desktop.resources.browser_connections
-import io.github.soloincode.savekey.desktop.resources.browser_connections_footer
-import io.github.soloincode.savekey.desktop.browser.BrowserSession
 import io.github.soloincode.savekey.desktop.resources.cancel
 import io.github.soloincode.savekey.desktop.resources.change
 import io.github.soloincode.savekey.desktop.resources.change_master_key
@@ -134,24 +130,6 @@ fun DatabaseSettingsScreen(state: AppState, ref: DatabaseRef, db: Database, onCl
             Action(stringResource(Res.string.change_master_key_ellipsis), enabled = writable, tag = "change master key") { changingKey = true }
         }
         ImportExportSection(state, db, writable)
-        // Browsers connected to this database (browser integration, or KeePassXC on another computer).
-        val connections = remember(state.changes) { BrowserSession.connections(db) }
-        if (connections.isNotEmpty()) {
-            Section(stringResource(Res.string.browser_connections)) {
-                connections.forEach { name ->
-                    Line(modifier = Modifier.testTag("connection $name")) {
-                        Text(name, modifier = Modifier.weight(1f))
-                        if (writable) {
-                            TextButton(onClick = { BrowserSession.removeConnection(db, name); state.commit() },
-                                modifier = Modifier.testTag("remove connection $name")) {
-                                Text(stringResource(Res.string.remove), color = SK.colors.red)
-                            }
-                        }
-                    }
-                }
-            }
-            Footer(stringResource(Res.string.browser_connections_footer))
-        }
         Section(stringResource(Res.string.information)) {
             // Read again when the database changes (merges, removing icons).
             val info = remember(state.changes) {

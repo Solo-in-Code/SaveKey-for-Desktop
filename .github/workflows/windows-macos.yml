@@ -82,7 +82,7 @@ jobs:
       - name: Build the app folder
         run: ./gradlew --no-daemon --no-build-cache :app:createDistributable
 
-      # The database engine, Skia, post-quantum TLS and the browser relay, in the built app. The
+      # The database engine, Skia and post-quantum TLS, in the built app. The
       # output goes through a file: SaveKey's Windows launcher has no console of its own.
       - name: Self-test
         run: |

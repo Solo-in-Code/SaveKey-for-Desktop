@@ -38,22 +38,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import io.github.soloincode.savekey.desktop.AppInfo
 import io.github.soloincode.savekey.desktop.data.AppSettings
-import io.github.soloincode.savekey.desktop.data.BrowserIntegration
 import io.github.soloincode.savekey.desktop.data.AppState
 import androidx.compose.runtime.produceState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.soloincode.savekey.desktop.data.QuickUnlock
 import io.github.soloincode.savekey.desktop.resources.prompt_quick_unlock_automatically
-import io.github.soloincode.savekey.desktop.resources.browser_integration
-import io.github.soloincode.savekey.desktop.resources.fill_in_browsers
-import io.github.soloincode.savekey.desktop.resources.browser_set_up_in
-import io.github.soloincode.savekey.desktop.resources.no_browser_found
-import io.github.soloincode.savekey.desktop.resources.get_browser_extension
-import io.github.soloincode.savekey.desktop.resources.browser_not_packaged
-import io.github.soloincode.savekey.desktop.resources.browser_other_instance
-import io.github.soloincode.savekey.desktop.resources.browser_integration_footer
-import io.github.soloincode.savekey.desktop.resources.browser_keepassxc_kept_aside
 import io.github.soloincode.savekey.desktop.resources.Res
 import io.github.soloincode.savekey.desktop.resources.colour_orange
 import io.github.soloincode.savekey.desktop.resources.colour_blue
@@ -103,7 +93,6 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val COPYRIGHT = "© 2026 the SaveKey contributors"
 private const val LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html"
-private const val BROWSER_EXTENSION_URL = "https://keepassxc.org/download/#browser"
 private const val SOURCE_URL = "https://github.com/Solo-in-Code/SaveKey-for-Desktop"
 
 /** Settings, laid out like the iPhone and Android apps'. Every change applies at once. */
@@ -180,25 +169,6 @@ fun SettingsScreen(state: AppState) {
                     }
                 }
                 Footer(stringResource(Res.string.website_icons_footer))
-
-                Section(stringResource(Res.string.browser_integration)) {
-                    Toggle(stringResource(Res.string.fill_in_browsers), s.browserIntegration, state::changeBrowserIntegration)
-                    if (s.browserIntegration && state.browser.problem == null) {
-                        Line {
-                            Text(stringResource(Res.string.browser_set_up_in), modifier = Modifier.weight(1f))
-                            Text(state.browser.browsers.joinToString(", ").ifEmpty { stringResource(Res.string.no_browser_found) },
-                                color = SK.colors.secondaryText, modifier = Modifier.testTag("browsers set up"))
-                        }
-                    }
-                    Link(stringResource(Res.string.get_browser_extension), BROWSER_EXTENSION_URL)
-                }
-                when (state.browser.problem) {
-                    BrowserIntegration.Problem.NOT_PACKAGED -> SectionError(stringResource(Res.string.browser_not_packaged))
-                    BrowserIntegration.Problem.OTHER_INSTANCE -> SectionError(stringResource(Res.string.browser_other_instance))
-                    null -> {}
-                }
-                Footer(stringResource(Res.string.browser_integration_footer))
-                if (state.browser.keptAsideKeePassXc) Footer(stringResource(Res.string.browser_keepassxc_kept_aside))
 
                 Section(stringResource(Res.string.language)) {
                     Picker(stringResource(Res.string.language), "language",

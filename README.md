@@ -50,8 +50,8 @@ which `flatpak` offers to install with it:
 flatpak install --user SaveKey-x86_64.flatpak
 ```
 
-The sandbox lets SaveKey reach only what its features need: the home folder (databases, key files,
-and the browsers' manifests for browser integration), the network (website icons, off by default),
+The sandbox lets SaveKey reach only what its features need: the home folder (databases and key
+files), the network (website icons, off by default),
 the keyring and polkit (quick unlock), X11 and Wayland (the window and auto-type). Quick unlock's
 polkit action has to be installed on the computer once, as with the package: SaveKey shows the
 `sudo` command. The bundle is reproducible too (`tools/flatpak/build.sh`); Flathub can come later.
@@ -77,23 +77,6 @@ user name, Tab, password, Enter, into the window used before SaveKey:
 - **Linux, X11:** through the X server's XTEST extension.
 - **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
 - **macOS:** through System Events; macOS asks once for the Accessibility permission.
-
-## Browser integration
-
-Off by default (Settings › Browser integration). Turned on, SaveKey fills passwords in Firefox,
-Chrome, Chromium, Brave, Edge and Vivaldi through the
-[KeePassXC-Browser](https://keepassxc.org/download/#browser) extension, while SaveKey is open. The
-extension only knows how to reach KeePassXC, so SaveKey speaks KeePassXC's protocol with its own
-code (NaCl boxes: X25519 from Java, XSalsa20 and Poly1305 written here), and registers itself
-under KeePassXC's name in each browser on the computer. If KeePassXC was registered there, its
-registration is kept aside and put back when you turn browser integration off; the two can't
-serve the browsers at the same time.
-
-Each browser asks once, in SaveKey, before it can use a database. The permission is kept in the
-database the way KeePassXC keeps it, so a database connected with KeePassXC works here too, and
-Database settings › Browser connections lists the browsers and removes them. Nothing goes over the
-network: the browser starts SaveKey's relay (`SaveKey --browser-proxy`), which talks to the open
-app through a socket only your user can open.
 
 ## Build it yourself
 
