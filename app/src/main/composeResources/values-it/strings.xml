@@ -369,4 +369,5 @@
     <string name="quick_unlock_footer_windows">SaveKey conserva la chiave principale di questo database cifrata per il tuo account Windows e chiede Windows Hello (volto, impronta o PIN) ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono decifrarla.</string>
     <string name="quick_unlock_footer_mac">SaveKey conserva la chiave principale di questo database nel portachiavi di login e chiede Touch ID, o la password del Mac, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggerla dal portachiavi.</string>
     <string name="auto_type_not_allowed_mac">La digitazione automatica richiede due permessi sul Mac. In Impostazioni di Sistema › Privacy e sicurezza, attiva SaveKey in Accessibilità e «System Events» per SaveKey in Automazione, poi riprova.</string>
+    <string name="import_into_new">%1$d voci da %2$s vanno in questo nuovo database, con le sue cartelle come gruppi.</string>
 </resources>

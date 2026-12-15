@@ -44,7 +44,7 @@ fun App(state: AppState) {
                 } else {
                     when (val screen = state.screen) {
                         Screen.Databases -> DatabasesScreen(state)
-                        Screen.NewDatabase -> NewDatabaseScreen(state)
+                        is Screen.NewDatabase -> key(screen) { NewDatabaseScreen(state, screen.imported) }
                         is Screen.Unlock -> UnlockScreen(state, screen.ref)
                         is Screen.Open -> {
                             val db = state.database

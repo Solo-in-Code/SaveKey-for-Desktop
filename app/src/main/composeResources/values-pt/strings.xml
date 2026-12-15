@@ -369,4 +369,5 @@
     <string name="quick_unlock_footer_windows">O SaveKey guarda a chave mestra desta base de dados encriptada para a sua conta do Windows e pede o Windows Hello (rosto, impressão digital ou PIN) sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem desencriptá-la.</string>
     <string name="quick_unlock_footer_mac">O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves de início de sessão e pede o Touch ID, ou a palavra-passe do seu Mac, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem lê-la do porta-chaves.</string>
     <string name="auto_type_not_allowed_mac">A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.</string>
+    <string name="import_into_new">%1$d entradas do %2$s vão para esta nova base de dados, com as pastas dele como grupos.</string>
 </resources>

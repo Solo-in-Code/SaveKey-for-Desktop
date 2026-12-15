@@ -1,6 +1,14 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop.ui
 
+import io.github.soloincode.savekey.desktop.data.PasswordImport
+import io.github.soloincode.savekey.desktop.resources.import_from_other
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.testTag
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.jetbrains.compose.resources.getString
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 
@@ -66,8 +74,14 @@ import org.jetbrains.compose.resources.stringResource
 
 /** The start screen: the databases opened before, and opening another one. */
 @Composable
-fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { chooseFile(it, "kdbx") }) {
+fun DatabasesScreen(
+    state: AppState,
+    choose: (String) -> java.io.File? = { chooseFile(it, "kdbx") },
+    chooseImport: (String) -> java.io.File? = ImportExportFiles.chooseImport,
+) {
     var error by remember { mutableStateOf<String?>(null) }
+    val scope = rememberCoroutineScope()
+    val importTitle = stringResource(Res.string.import_from_other)
     var removing by remember { mutableStateOf<DatabaseRef?>(null) }
     var generating by remember { mutableStateOf(false) }
     val notKeePass = stringResource(Res.string.not_a_keepass_file)
@@ -139,8 +153,20 @@ fun DatabasesScreen(state: AppState, choose: (String) -> java.io.File? = { choos
                 Text(openTitle, fontSize = 17.sp, fontWeight = FontWeight.SemiBold)
             }
             Spacer(Modifier.height(8.dp))
-            TextButton(onClick = { state.screen = Screen.NewDatabase }, modifier = Modifier.fillMaxWidth().height(50.dp)) {
+            TextButton(onClick = { state.screen = Screen.NewDatabase() }, modifier = Modifier.fillMaxWidth().height(50.dp)) {
                 Text(stringResource(Res.string.new_database), fontSize = 17.sp, color = c.accent)
+            }
+            // A new database holding another password manager's export, in one go.
+            TextButton(onClick = {
+                error = null
+                val file = chooseImport(importTitle) ?: return@TextButton
+                scope.launch {
+                    val read = withContext(Dispatchers.IO) { runCatching { PasswordImport.read(file.readText(Charsets.UTF_8)) } }
+                    read.onSuccess { state.screen = Screen.NewDatabase(imported = it) }
+                        .onFailure { error = getString(importProblem((it as? PasswordImport.ImportException)?.reason)) }
+                }
+            }, modifier = Modifier.fillMaxWidth().height(50.dp).testTag("import into new database")) {
+                Text(importTitle, fontSize = 17.sp, color = c.accent)
             }
             error?.let { Text(it, color = c.red, modifier = Modifier.padding(top = 8.dp)) }
             Spacer(Modifier.height(12.dp))

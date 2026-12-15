@@ -1,6 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop.ui
 
+import io.github.soloincode.savekey.desktop.data.PasswordImport
+import io.github.soloincode.savekey.desktop.resources.import_action
+import io.github.soloincode.savekey.desktop.resources.import_into_new
+import io.github.soloincode.savekey.desktop.resources.import_delete_file
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -69,7 +73,12 @@ import java.io.File
  * [chooseTarget] asks where to save it (a .kdbx file); then it is written there and opened.
  */
 @Composable
-fun NewDatabaseScreen(state: AppState, chooseTarget: (title: String, name: String) -> File? = ::chooseSaveFile) {
+fun NewDatabaseScreen(
+    state: AppState,
+    /** Another password manager's export to put in it, instead of the starter folders and sample entry. */
+    imported: PasswordImport.Result? = null,
+    chooseTarget: (title: String, name: String) -> File? = ::chooseSaveFile,
+) {
     val scope = rememberCoroutineScope()
     val defaultName = stringResource(Res.string.passwords)
     var name by remember { mutableStateOf(defaultName) }
@@ -108,14 +117,20 @@ fun NewDatabaseScreen(state: AppState, chooseTarget: (title: String, name: Strin
             try {
                 val unlocked = withContext(Dispatchers.Default) {
                     val key = CompositeKey.of(pw.ifEmpty { null }, kf.data)
-                    val db = Database.create(dbName, settings, groups)
-                    val internet = db.root.groups.firstOrNull { it.iconID == 1 } ?: db.root
-                    db.createEntry(internet).also { e ->
-                        e.title = sampleTitle
-                        e.userName = "user@example.com"
-                        e.password = PasswordGenerator.generate(PasswordOptions())
-                        e.url = "https://keepass.info"
-                        e.notes = sampleNotes
+                    val db = if (imported != null) {
+                        // The export's own folders become the groups, at the top.
+                        Database.create(dbName, settings, emptyList()).also { PasswordImport.addInto(it, imported, it.root) }
+                    } else {
+                        Database.create(dbName, settings, groups).also { db ->
+                            val internet = db.root.groups.firstOrNull { it.iconID == 1 } ?: db.root
+                            db.createEntry(internet).also { e ->
+                                e.title = sampleTitle
+                                e.userName = "user@example.com"
+                                e.password = PasswordGenerator.generate(PasswordOptions())
+                                e.url = "https://keepass.info"
+                                e.notes = sampleNotes
+                            }
+                        }
                     }
                     val data = Kdbx.save(db, key)
                     withContext(Dispatchers.IO) { DatabaseFile.replace(file, data) }
@@ -144,6 +159,13 @@ fun NewDatabaseScreen(state: AppState, chooseTarget: (title: String, name: Strin
         }
         Box(Modifier.fillMaxSize().verticalScroll(rememberScrollState()), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.widthIn(max = 640.dp).fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp)) {
+                if (imported != null) {
+                    Section(stringResource(Res.string.import_action)) {
+                        Text(stringResource(Res.string.import_into_new, imported.items.size, imported.source.displayName),
+                            modifier = Modifier.padding(12.dp).testTag("import summary"))
+                    }
+                    Footer(stringResource(Res.string.import_delete_file))
+                }
                 Section(stringResource(Res.string.name)) {
                     OutlinedTextField(name, { name = it }, label = { Text(stringResource(Res.string.database_name)) }, singleLine = true,
                         modifier = Modifier.fillMaxWidth().padding(12.dp).testTag("database name"))
