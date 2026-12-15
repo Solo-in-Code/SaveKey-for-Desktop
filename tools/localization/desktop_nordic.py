@@ -107,3 +107,5 @@ N("quick_unlock_footer_mac",
 N("auto_type_not_allowed_mac",
   "Autoskriving trenger to tillatelser på Macen din. I Systeminnstillinger › Personvern og sikkerhet slår du på SaveKey under Tilgjengelighet, og «System Events» for SaveKey under Automatisering, og prøver igjen.",
   "Autoskriving treng to løyve på Macen din. I Systeminnstillingar › Personvern og tryggleik slår du på SaveKey under Tilgjenge, og «System Events» for SaveKey under Automatisering, og prøver igjen.")
+
+N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")

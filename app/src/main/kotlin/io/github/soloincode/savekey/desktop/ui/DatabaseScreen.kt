@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop.ui
 
+import io.github.soloincode.savekey.desktop.resources.ok
+import io.github.soloincode.savekey.desktop.resources.open_privacy_settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -18,6 +20,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -702,7 +705,21 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         null -> {}
     }
     autoTypeMessage?.let {
-        MessageDialog(stringResource(Res.string.auto_type), stringResource(it), onDismiss = { autoTypeMessage = null })
+        val typer = state.autoTyper
+        if (it == Res.string.auto_type_not_allowed_mac && typer is MacAutoTyper) {
+            // The Mac's settings page for the permission, one click away.
+            AlertDialog(
+                onDismissRequest = { autoTypeMessage = null },
+                title = { Text(stringResource(Res.string.auto_type)) },
+                text = { Text(stringResource(it)) },
+                confirmButton = {
+                    TextButton(onClick = { autoTypeMessage = null; typer.openPrivacySettings() }, modifier = Modifier.testTag("open privacy settings")) {
+                        Text(stringResource(Res.string.open_privacy_settings))
+                    }
+                },
+                dismissButton = { TextButton(onClick = { autoTypeMessage = null }, modifier = Modifier.testTag("ok")) { Text(stringResource(Res.string.ok)) } },
+            )
+        } else MessageDialog(stringResource(Res.string.auto_type), stringResource(it), onDismiss = { autoTypeMessage = null })
     }
 }
 

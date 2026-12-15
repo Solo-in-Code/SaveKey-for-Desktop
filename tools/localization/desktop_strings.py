@@ -244,3 +244,6 @@ D("auto_type_not_allowed_mac",
   "La digitazione automatica richiede due permessi sul Mac. In Impostazioni di Sistema › Privacy e sicurezza, attiva SaveKey in Accessibilità e «System Events» per SaveKey in Automazione, poi riprova.",
   "A digitação automática precisa de duas permissões no seu Mac. Em Ajustes do Sistema › Privacidade e Segurança, ative o SaveKey em Acessibilidade e o “System Events” para o SaveKey em Automação, e tente de novo.",
   "A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.")
+
+D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
+  "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")

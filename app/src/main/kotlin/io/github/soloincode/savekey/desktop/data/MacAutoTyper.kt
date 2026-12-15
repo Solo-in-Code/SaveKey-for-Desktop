@@ -36,6 +36,11 @@ class MacAutoTyper(
         return if (String(output).trim() == "keys events") AutoTyper.Result.OK else AutoTyper.Result.NOT_ALLOWED
     }
 
+    /** Opens System Settings at Privacy & Security › Accessibility, where SaveKey's switch is. */
+    fun openPrivacySettings() {
+        commands.run(listOf("open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"), null, false)
+    }
+
     override fun type(actions: List<Action>): AutoTyper.Result {
         val script = script(actions).toByteArray(Charsets.UTF_8)
         val result = commands.run(listOf("osascript", "-"), script, interactive = true)
