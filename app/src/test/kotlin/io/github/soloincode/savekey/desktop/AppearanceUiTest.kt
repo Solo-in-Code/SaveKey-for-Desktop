@@ -41,7 +41,7 @@ import org.junit.Assert.assertTrue
 import java.util.Locale
 import java.util.concurrent.Executors
 
-/** The top group's label, and Settings › Colours. */
+/** The top group's and the Recycle Bin's labels, and Settings › Colours. */
 @OptIn(ExperimentalTestApi::class)
 class AppearanceUiTest {
     @get:Rule val tmp = TemporaryFolder()
@@ -69,6 +69,8 @@ class AppearanceUiTest {
         val fast = DatabaseSettings(kdf = KdfParameters.Argon2(Argon2Variant.ID, ByteArray(32) { 7 }, 1, 1L shl 20, 1))
         val db = Database.create("Home", fast)
         db.root.name = "Root"
+        // Made by someone whose KeePass is in German.
+        db.ensureRecycleBin().name = "Papierkorb"
         val e = db.createEntry(db.root)
         e.title = "Mail"
         e.userName = "ada"
@@ -103,6 +105,9 @@ class AppearanceUiTest {
         opened(database())
         onNodeWithText("Database").assertExists()
         onNodeWithText("Root").assertDoesNotExist()
+        // The Recycle Bin in the person's language, whatever the file calls it.
+        onNodeWithText("Recycle Bin").assertExists()
+        onNodeWithText("Papierkorb").assertDoesNotExist()
         onNodeWithText("Lock").performClick()
     }
 
