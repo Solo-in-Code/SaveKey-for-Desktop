@@ -16,7 +16,6 @@ import io.github.soloincode.savekey.desktop.ui.DatabaseScreen
 import io.github.soloincode.savekey.desktop.ui.DatabasesScreen
 import io.github.soloincode.savekey.desktop.ui.NewDatabaseScreen
 import io.github.soloincode.savekey.desktop.ui.SaveKeyTheme
-import io.github.soloincode.savekey.desktop.ui.BrowserConnectDialog
 import io.github.soloincode.savekey.desktop.ui.SettingsScreen
 import io.github.soloincode.savekey.desktop.ui.UnlockScreen
 import io.github.soloincode.savekey.desktop.ui.LocalWebsiteIcons
@@ -53,8 +52,6 @@ fun App(state: AppState) {
                         }
                     }
                 }
-                // A browser asks to be connected (browser integration), whatever screen is shown.
-                state.browser.pending?.let { BrowserConnectDialog(it) }
             }
             }
         }

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Builds SaveKey and runs the tests (the 71 of the KeePass engine and the app's own) on Linux,
-# Windows and macOS, checks the packaged app's browser relay on each, checks that core/ is still
-# SaveKey for Android's engine, unchanged, and that every text is translated.
+# Windows and macOS, checks that core/ is still SaveKey for Android's engine, unchanged, and that
+# every text is translated.
 name: CI
 
 on:
@@ -66,22 +66,6 @@ jobs:
 
       - name: Build and test
         run: ./gradlew --no-daemon check
-
-      # Browser integration: the packaged app's relay, started the way browsers start it (on
-      # Windows through cmd.exe and a .bat file), passes a message to SaveKey and back. The output
-      # goes through a file, as SaveKey's Windows launcher has no console of its own.
-      - name: Browser integration through the packaged launcher
-        run: |
-          ./gradlew --no-daemon :app:createDistributable
-          case "$RUNNER_OS" in
-            Windows) app=app/build/compose/binaries/main/app/SaveKey/SaveKey.exe ;;
-            macOS) app=app/build/compose/binaries/main/app/SaveKey.app/Contents/MacOS/SaveKey ;;
-            *) app=app/build/compose/binaries/main/app/SaveKey/bin/SaveKey ;;
-          esac
-          code=0
-          "$app" --browser-self-test > browser-self-test.txt 2>&1 || code=$?
-          cat browser-self-test.txt
-          exit $code
 
       - name: If a download failed, what Maven Central answers now
         if: failure()
