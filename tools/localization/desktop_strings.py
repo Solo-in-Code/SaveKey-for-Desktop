@@ -275,3 +275,22 @@ D("browser_connections_footer",
   "Browser che possono compilare le password da questo database. Un browser rimosso deve chiederlo di nuovo.",
   "Navegadores que podem preencher senhas deste banco de dados. Um navegador removido precisa pedir de novo.",
   "Navegadores que podem preencher palavras-passe desta base de dados. Um navegador removido tem de pedir de novo.")
+
+# Quick unlock's prompt on Windows (Windows Hello) and macOS (Touch ID): starts with a word that can be lower-cased.
+D("quick_unlock_reason", "Eine SaveKey-Datenbank entsperren", "Desbloquear una base de datos de SaveKey",
+  "Déverrouiller une base de données SaveKey", "Sbloccare un database SaveKey", "Desbloquear um banco de dados do SaveKey",
+  "Desbloquear uma base de dados do SaveKey")
+D("quick_unlock_footer_windows",
+  "SaveKey bewahrt den Hauptschlüssel dieser Datenbank verschlüsselt für dein Windows-Konto auf und fragt jedes Mal nach Windows Hello (Gesicht, Fingerabdruck oder PIN), bevor es ihn verwendet. Dein Passwort wird nie gespeichert. Solange du angemeldet bist, können andere Programme, die du ausführst, ihn entschlüsseln.",
+  "SaveKey guarda la clave maestra de esta base de datos cifrada para tu cuenta de Windows y pide Windows Hello (cara, huella o PIN) cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden descifrarla.",
+  "SaveKey conserve la clé maîtresse de cette base de données chiffrée pour votre compte Windows et demande Windows Hello (visage, empreinte ou code PIN) à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que vous êtes connecté, les autres programmes que vous lancez peuvent la déchiffrer.",
+  "SaveKey conserva la chiave principale di questo database cifrata per il tuo account Windows e chiede Windows Hello (volto, impronta o PIN) ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono decifrarla.",
+  "O SaveKey guarda a chave mestra deste banco de dados criptografada para sua conta do Windows e pede o Windows Hello (rosto, digital ou PIN) toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem descriptografá-la.",
+  "O SaveKey guarda a chave mestra desta base de dados encriptada para a sua conta do Windows e pede o Windows Hello (rosto, impressão digital ou PIN) sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem desencriptá-la.")
+D("quick_unlock_footer_mac",
+  "SaveKey bewahrt den Hauptschlüssel dieser Datenbank in deinem Anmeldeschlüsselbund auf und fragt jedes Mal nach Touch ID oder dem Passwort deines Mac, bevor es ihn verwendet. Dein Passwort wird nie gespeichert. Solange du angemeldet bist, können andere Programme, die du ausführst, ihn aus dem Schlüsselbund lesen.",
+  "SaveKey guarda la clave maestra de esta base de datos en tu llavero de inicio de sesión y pide Touch ID, o la contraseña de tu Mac, cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden leerla del llavero.",
+  "SaveKey conserve la clé maîtresse de cette base de données dans votre trousseau de session et demande Touch ID, ou le mot de passe de votre Mac, à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que vous êtes connecté, les autres programmes que vous lancez peuvent la lire dans le trousseau.",
+  "SaveKey conserva la chiave principale di questo database nel portachiavi di login e chiede Touch ID, o la password del Mac, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggerla dal portachiavi.",
+  "O SaveKey guarda a chave mestra deste banco de dados nas suas chaves de início de sessão e pede o Touch ID, ou a senha do seu Mac, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem lê-la das chaves.",
+  "O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves de início de sessão e pede o Touch ID, ou a palavra-passe do seu Mac, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem lê-la do porta-chaves.")

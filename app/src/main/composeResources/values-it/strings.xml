@@ -381,4 +381,7 @@
     <string name="connect">Collega</string>
     <string name="browser_connections">Connessioni dei browser</string>
     <string name="browser_connections_footer">Browser che possono compilare le password da questo database. Un browser rimosso deve chiederlo di nuovo.</string>
+    <string name="quick_unlock_reason">Sbloccare un database SaveKey</string>
+    <string name="quick_unlock_footer_windows">SaveKey conserva la chiave principale di questo database cifrata per il tuo account Windows e chiede Windows Hello (volto, impronta o PIN) ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono decifrarla.</string>
+    <string name="quick_unlock_footer_mac">SaveKey conserva la chiave principale di questo database nel portachiavi di login e chiede Touch ID, o la password del Mac, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggerla dal portachiavi.</string>
 </resources>

@@ -381,4 +381,7 @@
     <string name="connect">Koble til</string>
     <string name="browser_connections">Nettlesertilkoblinger</string>
     <string name="browser_connections_footer">Nettlesere som kan fylle ut passord fra denne databasen. En fjernet nettleser må spørre på nytt.</string>
+    <string name="quick_unlock_reason">Låse opp en SaveKey-database</string>
+    <string name="quick_unlock_footer_windows">SaveKey oppbevarer hovednøkkelen til denne databasen kryptert for Windows-kontoen din og ber om Windows Hello (ansikt, fingeravtrykk eller PIN) hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, dekryptere den.</string>
+    <string name="quick_unlock_footer_mac">SaveKey oppbevarer hovednøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, lese den fra nøkkelringen.</string>
 </resources>

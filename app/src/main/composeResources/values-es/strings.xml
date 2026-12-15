@@ -381,4 +381,7 @@
     <string name="connect">Conectar</string>
     <string name="browser_connections">Conexiones de navegadores</string>
     <string name="browser_connections_footer">Navegadores que pueden rellenar contraseñas de esta base de datos. Un navegador eliminado tiene que volver a pedirlo.</string>
+    <string name="quick_unlock_reason">Desbloquear una base de datos de SaveKey</string>
+    <string name="quick_unlock_footer_windows">SaveKey guarda la clave maestra de esta base de datos cifrada para tu cuenta de Windows y pide Windows Hello (cara, huella o PIN) cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden descifrarla.</string>
+    <string name="quick_unlock_footer_mac">SaveKey guarda la clave maestra de esta base de datos en tu llavero de inicio de sesión y pide Touch ID, o la contraseña de tu Mac, cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden leerla del llavero.</string>
 </resources>
