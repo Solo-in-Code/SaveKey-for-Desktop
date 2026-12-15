@@ -30,13 +30,16 @@ interface AutoTyper {
     fun close() {}
 
     companion object {
-        /** This desktop's auto-type: the Remote Desktop portal on Wayland; none elsewhere yet. */
-        fun forThisDesktop(): AutoTyper =
-            if (System.getProperty("os.name").lowercase().startsWith("linux") && System.getenv("WAYLAND_DISPLAY") != null) {
-                PortalAutoTyper()
-            } else {
-                None
-            }
+        /**
+         * This desktop's auto-type: the Remote Desktop portal on Wayland (SaveKey itself runs through
+         * XWayland there, whose XTEST reaches only other X11 apps), XTEST on X11; none elsewhere yet.
+         */
+        fun forThisDesktop(): AutoTyper = when {
+            !System.getProperty("os.name").lowercase().startsWith("linux") -> None
+            System.getenv("WAYLAND_DISPLAY") != null -> PortalAutoTyper()
+            System.getenv("DISPLAY") != null -> X11AutoTyper()
+            else -> None
+        }
     }
 
     object None : AutoTyper {
