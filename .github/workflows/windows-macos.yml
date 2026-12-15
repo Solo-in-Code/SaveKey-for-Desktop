@@ -95,6 +95,11 @@ jobs:
           cat self-test.txt
           exit $code
 
+      # Without it, macOS refuses auto-type's System Events without asking.
+      - name: The Mac app explains why it uses System Events
+        if: runner.os == 'macOS'
+        run: plutil -extract NSAppleEventsUsageDescription raw app/build/compose/binaries/main/app/SaveKey.app/Contents/Info.plist
+
       # ditto keeps the app bundle's links and permissions, which the artifact's own zip doesn't.
       - name: Zip the macOS app
         if: runner.os == 'macOS'

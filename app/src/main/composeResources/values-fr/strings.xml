@@ -368,5 +368,5 @@
     <string name="quick_unlock_reason">Déverrouiller une base de données SaveKey</string>
     <string name="quick_unlock_footer_windows">SaveKey conserve la clé maîtresse de cette base de données chiffrée pour votre compte Windows et demande Windows Hello (visage, empreinte ou code PIN) à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que vous êtes connecté, les autres programmes que vous lancez peuvent la déchiffrer.</string>
     <string name="quick_unlock_footer_mac">SaveKey conserve la clé maîtresse de cette base de données dans votre trousseau de session et demande Touch ID, ou le mot de passe de votre Mac, à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que vous êtes connecté, les autres programmes que vous lancez peuvent la lire dans le trousseau.</string>
-    <string name="auto_type_not_allowed_mac">La saisie automatique a besoin de l'autorisation de contrôler votre Mac. Dans Réglages Système › Confidentialité et sécurité › Accessibilité, activez SaveKey, puis réessayez.</string>
+    <string name="auto_type_not_allowed_mac">La saisie automatique a besoin de deux autorisations sur votre Mac. Dans Réglages Système › Confidentialité et sécurité, activez SaveKey dans Accessibilité, et « System Events » pour SaveKey dans Automatisation, puis réessayez.</string>
 </resources>

@@ -44,10 +44,14 @@ class X11AutoTyperTest {
         ProcessBuilder(xauth!!.path, "-f", authority.path, "add", display, "MIT-MAGIC-COOKIE-1", cookie).start().waitFor(10, TimeUnit.SECONDS)
         processes += ProcessBuilder(xvfb!!.path, display, "-auth", authority.path, "-nolisten", "tcp", "-screen", "0", "800x600x24")
             .redirectErrorStream(true).redirectOutput(File(tmp.root, "xvfb.log")).start()
-        val socket = File("/tmp/.X11-unix/X77")
-        val until = System.currentTimeMillis() + 10_000
-        while (!socket.exists() && System.currentTimeMillis() < until) Thread.sleep(50)
-        assumeTrue("Xvfb didn't start", socket.exists())
+        // Ready when it answers, not when its socket appears (a busy computer can take a while).
+        val until = System.currentTimeMillis() + 20_000
+        var ready = false
+        while (!ready && System.currentTimeMillis() < until) {
+            ready = X11Connection.connect(display, authority)?.use { true } ?: false
+            if (!ready) Thread.sleep(100)
+        }
+        assumeTrue("Xvfb didn't start", ready)
         // xev fills the screen, so it has the pointer and so the keyboard (no window manager).
         val xevProcess = ProcessBuilder(xev!!.path, "-display", display, "-geometry", "800x600+0+0", "-event", "keyboard")
             .apply { environment()["XAUTHORITY"] = authority.path }.redirectErrorStream(true).start()
@@ -69,7 +73,8 @@ class X11AutoTyperTest {
 
     @After
     fun stopX() {
-        processes.reversed().forEach { it.destroy() }
+        // Gone before the next test starts its own server on the same display.
+        processes.reversed().forEach { it.destroy(); it.waitFor(10, TimeUnit.SECONDS) }
     }
 
     private fun typer() = X11AutoTyper(connect = { X11Connection.connect(display, authority) }, keyDelay = 5, sleep = { Thread.sleep(it) })

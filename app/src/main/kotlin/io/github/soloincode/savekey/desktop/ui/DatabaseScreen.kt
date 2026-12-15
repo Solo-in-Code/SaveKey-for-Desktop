@@ -190,10 +190,14 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         // desktop's remembered permission makes the next one silent.
                         state.autoTyper.type(actions).also { state.autoTyper.close() }
                     }
-                    autoTypeMessage = when (typed) {
-                        AutoTyper.Result.OK -> null
-                        AutoTyper.Result.NOT_ALLOWED -> Res.string.auto_type_not_allowed_mac
-                        AutoTyper.Result.UNAVAILABLE -> Res.string.auto_type_unavailable
+                    if (typed != AutoTyper.Result.OK) {
+                        // SaveKey's window is minimized: bring it back, or the message would go unseen.
+                        state.bringToFront()
+                        autoTypeMessage = when {
+                            typed == AutoTyper.Result.NOT_ALLOWED && state.autoTyper is MacAutoTyper -> Res.string.auto_type_not_allowed_mac
+                            typed == AutoTyper.Result.NOT_ALLOWED -> Res.string.auto_type_not_allowed
+                            else -> Res.string.auto_type_unavailable
+                        }
                     }
                 }
                 AutoTyper.Result.NOT_ALLOWED -> autoTypeMessage =

@@ -68,8 +68,17 @@ compose.desktop {
             // The Java modules the app needs (./gradlew :app:suggestRuntimeModules), plus XML for
             // the KeePass engine and HTTP for website icons.
             modules("java.instrument", "java.naming", "java.net.http", "java.sql", "java.xml", "jdk.unsupported")
-            // macOS keeps its permissions (Accessibility for auto-type) by the app's ID.
-            macOS { bundleID = "io.github.soloincode.SaveKey" }
+            macOS {
+                // macOS keeps its permissions (auto-type's Accessibility and Automation) by the app's ID.
+                bundleID = "io.github.soloincode.SaveKey"
+                // Without this, macOS refuses auto-type's System Events without asking.
+                infoPlist {
+                    extraKeysRawXml = """
+                        <key>NSAppleEventsUsageDescription</key>
+                        <string>SaveKey types user names and passwords into other apps through System Events (auto-type).</string>
+                    """.trimIndent()
+                }
+            }
         }
     }
 }

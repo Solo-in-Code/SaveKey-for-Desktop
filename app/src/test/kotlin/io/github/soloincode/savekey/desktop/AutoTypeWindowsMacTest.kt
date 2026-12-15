@@ -93,8 +93,13 @@ class AutoTypeWindowsMacTest {
         assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "error 1002".toByteArray())).type(emptyList()))
         assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "error -1743".toByteArray())).type(emptyList()))
         assertEquals(AutoTyper.Result.UNAVAILABLE, MacAutoTyper(Recorder(null)).type(emptyList()))
-        assertEquals(AutoTyper.Result.OK, MacAutoTyper(Recorder(0 to "yes\n".toByteArray())).prepare())
-        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "no\n".toByteArray())).prepare())
+        // Both permissions: pressing keys (Accessibility) and telling System Events to (Automation).
+        val asked = Recorder(0 to "keys events\n".toByteArray())
+        assertEquals(AutoTyper.Result.OK, MacAutoTyper(asked).prepare())
+        assertTrue(asked.ran.single().first[4].contains("AXIsProcessTrustedWithOptions"))
+        assertTrue(asked.ran.single().first[4].contains("Application('System Events').name()"))
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "no-keys events\n".toByteArray())).prepare())
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "keys no-events\n".toByteArray())).prepare())
     }
 
     // The real systems, on CI.
