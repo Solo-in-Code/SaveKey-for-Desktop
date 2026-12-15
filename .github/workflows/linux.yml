@@ -87,9 +87,10 @@ jobs:
         run: sh tools/linux/package.sh ${{ matrix.arch }}
 
       # In a fixed Debian, so every build uses the same Flatpak version (it writes it in the commit).
+      # Privileged: Flatpak checks the icon inside its own bubblewrap sandbox, which needs namespaces.
       - name: Flatpak bundle
         run: |
-          docker run --rm -v "$PWD:/work" -w /work -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" debian:trixie \
+          docker run --rm --privileged -v "$PWD:/work" -w /work -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" debian:trixie \
             sh -c 'apt-get update -q >/dev/null && apt-get install -y -q flatpak librsvg2-common python3 >/dev/null && sh tools/flatpak/build.sh ${{ matrix.arch }}'
 
       - name: If a download failed, what Maven Central answers now

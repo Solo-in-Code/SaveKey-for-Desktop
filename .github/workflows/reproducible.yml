@@ -80,8 +80,9 @@ jobs:
           fi
           ./gradlew --no-daemon --no-build-cache :app:createDistributable
           sh tools/linux/package.sh x86_64
-          # The Flatpak, from that package, in the same fixed Debian as the Linux workflow.
-          docker run --rm -v "$PWD:/work" -w /work -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" debian:trixie \
+          # The Flatpak, from that package, in the same fixed Debian as the Linux workflow (privileged:
+          # Flatpak checks the icon inside its own bubblewrap sandbox).
+          docker run --rm --privileged -v "$PWD:/work" -w /work -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" debian:trixie \
             sh -c 'apt-get update -q >/dev/null && apt-get install -y -q flatpak librsvg2-common python3 >/dev/null && sh tools/flatpak/build.sh x86_64'
           mkdir -p "$GITHUB_WORKSPACE/out"
           cp dist/SaveKey-linux-x86_64.tar.gz dist/SaveKey-linux-x86_64.tar.gz.sha256 \
