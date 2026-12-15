@@ -68,7 +68,10 @@ compose.desktop {
             // The Java modules the app needs (./gradlew :app:suggestRuntimeModules), plus XML for
             // the KeePass engine and HTTP for website icons.
             modules("java.instrument", "java.naming", "java.net.http", "java.sql", "java.xml", "jdk.unsupported")
+            // The app's icon, made from branding/savekey-icon.svg by tools/branding/make_icons.py.
+            windows { iconFile.set(rootProject.file("branding/windows/SaveKey.ico")) }
             macOS {
+                iconFile.set(rootProject.file("branding/macos/SaveKey.icns"))
                 // macOS keeps its permissions (auto-type's Accessibility and Automation) by the app's ID.
                 bundleID = "io.github.soloincode.SaveKey"
                 // Without this, macOS refuses auto-type's System Events without asking.

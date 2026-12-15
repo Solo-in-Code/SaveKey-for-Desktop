@@ -95,10 +95,16 @@ jobs:
           cat self-test.txt
           exit $code
 
-      # Without it, macOS refuses auto-type's System Events without asking.
-      - name: The Mac app explains why it uses System Events
+      # Without the first, macOS refuses auto-type's System Events without asking; without the icon,
+      # the Dock shows Compose's default one.
+      - name: The Mac app explains why it uses System Events, and has SaveKey's icon
         if: runner.os == 'macOS'
-        run: plutil -extract NSAppleEventsUsageDescription raw app/build/compose/binaries/main/app/SaveKey.app/Contents/Info.plist
+        run: |
+          app=app/build/compose/binaries/main/app/SaveKey.app
+          plutil -extract NSAppleEventsUsageDescription raw "$app/Contents/Info.plist"
+          icon=$(plutil -extract CFBundleIconFile raw "$app/Contents/Info.plist")
+          echo "CFBundleIconFile: $icon"
+          cmp "$app/Contents/Resources/${icon%.icns}.icns" branding/macos/SaveKey.icns
 
       # ditto keeps the app bundle's links and permissions, which the artifact's own zip doesn't.
       - name: Zip the macOS app

@@ -1,6 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop
 
+import io.github.soloincode.savekey.desktop.resources.Res
+import io.github.soloincode.savekey.desktop.resources.logo
+import org.jetbrains.compose.resources.painterResource
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -46,6 +49,8 @@ fun main(args: Array<String>) {
             onCloseRequest = { state.quit(); exitApplication() },
             onKeyEvent = { state.shortcuts?.invoke(it) == true },
             title = "SaveKey",
+            // The title bar and taskbar on Windows and Linux (the Mac's Dock uses the app's icon).
+            icon = painterResource(Res.drawable.logo),
             state = windowState,
         ) {
             state.minimizeWindow = { windowState.isMinimized = true }

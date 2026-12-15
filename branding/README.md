@@ -11,6 +11,8 @@ The logo is in these files:
   iPhone)
 - `app/src/main/composeResources/drawable/logo.png` (the logo shown in the app, as in SaveKey for
   Android)
+- `branding/macos/SaveKey.icns` and `branding/windows/SaveKey.ico` (the app's icons on macOS and
+  Windows, made from `savekey-icon.svg` by `tools/branding/make_icons.py`)
 - every file the build makes from them: the app's icons in the Linux, Windows and macOS packages
 
 ## What you may do
