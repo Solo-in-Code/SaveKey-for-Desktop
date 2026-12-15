@@ -7,9 +7,10 @@ import io.github.soloincode.savekey.desktop.data.AutoTypeSequence.SpecialKey
 
 /**
  * macOS: types through System Events (AppleScript's `keystroke` and `key code`), which come with
- * every Mac: no third-party code. macOS asks once for the Accessibility permission (System
- * Settings › Privacy & Security › Accessibility), as GNOME asks on Wayland. The script, with what is
- * typed, goes to `osascript` on standard input, never on its command line.
+ * every Mac: no third-party code. macOS asks once for two permissions, as GNOME asks on Wayland:
+ * Accessibility (to press keys) and Automation of System Events (to be told to). The second needs
+ * NSAppleEventsUsageDescription in SaveKey's Info.plist; without it macOS refuses without asking.
+ * The script, with what is typed, goes to `osascript` on standard input, never on its command line.
  */
 class MacAutoTyper(
     private val commands: QuickUnlock.Commands = QuickUnlock.Commands.System,
@@ -18,15 +19,21 @@ class MacAutoTyper(
 ) : AutoTyper {
     override fun isAvailable() = true
 
-    /** Asks macOS whether SaveKey may control the keyboard; the first time, macOS shows its own dialog. */
+    /**
+     * Asks macOS, while SaveKey is still in front, whether it may press keys (Accessibility) and
+     * tell System Events to (Automation); the first time, macOS shows its own dialog for each.
+     */
     override fun prepare(): AutoTyper.Result {
         val (code, output) = commands.run(
             listOf("osascript", "-l", "JavaScript", "-e",
-                "ObjC.import('ApplicationServices'); \$.AXIsProcessTrustedWithOptions(\$({AXTrustedCheckOptionPrompt: true})) ? 'yes' : 'no'"),
-            null, false,
+                "ObjC.import('ApplicationServices'); " +
+                    "var keys = \$.AXIsProcessTrustedWithOptions(\$({AXTrustedCheckOptionPrompt: true})); " +
+                    "var events = true; try { Application('System Events').name(); } catch (e) { events = false; } " +
+                    "(keys ? 'keys' : 'no-keys') + ' ' + (events ? 'events' : 'no-events')"),
+            null, interactive = true,
         ) ?: return AutoTyper.Result.UNAVAILABLE
         if (code != 0) return AutoTyper.Result.UNAVAILABLE
-        return if (String(output).trim() == "yes") AutoTyper.Result.OK else AutoTyper.Result.NOT_ALLOWED
+        return if (String(output).trim() == "keys events") AutoTyper.Result.OK else AutoTyper.Result.NOT_ALLOWED
     }
 
     override fun type(actions: List<Action>): AutoTyper.Result {

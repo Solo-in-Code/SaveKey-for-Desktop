@@ -238,9 +238,9 @@ D("quick_unlock_footer_mac",
   "O SaveKey guarda a chave mestra deste banco de dados nas suas chaves de início de sessão e pede o Touch ID, ou a senha do seu Mac, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem lê-la das chaves.",
   "O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves de início de sessão e pede o Touch ID, ou a palavra-passe do seu Mac, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem lê-la do porta-chaves.")
 D("auto_type_not_allowed_mac",
-  "Auto-Type braucht die Erlaubnis, deinen Mac zu steuern. Schalte SaveKey unter Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen ein und versuche es erneut.",
-  "La autoescritura necesita permiso para controlar tu Mac. En Ajustes del Sistema › Privacidad y seguridad › Accesibilidad, activa SaveKey y vuelve a intentarlo.",
-  "La saisie automatique a besoin de l'autorisation de contrôler votre Mac. Dans Réglages Système › Confidentialité et sécurité › Accessibilité, activez SaveKey, puis réessayez.",
-  "La digitazione automatica richiede il permesso di controllare il Mac. In Impostazioni di Sistema › Privacy e sicurezza › Accessibilità, attiva SaveKey, poi riprova.",
-  "A digitação automática precisa de permissão para controlar seu Mac. Em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade, ative o SaveKey e tente de novo.",
-  "A digitação automática precisa de autorização para controlar o seu Mac. Em Definições do Sistema › Privacidade e segurança › Acessibilidade, ative o SaveKey e tente de novo.")
+  "Auto-Type braucht zwei Erlaubnisse auf deinem Mac. Schalte unter Systemeinstellungen › Datenschutz & Sicherheit SaveKey bei Bedienungshilfen ein und bei Automation „System Events“ für SaveKey, dann versuche es erneut.",
+  "La autoescritura necesita dos permisos en tu Mac. En Ajustes del Sistema › Privacidad y seguridad, activa SaveKey en Accesibilidad y «System Events» para SaveKey en Automatización, y vuelve a intentarlo.",
+  "La saisie automatique a besoin de deux autorisations sur votre Mac. Dans Réglages Système › Confidentialité et sécurité, activez SaveKey dans Accessibilité, et « System Events » pour SaveKey dans Automatisation, puis réessayez.",
+  "La digitazione automatica richiede due permessi sul Mac. In Impostazioni di Sistema › Privacy e sicurezza, attiva SaveKey in Accessibilità e «System Events» per SaveKey in Automazione, poi riprova.",
+  "A digitação automática precisa de duas permissões no seu Mac. Em Ajustes do Sistema › Privacidade e Segurança, ative o SaveKey em Acessibilidade e o “System Events” para o SaveKey em Automação, e tente de novo.",
+  "A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.")

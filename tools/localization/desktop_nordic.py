@@ -105,5 +105,5 @@ N("quick_unlock_footer_mac",
   "SaveKey oppbevarer hovednøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, lese den fra nøkkelringen.",
   "SaveKey tek vare på hovudnøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, kvar gong før han blir brukt. Passordet ditt blir aldri lagra. Medan du er pålogga, kan andre program du køyrer, lese han frå nøkkelringen.")
 N("auto_type_not_allowed_mac",
-  "Autoskriving trenger tillatelse til å styre Macen din. Slå på SaveKey i Systeminnstillinger › Personvern og sikkerhet › Tilgjengelighet, og prøv igjen.",
-  "Autoskriving treng løyve til å styre Macen din. Slå på SaveKey i Systeminnstillingar › Personvern og tryggleik › Tilgjenge, og prøv igjen.")
+  "Autoskriving trenger to tillatelser på Macen din. I Systeminnstillinger › Personvern og sikkerhet slår du på SaveKey under Tilgjengelighet, og «System Events» for SaveKey under Automatisering, og prøver igjen.",
+  "Autoskriving treng to løyve på Macen din. I Systeminnstillingar › Personvern og tryggleik slår du på SaveKey under Tilgjenge, og «System Events» for SaveKey under Automatisering, og prøver igjen.")
