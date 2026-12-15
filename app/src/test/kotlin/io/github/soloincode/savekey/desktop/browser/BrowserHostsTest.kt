@@ -56,6 +56,22 @@ class BrowserHostsTest {
     }
 
     @Test
+    fun inTheFlatpakBrowsersStartSaveKeyWithFlatpakRun() {
+        val home = tmp.newFolder("home")
+        File(home, ".config/chromium").mkdirs()
+        // The sandbox's own config folder is not where the browsers look.
+        val sandboxConfig = File(home, ".var/app/io.github.soloincode.SaveKey/config")
+        val env = mapOf("XDG_CONFIG_HOME" to sandboxConfig.path)
+        val dir = File(sandboxConfig, "savekey/browser")
+        val hosts = BrowserHosts(BrowserHosts.Os.LINUX, home, "/app/lib/savekey/bin/SaveKey", dir, env::get, flatpakId = "io.github.soloincode.SaveKey")
+        assertEquals(listOf("Chromium"), hosts.install().map { it.name })
+        val manifest = json(File(home, ".config/chromium/NativeMessagingHosts/org.keepassxc.keepassxc_browser.json"))
+        val script = File(manifest["path"] as String)
+        assertEquals(File(dir, "savekey-browser"), script)
+        assertTrue(script.readText().contains("exec flatpak run --command=savekey io.github.soloincode.SaveKey --browser-proxy \"\$@\""))
+    }
+
+    @Test
     fun macUsesApplicationSupport() {
         val home = tmp.newFolder("home")
         File(home, "Library/Application Support/Microsoft Edge").mkdirs()

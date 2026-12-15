@@ -69,7 +69,8 @@ interface QuickUnlock {
         fun forThisComputer(): QuickUnlock {
             val os = java.lang.System.getProperty("os.name").lowercase()
             return when {
-                os.startsWith("linux") -> LinuxQuickUnlock()
+                // The Flatpak has no secret-tool or pkcheck: the same keyring and polkit, over D-Bus.
+                os.startsWith("linux") -> if (DBusQuickUnlock.inFlatpak) DBusQuickUnlock() else LinuxQuickUnlock()
                 os.startsWith("windows") -> WindowsQuickUnlock()
                 os.startsWith("mac") -> MacQuickUnlock()
                 else -> None

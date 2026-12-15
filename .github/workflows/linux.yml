@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Builds the universal Linux package, like InLines: one archive for every distribution, with
-# install.sh. The app brings its own Java runtime (the exact JDK in tools/jdk-version.txt).
-#   savekey-linux-x86_64    SaveKey-linux-x86_64.tar.gz
-#   savekey-linux-aarch64   SaveKey-linux-aarch64.tar.gz
-# Each one is installed and run in clean containers of several distributions before it counts.
+# install.sh. The app brings its own Java runtime (the exact JDK in tools/jdk-version.txt). The
+# Flatpak bundle is made from the same package.
+#   savekey-linux-x86_64    SaveKey-linux-x86_64.tar.gz, SaveKey-x86_64.flatpak
+#   savekey-linux-aarch64   SaveKey-linux-aarch64.tar.gz, SaveKey-aarch64.flatpak
+# Each one is installed and run in clean containers of several distributions, and the Flatpak in
+# Flatpak, before it counts.
 name: Linux
 
 on:
@@ -84,6 +86,12 @@ jobs:
       - name: Package
         run: sh tools/linux/package.sh ${{ matrix.arch }}
 
+      # In a fixed Debian, so every build uses the same Flatpak version (it writes it in the commit).
+      - name: Flatpak bundle
+        run: |
+          docker run --rm -v "$PWD:/work" -w /work -e SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" debian:trixie \
+            sh -c 'apt-get update -q >/dev/null && apt-get install -y -q flatpak librsvg2-common python3 >/dev/null && sh tools/flatpak/build.sh ${{ matrix.arch }}'
+
       - name: If a download failed, what Maven Central answers now
         if: failure()
         run: sh tools/ci/maven-central-status.sh
@@ -94,6 +102,8 @@ jobs:
           path: |
             dist/SaveKey-linux-${{ matrix.arch }}.tar.gz
             dist/SaveKey-linux-${{ matrix.arch }}.tar.gz.sha256
+            dist/SaveKey-${{ matrix.arch }}.flatpak
+            dist/SaveKey-${{ matrix.arch }}.flatpak.sha256
           if-no-files-found: error
 
   distros:
@@ -152,3 +162,33 @@ jobs:
           cp packaging/linux/test-package.sh .
           docker run --rm -v "$PWD:/work" "${{ matrix.image }}" \
             sh -c '${{ matrix.deps }} >/dev/null && sh /work/test-package.sh'
+
+  flatpak:
+    name: Runs as a Flatpak (${{ matrix.arch }})
+    needs: package
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86_64
+            os: ubuntu-24.04
+          - arch: aarch64
+            os: ubuntu-24.04-arm
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: savekey-linux-${{ matrix.arch }}
+      - name: Install Flatpak and the Freedesktop runtime from Flathub
+        run: |
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q flatpak >/dev/null
+          flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+          flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//26.08
+      - name: Install the bundle and run SaveKey's self-test in its sandbox
+        run: |
+          flatpak install --user -y --noninteractive --bundle SaveKey-${{ matrix.arch }}.flatpak
+          flatpak info --user io.github.soloincode.SaveKey
+          flatpak info --user --show-permissions io.github.soloincode.SaveKey
+          flatpak run io.github.soloincode.SaveKey --version
+          flatpak run io.github.soloincode.SaveKey --self-test

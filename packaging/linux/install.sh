@@ -92,10 +92,10 @@ deps_hint() {
         *suse*)
             echo "  sudo zypper install libX11-6 libXext6 libXi6 libXrender1 libXtst6 libfreetype6 libharfbuzz0 fontconfig libglvnd" ;;
         *alpine*)
-            echo "  SaveKey needs glibc; on Alpine use the Flatpak (SaveKey.flatpak)." ;;
+            echo "  SaveKey needs glibc; on Alpine use the Flatpak (SaveKey-$(uname -m).flatpak)." ;;
         *)
             echo "  Install libX11, libXext, libXi, libXrender, libXtst, FreeType, HarfBuzz, Fontconfig, libGL"
-            echo "  and libEGL with your package manager, or use the Flatpak (SaveKey.flatpak)." ;;
+            echo "  and libEGL with your package manager, or use the Flatpak (SaveKey-$(uname -m).flatpak)." ;;
     esac
 }
 # (The runtime finds its own libraries in its folders, so ldd looks there too.)
