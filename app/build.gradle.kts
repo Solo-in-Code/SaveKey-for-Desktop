@@ -68,6 +68,8 @@ compose.desktop {
             // The Java modules the app needs (./gradlew :app:suggestRuntimeModules), plus XML for
             // the KeePass engine and HTTP for website icons.
             modules("java.instrument", "java.naming", "java.net.http", "java.sql", "java.xml", "jdk.unsupported")
+            // macOS keeps its permissions (Accessibility for auto-type) by the app's ID.
+            macOS { bundleID = "io.github.soloincode.SaveKey" }
         }
     }
 }
