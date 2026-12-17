@@ -76,7 +76,8 @@ user name, Tab, password, Enter, into the window used before SaveKey:
 - **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.
 - **Linux, X11:** through the X server's XTEST extension.
 - **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
-- **macOS:** through System Events; macOS asks once for the Accessibility permission.
+- **macOS:** with SaveKey's own small helper (`tools/macos/savekey-type.swift`, built into the app),
+  characters as Unicode; macOS asks once whether SaveKey may control the app you fill into.
 
 ## Build it yourself
 

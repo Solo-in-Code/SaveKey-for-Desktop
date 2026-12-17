@@ -237,16 +237,7 @@ D("quick_unlock_footer_mac",
   "SaveKey conserva la chiave principale di questo database nel portachiavi di login e chiede Touch ID, o la password del Mac, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggerla dal portachiavi.",
   "O SaveKey guarda a chave mestra deste banco de dados nas suas chaves de início de sessão e pede o Touch ID, ou a senha do seu Mac, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem lê-la das chaves.",
   "O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves de início de sessão e pede o Touch ID, ou a palavra-passe do seu Mac, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem lê-la do porta-chaves.")
-D("auto_type_not_allowed_mac",
-  "Auto-Type braucht zwei Erlaubnisse auf deinem Mac. Schalte unter Systemeinstellungen › Datenschutz & Sicherheit SaveKey bei Bedienungshilfen ein und bei Automation „System Events“ für SaveKey, dann versuche es erneut.",
-  "La autoescritura necesita dos permisos en tu Mac. En Ajustes del Sistema › Privacidad y seguridad, activa SaveKey en Accesibilidad y «System Events» para SaveKey en Automatización, y vuelve a intentarlo.",
-  "La saisie automatique a besoin de deux autorisations sur votre Mac. Dans Réglages Système › Confidentialité et sécurité, activez SaveKey dans Accessibilité, et « System Events » pour SaveKey dans Automatisation, puis réessayez.",
-  "La digitazione automatica richiede due permessi sul Mac. In Impostazioni di Sistema › Privacy e sicurezza, attiva SaveKey in Accessibilità e «System Events» per SaveKey in Automazione, poi riprova.",
-  "A digitação automática precisa de duas permissões no seu Mac. Em Ajustes do Sistema › Privacidade e Segurança, ative o SaveKey em Acessibilidade e o “System Events” para o SaveKey em Automação, e tente de novo.",
-  "A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.")
 
-D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
-  "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")
 # Import on the start screen: a new database holding the export.
 D("import_into_new",
   "%1$d Einträge aus %2$s kommen in diese neue Datenbank, ihre Ordner als Gruppen.",

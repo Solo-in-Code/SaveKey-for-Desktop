@@ -368,7 +368,5 @@
     <string name="quick_unlock_reason">Låse opp en SaveKey-database</string>
     <string name="quick_unlock_footer_windows">SaveKey oppbevarer hovednøkkelen til denne databasen kryptert for Windows-kontoen din og ber om Windows Hello (ansikt, fingeravtrykk eller PIN) hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, dekryptere den.</string>
     <string name="quick_unlock_footer_mac">SaveKey oppbevarer hovednøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, lese den fra nøkkelringen.</string>
-    <string name="auto_type_not_allowed_mac">Autoskriving trenger to tillatelser på Macen din. I Systeminnstillinger › Personvern og sikkerhet slår du på SaveKey under Tilgjengelighet, og «System Events» for SaveKey under Automatisering, og prøver igjen.</string>
-    <string name="open_privacy_settings">Åpne Personvern og sikkerhet</string>
     <string name="import_into_new">%1$d oppføringer fra %2$s kommer i denne nye databasen, med mappene som grupper.</string>
 </resources>

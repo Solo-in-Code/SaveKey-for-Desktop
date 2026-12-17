@@ -33,7 +33,7 @@ interface AutoTyper {
         /**
          * This desktop's auto-type: on Linux, the Remote Desktop portal on Wayland (SaveKey itself
          * runs through XWayland there, whose XTEST reaches only other X11 apps) and XTEST on X11;
-         * SendInput on Windows; System Events on macOS.
+         * SendInput on Windows; SaveKey's own helper on macOS.
          */
         fun forThisDesktop(): AutoTyper {
             val os = System.getProperty("os.name").lowercase()
