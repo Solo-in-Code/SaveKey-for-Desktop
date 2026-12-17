@@ -345,7 +345,9 @@
     <string name="auto_type">Autoescritura</string>
     <string name="fill">Rellenar</string>
     <string name="auto_type_not_allowed">La autoescritura necesita permiso del escritorio para usar el teclado, y no se concedió. Vuelve a intentarlo para que se te pregunte de nuevo.</string>
-    <string name="auto_type_not_allowed_mac">La autoescritura necesita tu permiso para que SaveKey controle tu Mac. En Ajustes del Sistema › Privacidad y seguridad › Accesibilidad, activa SaveKey y vuelve a intentarlo.</string>
+    <string name="auto_type_not_allowed_mac">La autoescritura necesita tu permiso para que SaveKey controle la app que rellenas. Haz clic en «Abrir Privacidad y seguridad», da permiso a SaveKey allí y después cierra SaveKey y vuelve a abrirlo.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey no tiene permiso para controlar %1$s. Haz clic en «Abrir Privacidad y seguridad», permite que SaveKey controle %1$s y después cierra SaveKey y vuelve a abrirlo.</string>
+    <string name="auto_type_stopped_mac">La autoescritura se detuvo: la app que rellenas tiene que seguir delante mientras SaveKey escribe. Si macOS preguntó si SaveKey puede controlarla, permítelo y vuelve a intentarlo.</string>
     <string name="open_privacy_settings">Abrir Privacidad y seguridad</string>
     <string name="auto_type_unavailable">La autoescritura no está disponible en este escritorio.</string>
     <string name="import_and_export">Importar y exportar</string>

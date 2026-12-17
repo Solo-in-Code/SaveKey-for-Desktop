@@ -34,7 +34,7 @@ class AutoTypeWindowsMacTest {
         Action.Delay(250),
     )
 
-    private class Recorder(val answer: Pair<Int, ByteArray>?) : QuickUnlock.Commands {
+    private class Recorder(var answer: Pair<Int, ByteArray>?) : QuickUnlock.Commands {
         val ran = mutableListOf<Pair<List<String>, String?>>()
         override fun run(command: List<String>, input: ByteArray?, interactive: Boolean): Pair<Int, ByteArray>? {
             ran += command to input?.toString(Charsets.UTF_8)
@@ -96,22 +96,38 @@ class AutoTypeWindowsMacTest {
     fun macRunsTheHelperWithTheScriptOnStandardInput() {
         val helper = tmp.newFile("savekey-type").apply { setExecutable(true) }
         val ok = Recorder(0 to "ok\n".toByteArray())
-        val typer = MacAutoTyper(ok, helper)
+        val typer = MacAutoTyper(ok, helper, saveKey = 42)
         assertTrue(typer.isAvailable())
+        assertTrue(typer.hidesSaveKey)
         assertEquals(AutoTyper.Result.OK, typer.prepare())
         assertEquals(AutoTyper.Result.OK, typer.type(listOf(Action.Text("secret"))))
-        // First the permission check (nothing to type), then the typing. Only the helper's path on its
-        // command line; what is typed goes on standard input.
+        // First the permission check (nothing to type), then the typing: SaveKey (process 42) steps
+        // aside first. Only the helper's path on its command line; what is typed goes on standard input.
         assertEquals(2, ok.ran.size)
         assertEquals(listOf(helper.path) to "", ok.ran.first())
         assertEquals(listOf(helper.path), ok.ran.last().first)
-        assertEquals("text ${Base64.getEncoder().encodeToString("secret".toByteArray())}\n", ok.ran.last().second)
+        assertEquals("away 42\ntext ${Base64.getEncoder().encodeToString("secret".toByteArray())}\n", ok.ran.last().second)
         assertEquals(AutoTyper.Result.UNAVAILABLE, MacAutoTyper(Recorder(1 to ByteArray(0)), helper).type(emptyList()))
-        // Without the Mac's permission: nothing typed, and SaveKey says so before its window steps aside.
+        // Without the Mac's permission: nothing typed, and SaveKey says so before it steps aside.
         val refused = Recorder(3 to "noaccess\n".toByteArray())
-        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(refused, helper).prepare())
+        val refusing = MacAutoTyper(refused, helper)
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, refusing.prepare())
         assertEquals("", refused.ran.single().second)
-        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(refused, helper).type(listOf(Action.Text("secret"))))
+        assertEquals(null, refusing.refusedApp)
+        // macOS 27.3: allowed for chosen apps, not this one; the helper names it.
+        val notThisApp = MacAutoTyper(Recorder(3 to "noaccess Safari Technology Preview\n".toByteArray()), helper)
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, notThisApp.type(listOf(Action.Text("secret"))))
+        assertEquals("Safari Technology Preview", notThisApp.refusedApp)
+        // The app being filled into left the front: the helper stopped.
+        assertEquals(AutoTyper.Result.STOPPED, MacAutoTyper(Recorder(3 to "stopped\n".toByteArray()), helper).type(listOf(Action.Text("secret"))))
+        // A later success forgets the refused app.
+        val again = Recorder(3 to "noaccess Mail\n".toByteArray())
+        val later = MacAutoTyper(again, helper)
+        later.type(emptyList())
+        assertEquals("Mail", later.refusedApp)
+        again.answer = 0 to "ok\n".toByteArray()
+        assertEquals(AutoTyper.Result.OK, later.type(emptyList()))
+        assertEquals(null, later.refusedApp)
         // The packaged app's copy may not be marked runnable: SaveKey runs a copy of its own.
         // (Windows has no such mark: every file there counts as runnable.)
         if (!os.startsWith("windows")) {

@@ -15,7 +15,14 @@ import java.security.SecureRandom
  * by key): call it off the UI thread.
  */
 interface AutoTyper {
-    enum class Result { OK, NOT_ALLOWED, UNAVAILABLE }
+    /** STOPPED: the app being filled into left the front while SaveKey typed (macOS), so it stopped. */
+    enum class Result { OK, NOT_ALLOWED, UNAVAILABLE, STOPPED }
+
+    /**
+     * Whether [type] moves SaveKey out of the way itself (macOS: hidden, as ⌘H does, which brings
+     * back the app used before it). Otherwise SaveKey's window is minimized before [type].
+     */
+    val hidesSaveKey: Boolean get() = false
 
     /** Whether this desktop offers auto-type at all (cheap; no prompt). */
     fun isAvailable(): Boolean

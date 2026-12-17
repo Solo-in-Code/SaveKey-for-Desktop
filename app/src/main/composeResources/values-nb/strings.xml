@@ -345,7 +345,9 @@
     <string name="auto_type">Autoskriving</string>
     <string name="fill">Fyll ut</string>
     <string name="auto_type_not_allowed">Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.</string>
-    <string name="auto_type_not_allowed_mac">Autoskriving trenger tillatelsen din til at SaveKey kan styre Macen. I Systeminnstillinger › Personvern og sikkerhet › Tilgjengelighet slår du på SaveKey, og prøver igjen.</string>
+    <string name="auto_type_not_allowed_mac">Autoskriving trenger tillatelsen din til at SaveKey kan styre appen du fyller ut i. Klikk på «Åpne Personvern og sikkerhet», gi SaveKey tilgang der, og start SaveKey på nytt.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey har ikke lov til å styre %1$s. Klikk på «Åpne Personvern og sikkerhet», la SaveKey styre %1$s, og start SaveKey på nytt.</string>
+    <string name="auto_type_stopped_mac">Autoskrivingen stoppet: Appen du fyller ut i, må være i forgrunnen mens SaveKey skriver. Hvis macOS spurte om SaveKey kan styre den, tillat det og prøv igjen.</string>
     <string name="open_privacy_settings">Åpne Personvern og sikkerhet</string>
     <string name="auto_type_unavailable">Autoskriving er ikke tilgjengelig på dette skrivebordet.</string>
     <string name="import_and_export">Import og eksport</string>

@@ -345,7 +345,9 @@
     <string name="auto_type">Auto-Type</string>
     <string name="fill">Ausfüllen</string>
     <string name="auto_type_not_allowed">Auto-Type braucht die Erlaubnis des Desktops, die Tastatur zu verwenden, und sie wurde nicht erteilt. Versuche es noch einmal, um erneut gefragt zu werden.</string>
-    <string name="auto_type_not_allowed_mac">Auto-Type braucht deine Erlaubnis, dass SaveKey deinen Mac steuern darf. Schalte SaveKey unter Systemeinstellungen › Datenschutz &amp; Sicherheit › Bedienungshilfen ein und versuche es dann erneut.</string>
+    <string name="auto_type_not_allowed_mac">Auto-Type braucht deine Erlaubnis, dass SaveKey die App steuern darf, in die du ausfüllst. Klicke auf „Datenschutz &amp; Sicherheit öffnen“, erlaube es SaveKey dort, beende dann SaveKey und öffne es erneut.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey darf %1$s nicht steuern. Klicke auf „Datenschutz &amp; Sicherheit öffnen“, erlaube SaveKey, %1$s zu steuern, beende dann SaveKey und öffne es erneut.</string>
+    <string name="auto_type_stopped_mac">Auto-Type wurde gestoppt: Die App, in die du ausfüllst, muss vorne bleiben, während SaveKey tippt. Falls macOS gefragt hat, ob SaveKey sie steuern darf, erlaube es und versuche es dann erneut.</string>
     <string name="open_privacy_settings">Datenschutz &amp; Sicherheit öffnen</string>
     <string name="auto_type_unavailable">Auto-Type ist auf diesem Desktop nicht verfügbar.</string>
     <string name="import_and_export">Import und Export</string>

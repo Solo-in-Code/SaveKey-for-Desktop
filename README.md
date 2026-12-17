@@ -77,8 +77,10 @@ user name, Tab, password, Enter, into the window used before SaveKey:
 - **Linux, X11:** through the X server's XTEST extension.
 - **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
 - **macOS:** with SaveKey's own small helper (`tools/macos/savekey-type.swift`, built into the app),
-  characters as Unicode. It needs SaveKey switched on in System Settings › Privacy & Security ›
-  Accessibility: the first Fill asks macOS to show its request and puts SaveKey in that list.
+  characters as Unicode. SaveKey steps aside as ⌘H does, so the app you were in comes back, and
+  stops if another app comes to the front. It needs SaveKey allowed in System Settings › Privacy &
+  Security: under System & App Protection Override from macOS 27.3 (the whole Mac, or chosen apps
+  such as Safari), under Accessibility before.
 
 ## Build it yourself
 

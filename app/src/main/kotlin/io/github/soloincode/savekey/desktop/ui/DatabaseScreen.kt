@@ -123,6 +123,8 @@ import org.jetbrains.compose.resources.StringResource
 import io.github.soloincode.savekey.desktop.resources.auto_type
 import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed
 import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed_mac
+import io.github.soloincode.savekey.desktop.resources.auto_type_not_allowed_mac_app
+import io.github.soloincode.savekey.desktop.resources.auto_type_stopped_mac
 import io.github.soloincode.savekey.desktop.data.MacAutoTyper
 import io.github.soloincode.savekey.desktop.resources.auto_type_unavailable
 import io.github.soloincode.savekey.desktop.resources.fill
@@ -176,36 +178,45 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
 
     // Auto-type: where the desktop offers it (Wayland's portal, X11, Windows, macOS).
     val autoTypeHere by produceState(false) { value = withContext(Dispatchers.IO) { state.autoTyper.isAvailable() } }
-    var autoTypeMessage by remember { mutableStateOf<StringResource?>(null) }
+    // A message after auto-type, with the app it names (macOS: the app SaveKey may not control).
+    var autoTypeMessage by remember { mutableStateOf<Pair<StringResource, String?>?>(null) }
     val autoTypeScope = rememberCoroutineScope()
     val autoTypeShortcut = if (System.getProperty("os.name").orEmpty().startsWith("Mac")) "⌘⇧V" else "Ctrl+Shift+V"
+    fun autoTypeProblem(result: AutoTyper.Result): Pair<StringResource, String?> {
+        val mac = state.autoTyper as? MacAutoTyper
+        return when {
+            result == AutoTyper.Result.NOT_ALLOWED && mac?.refusedApp != null -> Res.string.auto_type_not_allowed_mac_app to mac.refusedApp
+            result == AutoTyper.Result.NOT_ALLOWED && mac != null -> Res.string.auto_type_not_allowed_mac to null
+            result == AutoTyper.Result.NOT_ALLOWED -> Res.string.auto_type_not_allowed to null
+            result == AutoTyper.Result.STOPPED -> Res.string.auto_type_stopped_mac to null
+            else -> Res.string.auto_type_unavailable to null
+        }
+    }
     fun autoType(e: KPEntry) {
         val sequence = AutoTypeSequence.sequenceFor(e) ?: return
         // The values as they are now; typed after SaveKey's window is out of the way.
         val actions = AutoTypeSequence.actions(sequence, e)
         autoTypeScope.launch {
-            when (withContext(Dispatchers.IO) { state.autoTyper.prepare() }) {
-                AutoTyper.Result.OK -> {
-                    state.minimizeWindow()
-                    delay(700)
-                    val typed = withContext(Dispatchers.IO) {
-                        // Closed after each use: GNOME shows a "remote control" mark while it is open; the
-                        // desktop's remembered permission makes the next one silent.
-                        state.autoTyper.type(actions).also { state.autoTyper.close() }
-                    }
-                    if (typed != AutoTyper.Result.OK) {
-                        // SaveKey's window is minimized: bring it back, or the message would go unseen.
-                        state.bringToFront()
-                        autoTypeMessage = when {
-                            typed == AutoTyper.Result.NOT_ALLOWED && state.autoTyper is MacAutoTyper -> Res.string.auto_type_not_allowed_mac
-                            typed == AutoTyper.Result.NOT_ALLOWED -> Res.string.auto_type_not_allowed
-                            else -> Res.string.auto_type_unavailable
-                        }
-                    }
-                }
-                AutoTyper.Result.NOT_ALLOWED -> autoTypeMessage =
-                    if (state.autoTyper is MacAutoTyper) Res.string.auto_type_not_allowed_mac else Res.string.auto_type_not_allowed
-                AutoTyper.Result.UNAVAILABLE -> autoTypeMessage = Res.string.auto_type_unavailable
+            val ready = withContext(Dispatchers.IO) { state.autoTyper.prepare() }
+            if (ready != AutoTyper.Result.OK) {
+                autoTypeMessage = autoTypeProblem(ready)
+                return@launch
+            }
+            // On macOS SaveKey's helper hides SaveKey itself (a minimized window would leave SaveKey
+            // the app in front, with the keyboard); elsewhere the window is minimized here.
+            if (!state.autoTyper.hidesSaveKey) {
+                state.minimizeWindow()
+                delay(700)
+            }
+            val typed = withContext(Dispatchers.IO) {
+                // Closed after each use: GNOME shows a "remote control" mark while it is open; the
+                // desktop's remembered permission makes the next one silent.
+                state.autoTyper.type(actions).also { state.autoTyper.close() }
+            }
+            if (typed != AutoTyper.Result.OK) {
+                // SaveKey's window is out of the way: bring it back, or the message would go unseen.
+                state.bringToFront()
+                autoTypeMessage = autoTypeProblem(typed)
             }
         }
     }
@@ -704,14 +715,15 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         )
         null -> {}
     }
-    autoTypeMessage?.let {
+    autoTypeMessage?.let { (message, app) ->
         val typer = state.autoTyper
-        if (it == Res.string.auto_type_not_allowed_mac && typer is MacAutoTyper) {
+        val text = if (app != null) stringResource(message, app) else stringResource(message)
+        if (typer is MacAutoTyper && (message == Res.string.auto_type_not_allowed_mac || message == Res.string.auto_type_not_allowed_mac_app)) {
             // The Mac's settings page for the permission, one click away.
             AlertDialog(
                 onDismissRequest = { autoTypeMessage = null },
                 title = { Text(stringResource(Res.string.auto_type)) },
-                text = { Text(stringResource(it)) },
+                text = { Text(text) },
                 confirmButton = {
                     TextButton(onClick = { autoTypeMessage = null; typer.openPrivacySettings() }, modifier = Modifier.testTag("open privacy settings")) {
                         Text(stringResource(Res.string.open_privacy_settings))
@@ -719,7 +731,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 },
                 dismissButton = { TextButton(onClick = { autoTypeMessage = null }, modifier = Modifier.testTag("ok")) { Text(stringResource(Res.string.ok)) } },
             )
-        } else MessageDialog(stringResource(Res.string.auto_type), stringResource(it), onDismiss = { autoTypeMessage = null })
+        } else MessageDialog(stringResource(Res.string.auto_type), text, onDismiss = { autoTypeMessage = null })
     }
 }
 

@@ -345,7 +345,9 @@
     <string name="auto_type">Digitação automática</string>
     <string name="fill">Preencher</string>
     <string name="auto_type_not_allowed">A digitação automática precisa da permissão da área de trabalho para usar o teclado, e ela não foi concedida. Tente de novo para ser perguntado outra vez.</string>
-    <string name="auto_type_not_allowed_mac">A digitação automática precisa da sua permissão para o SaveKey controlar o seu Mac. Em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade, ative o SaveKey e tente de novo.</string>
+    <string name="auto_type_not_allowed_mac">A digitação automática precisa da sua permissão para o SaveKey controlar o app que você preenche. Clique em “Abrir Privacidade e Segurança”, permita o SaveKey lá e depois feche o SaveKey e abra-o de novo.</string>
+    <string name="auto_type_not_allowed_mac_app">O SaveKey não tem permissão para controlar %1$s. Clique em “Abrir Privacidade e Segurança”, permita que o SaveKey controle %1$s e depois feche o SaveKey e abra-o de novo.</string>
+    <string name="auto_type_stopped_mac">A digitação automática parou: o app que você preenche precisa ficar na frente enquanto o SaveKey digita. Se o macOS perguntou se o SaveKey pode controlá-lo, permita e tente de novo.</string>
     <string name="open_privacy_settings">Abrir Privacidade e Segurança</string>
     <string name="auto_type_unavailable">A digitação automática não está disponível nesta área de trabalho.</string>
     <string name="import_and_export">Importar e exportar</string>

@@ -9,9 +9,10 @@ import java.util.Base64
 
 /**
  * macOS: types through SaveKey's own helper, `savekey-type` (tools/macos/savekey-type.swift, built
- * into SaveKey.app), which posts keyboard events to the app in front. macOS lets it only once the
- * person has allowed SaveKey to control the Mac (Privacy & Security › Accessibility); the helper
- * checks that first and answers "noaccess" without it, after asking macOS to show its request.
+ * into SaveKey.app). The helper hides SaveKey, as ⌘H does, so the app used before it comes back to
+ * the front, and posts keyboard events to that app; it stops if another app comes to the front.
+ * macOS lets it once the person has allowed SaveKey to control the Mac (Accessibility before macOS
+ * 27.3), or from 27.3 to control the Mac or chosen apps (System & App Protection Override).
  * Characters go as Unicode, whatever the keyboard layout. What is typed goes to the helper on
  * standard input, never on its command line.
  */
@@ -21,7 +22,16 @@ class MacAutoTyper(
     private val helper: File? = System.getProperty("compose.application.resources.dir")?.let { File(it, "savekey-type") },
     /** Where a runnable copy goes when the app's own isn't marked runnable (the packaging drops that mark). */
     private val cache: File = File(AppDirs.cache, "bin"),
+    /** SaveKey's own process, which the helper hides while it types. */
+    private val saveKey: Long = ProcessHandle.current().pid(),
 ) : AutoTyper {
+    /** After a refusal: the app macOS doesn't let SaveKey control (macOS 27.3 and later), when known. */
+    @Volatile
+    var refusedApp: String? = null
+        private set
+
+    override val hidesSaveKey get() = true
+
     /** The helper as it can be run: the app's own, or a copy only this user can read and run. */
     private fun runnable(): File? {
         val h = helper?.takeIf { it.isFile } ?: return null
@@ -47,26 +57,35 @@ class MacAutoTyper(
 
     override fun isAvailable() = helper?.isFile == true
 
-    /** Before SaveKey's window steps aside: whether macOS lets SaveKey type (the helper with nothing to type). */
+    /** Before SaveKey steps aside: whether macOS lets SaveKey type at all (the helper with nothing to type). */
     override fun prepare() = run(ByteArray(0))
 
     override fun type(actions: List<Action>): AutoTyper.Result {
-        val script = script(actions).toByteArray(Charsets.UTF_8)
+        val script = ("away $saveKey\n" + script(actions)).toByteArray(Charsets.UTF_8)
         return try { run(script) } finally { script.fill(0) }
     }
 
     private fun run(script: ByteArray): AutoTyper.Result {
+        refusedApp = null
         val path = runnable() ?: return AutoTyper.Result.UNAVAILABLE
         val (code, output) = commands.run(listOf(path.path), script, interactive = true) ?: return AutoTyper.Result.UNAVAILABLE
         val answer = String(output, Charsets.UTF_8).trim()
         return when {
             code == 0 && answer == "ok" -> AutoTyper.Result.OK
             answer == "noaccess" -> AutoTyper.Result.NOT_ALLOWED
+            answer.startsWith("noaccess ") -> {
+                refusedApp = answer.removePrefix("noaccess ").trim().ifEmpty { null }
+                AutoTyper.Result.NOT_ALLOWED
+            }
+            answer == "stopped" -> AutoTyper.Result.STOPPED
             else -> AutoTyper.Result.UNAVAILABLE
         }
     }
 
-    /** The Mac's settings page where SaveKey is switched on (Privacy & Security › Accessibility). */
+    /**
+     * The Mac's settings page where SaveKey is allowed (Privacy & Security › Accessibility; from
+     * macOS 27.3 this opens System & App Protection Override).
+     */
     fun openPrivacySettings() {
         commands.run(listOf("open", "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"), null, false)
     }

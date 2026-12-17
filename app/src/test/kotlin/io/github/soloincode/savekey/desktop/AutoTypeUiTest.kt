@@ -74,11 +74,15 @@ class AutoTypeUiTest {
         return tmp.newFile("Home.kdbx").apply { writeBytes(Kdbx.save(db, key)) }
     }
 
-    private class FakeTyper(var answer: AutoTyper.Result = AutoTyper.Result.OK) : AutoTyper {
+    private class FakeTyper(
+        var answer: AutoTyper.Result = AutoTyper.Result.OK,
+        var typedAnswer: AutoTyper.Result = AutoTyper.Result.OK,
+        override val hidesSaveKey: Boolean = false,
+    ) : AutoTyper {
         val typed = mutableListOf<List<AutoTypeSequence.Action>>()
         override fun isAvailable() = true
         override fun prepare() = answer
-        override fun type(actions: List<AutoTypeSequence.Action>): AutoTyper.Result { typed += actions; return AutoTyper.Result.OK }
+        override fun type(actions: List<AutoTypeSequence.Action>): AutoTyper.Result { typed += actions; return typedAnswer }
     }
 
     private fun ComposeUiTest.opened(typer: AutoTyper): AppState {
@@ -134,6 +138,28 @@ class AutoTypeUiTest {
             .assertExists()
         assertEquals("nothing typed, the window stays", 0, minimized)
         assertTrue(typer.typed.isEmpty())
+        onNodeWithTag("ok").performClick()
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun aTyperThatHidesSaveKeyItselfLeavesTheWindowAlone() = runComposeUiTest {
+        // macOS: SaveKey's helper hides SaveKey (a minimized window would leave SaveKey in front).
+        val typer = FakeTyper(typedAnswer = AutoTyper.Result.STOPPED, hidesSaveKey = true)
+        val state = opened(typer)
+        var minimized = 0
+        var broughtBack = 0
+        state.minimizeWindow = { minimized++ }
+        state.bringToFront = { broughtBack++ }
+        onNodeWithText("Mail").performClick()
+        onNodeWithTag("auto-type").performClick()
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithTag("ok").fetchSemanticsNodes().isNotEmpty() }
+        assertEquals(0, minimized)
+        assertEquals(1, typer.typed.size)
+        // It stopped when the app being filled into left the front: SaveKey comes back and says so.
+        assertEquals(1, broughtBack)
+        onNodeWithText("Auto-type stopped: the app you fill into has to stay in front while SaveKey types. " +
+            "If macOS asked whether SaveKey may control it, allow that, then try again.").assertExists()
         onNodeWithTag("ok").performClick()
         onNodeWithText("Lock").performClick()
     }
