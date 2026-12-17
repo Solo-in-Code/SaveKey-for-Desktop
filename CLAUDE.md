@@ -53,6 +53,10 @@ to the one that asked (for example an engine change for Desktop is an issue in S
   once.
 - **Keys and secrets:** never ask for or handle private keys or their passwords. The owner creates
   keys, sets secrets and pushes tags; only public fingerprints go into the repository.
+- **Releases** ([RELEASING.md](RELEASING.md)): a version tag makes a draft release on GitHub; the
+  release key stays on the owner's computer, where `tools/release/sign-release.sh` signs
+  `SHA256SUMS`, and the owner publishes. `python3 tools/release/version.py set <version>` and the
+  notes in `CHANGELOG.md` come first.
 - **Licence:** AGPL-3.0-or-later; the SaveKey logo is all rights reserved (`branding/README.md`).
 - **Reproducible builds,** checked in CI (`reproducible.yml`); dependencies only from Maven Central
   (androidx from Google Maven), pinned in `gradle/verification-metadata.xml`.

@@ -89,3 +89,20 @@ jobs:
         run: sh tools/core-sync/sync.sh --check
       - name: Every text is translated, and the translations are up to date
         run: python3 tools/localization/make_strings.py --check
+
+  release-key:
+    name: The release key is the README's
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # packaging/release-key.asc holds one public key (sign-release.sh refuses more), and the
+      # README shows its fingerprint, in groups of four as gpg --fingerprint does (RELEASING.md).
+      - name: One key, whose fingerprint the README shows
+        run: |
+          fingerprint=$(sh tools/release/sign-release.sh fingerprint)
+          shown=$(echo "$fingerprint" | sed 's/..../& /g; s/ $//; s/^\(\([^ ]* \)\{5\}\)/\1 /')
+          echo "$shown"
+          grep -qF "$shown" README.md || { echo "::error::README.md doesn't show the release key's fingerprint ($shown)."; exit 1; }

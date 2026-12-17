@@ -14,12 +14,15 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The Release workflow builds its Linux downloads with this one.
+  workflow_call:
 
 permissions:
   contents: read
 
+# Per workflow too: run by Release, it is "Release-linux-…", and doesn't stop the push's own run.
 concurrency:
-  group: linux-${{ github.ref }}
+  group: ${{ github.workflow }}-linux-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

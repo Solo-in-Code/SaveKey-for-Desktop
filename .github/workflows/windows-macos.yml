@@ -3,7 +3,8 @@
 # tools/jdk-version.txt), checked by the app's self-test on the system it was built on.
 #   savekey-windows-x86_64   the SaveKey folder: run SaveKey.exe
 #   savekey-macos-aarch64    SaveKey-macos-aarch64.zip with SaveKey.app (Apple silicon)
-# Not installers and not signed yet: for trying SaveKey before its first release.
+# Not installers, and not signed by Microsoft or Apple. The Release workflow publishes these same
+# builds (the Windows folder as a zip).
 name: Windows and macOS
 
 on:
@@ -12,12 +13,15 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  # The Release workflow builds its Windows and Mac downloads with this one.
+  workflow_call:
 
 permissions:
   contents: read
 
+# Per workflow too: run by Release, it doesn't stop the push's own run.
 concurrency:
-  group: windows-macos-${{ github.ref }}
+  group: ${{ github.workflow }}-windows-macos-${{ github.ref }}
   cancel-in-progress: true
 
 defaults:
@@ -112,6 +116,9 @@ jobs:
           # The packaging drops the file's "runnable" mark; SaveKey runs a copy of its own (MacAutoTyper).
           test -f "$app/Contents/app/resources/savekey-type"
           file "$app/Contents/app/resources/savekey-type"
+          # Built for every Mac with Apple silicon (macOS 11 and later), whatever macOS built it.
+          vtool -show-build "$app/Contents/app/resources/savekey-type" | tee helper-build.txt
+          grep -q "minos 11.0" helper-build.txt
           icon=$(plutil -extract CFBundleIconFile raw "$app/Contents/Info.plist")
           echo "CFBundleIconFile: $icon"
           cmp "$app/Contents/Resources/${icon%.icns}.icns" branding/macos/SaveKey.icns

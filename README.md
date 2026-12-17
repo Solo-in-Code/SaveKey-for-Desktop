@@ -6,12 +6,52 @@ A KeePass (KDBX) password manager for Linux, Windows and macOS. It joins
 database on every device; [InLines](https://github.com/Solo-in-Code/InLines) can keep that database
 in step between your own devices.
 
-Work in progress: nothing is released yet. [FEATURES.md](https://github.com/Solo-in-Code/SaveKey-for-Iphone/blob/main/FEATURES.md) shows what each SaveKey app
-has, with SaveKey for iPhone as the reference.
+Releases go on the [Releases page](https://github.com/Solo-in-Code/SaveKey-for-Desktop/releases), from
+1.0.0 on: see [Install](#install). Every push also makes [test builds](#test-builds-from-github).
+[FEATURES.md](https://github.com/Solo-in-Code/SaveKey-for-Iphone/blob/main/FEATURES.md) shows what each
+SaveKey app has, with SaveKey for iPhone as the reference.
 
 - **Engine:** the KeePass engine of SaveKey for Android (`core/`, plain Kotlin), copied unchanged.
 - **App:** Kotlin and Compose for Desktop, with its own Java runtime inside.
 - **Linux:** a universal package for every distribution, like InLines.
+
+## Install
+
+Each release on the [Releases page](https://github.com/Solo-in-Code/SaveKey-for-Desktop/releases) has a
+download for every system:
+
+- **Linux,** any distribution: `SaveKey-<version>-linux-x86_64.tar.gz` (or `-aarch64` for ARM64).
+  Unpack it and run `install.sh`, as below for test builds:
+
+  ```sh
+  tar xzf SaveKey-*-linux-x86_64.tar.gz && cd SaveKey-linux-x86_64 && sh install.sh
+  ```
+
+  Or the Flatpak: `flatpak install --user SaveKey-<version>-x86_64.flatpak` (see [Flatpak](#flatpak)).
+- **Windows 10 and 11:** unpack `SaveKey-<version>-windows-x86_64.zip` anywhere and run `SaveKey.exe`
+  in its `SaveKey` folder. SaveKey isn't signed by Microsoft yet: the first time, if Windows says it
+  protected your PC, choose **More info › Run anyway**.
+- **Mac** with Apple silicon: unzip `SaveKey-<version>-macos-aarch64.zip` and move SaveKey to
+  Applications. SaveKey isn't signed by Apple yet, so the first time macOS won't open it: open
+  **System Settings › Privacy & Security**, press **Open Anyway** next to SaveKey, and confirm.
+
+### Checking a download
+
+`SHA256SUMS` lists every file's SHA-256, and `SHA256SUMS.asc` is its signature with SaveKey for
+Desktop's release key, made on the maintainer's own computer ([RELEASING.md](RELEASING.md)). The key
+is [`packaging/release-key.asc`](packaging/release-key.asc), "SaveKey for Desktop releases",
+fingerprint `0427 2196 A378 BAEA 4EBC  218B 2333 3944 E135 2D3F` (each release's notes show it too). With GnuPG:
+
+```sh
+gpg --import release-key.asc
+gpg --verify SHA256SUMS.asc SHA256SUMS     # Good signature from "SaveKey for Desktop releases"
+sha256sum -c --ignore-missing SHA256SUMS   # each file you downloaded: OK
+```
+
+On Windows, `Get-FileHash SaveKey-<version>-windows-x86_64.zip` in PowerShell shows the SHA-256 to
+compare with its line in `SHA256SUMS`; on a Mac, `shasum -a 256 SaveKey-<version>-macos-aarch64.zip`.
+The Linux package and Flatpak are also reproducible: building the release's source gives the same
+files, byte for byte (see [Build it yourself](#build-it-yourself)).
 
 ## Test builds from GitHub
 
