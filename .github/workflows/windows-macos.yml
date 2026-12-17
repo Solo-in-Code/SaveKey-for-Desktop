@@ -104,13 +104,14 @@ jobs:
           cat self-test.txt
           exit $code
 
-      # Without the first, macOS refuses auto-type's System Events without asking; without the icon,
-      # the Dock shows Compose's default one.
-      - name: The Mac app explains why it uses System Events, and has SaveKey's icon
+      # Auto-type's typing helper, and SaveKey's icon (without it, the Dock shows Compose's own).
+      - name: The Mac app has its typing helper and SaveKey's icon
         if: runner.os == 'macOS'
         run: |
           app=app/build/compose/binaries/main/app/SaveKey.app
-          plutil -extract NSAppleEventsUsageDescription raw "$app/Contents/Info.plist"
+          # The packaging drops the file's "runnable" mark; SaveKey runs a copy of its own (MacAutoTyper).
+          test -f "$app/Contents/app/resources/savekey-type"
+          file "$app/Contents/app/resources/savekey-type"
           icon=$(plutil -extract CFBundleIconFile raw "$app/Contents/Info.plist")
           echo "CFBundleIconFile: $icon"
           cmp "$app/Contents/Resources/${icon%.icns}.icns" branding/macos/SaveKey.icns

@@ -375,6 +375,10 @@
     <string name="auto_type">Auto-type</string>
     <string name="fill">Fill</string>
     <string name="auto_type_not_allowed">Auto-type needs the desktop’s permission to use the keyboard, and it wasn’t given. Try again to be asked again.</string>
+    <string name="auto_type_not_allowed_mac">Auto-type needs your permission for SaveKey to control the app you fill into. Click Open Privacy &amp; Security, allow SaveKey there, then quit SaveKey and open it again.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey isn’t allowed to control %1$s. Click Open Privacy &amp; Security, allow SaveKey to control %1$s, then quit SaveKey and open it again.</string>
+    <string name="auto_type_stopped_mac">Auto-type stopped: the app you fill into has to stay in front while SaveKey types. If macOS asked whether SaveKey may control it, allow that, then try again.</string>
+    <string name="open_privacy_settings">Open Privacy &amp; Security</string>
     <string name="auto_type_unavailable">Auto-type isn’t available on this desktop.</string>
     <!-- Import and export (Database settings) -->
     <string name="import_and_export">Import and export</string>
@@ -399,7 +403,5 @@
     <string name="quick_unlock_reason">Unlock a SaveKey database</string>
     <string name="quick_unlock_footer_windows">SaveKey keeps this database’s master key encrypted for your Windows account and asks for Windows Hello (face, fingerprint or PIN) each time before using it. Your password is never stored. While you are signed in, other programs you run can decrypt it.</string>
     <string name="quick_unlock_footer_mac">SaveKey keeps this database’s master key in your login keychain and asks for Touch ID, or your Mac’s password, each time before using it. Your password is never stored. While you are logged in, other programs you run can read it from the keychain.</string>
-    <string name="auto_type_not_allowed_mac">Auto-type needs two permissions on your Mac. In System Settings › Privacy &amp; Security, turn on SaveKey under Accessibility, and System Events for SaveKey under Automation, then try again.</string>
-    <string name="open_privacy_settings">Open Privacy &amp; Security</string>
     <string name="import_into_new">%1$d entries from %2$s go into this new database, with its folders as groups.</string>
 </resources>

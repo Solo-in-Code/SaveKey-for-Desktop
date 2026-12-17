@@ -127,6 +127,30 @@ D("auto_type_not_allowed",
   "La digitazione automatica richiede il permesso del desktop per usare la tastiera, che non è stato concesso. Riprova per ricevere di nuovo la richiesta.",
   "A digitação automática precisa da permissão da área de trabalho para usar o teclado, e ela não foi concedida. Tente de novo para ser perguntado outra vez.",
   "A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.")
+# macOS: SaveKey has to be allowed to control the Mac, or (from macOS 27.3) the app it fills into.
+D("auto_type_not_allowed_mac",
+  "Auto-Type braucht deine Erlaubnis, dass SaveKey die App steuern darf, in die du ausfüllst. Klicke auf „Datenschutz & Sicherheit öffnen“, erlaube es SaveKey dort, beende dann SaveKey und öffne es erneut.",
+  "La autoescritura necesita tu permiso para que SaveKey controle la app que rellenas. Haz clic en «Abrir Privacidad y seguridad», da permiso a SaveKey allí y después cierra SaveKey y vuelve a abrirlo.",
+  "La saisie automatique a besoin de votre autorisation pour que SaveKey contrôle l'app que vous remplissez. Cliquez sur « Ouvrir Confidentialité et sécurité », autorisez SaveKey, puis quittez SaveKey et rouvrez-le.",
+  "La digitazione automatica richiede il tuo permesso perché SaveKey controlli l'app che compili. Fai clic su «Apri Privacy e sicurezza», consenti l'accesso a SaveKey, poi esci da SaveKey e riaprilo.",
+  "A digitação automática precisa da sua permissão para o SaveKey controlar o app que você preenche. Clique em “Abrir Privacidade e Segurança”, permita o SaveKey lá e depois feche o SaveKey e abra-o de novo.",
+  "A digitação automática precisa da sua autorização para o SaveKey controlar a app que está a preencher. Clique em «Abrir Privacidade e segurança», autorize o SaveKey aí e depois feche o SaveKey e volte a abri-lo.")
+D("auto_type_not_allowed_mac_app",
+  "SaveKey darf %1$s nicht steuern. Klicke auf „Datenschutz & Sicherheit öffnen“, erlaube SaveKey, %1$s zu steuern, beende dann SaveKey und öffne es erneut.",
+  "SaveKey no tiene permiso para controlar %1$s. Haz clic en «Abrir Privacidad y seguridad», permite que SaveKey controle %1$s y después cierra SaveKey y vuelve a abrirlo.",
+  "SaveKey n'est pas autorisé à contrôler %1$s. Cliquez sur « Ouvrir Confidentialité et sécurité », autorisez SaveKey à contrôler %1$s, puis quittez SaveKey et rouvrez-le.",
+  "SaveKey non ha il permesso di controllare %1$s. Fai clic su «Apri Privacy e sicurezza», consenti a SaveKey di controllare %1$s, poi esci da SaveKey e riaprilo.",
+  "O SaveKey não tem permissão para controlar %1$s. Clique em “Abrir Privacidade e Segurança”, permita que o SaveKey controle %1$s e depois feche o SaveKey e abra-o de novo.",
+  "O SaveKey não tem autorização para controlar %1$s. Clique em «Abrir Privacidade e segurança», autorize o SaveKey a controlar %1$s e depois feche o SaveKey e volte a abri-lo.")
+D("auto_type_stopped_mac",
+  "Auto-Type wurde gestoppt: Die App, in die du ausfüllst, muss vorne bleiben, während SaveKey tippt. Falls macOS gefragt hat, ob SaveKey sie steuern darf, erlaube es und versuche es dann erneut.",
+  "La autoescritura se detuvo: la app que rellenas tiene que seguir delante mientras SaveKey escribe. Si macOS preguntó si SaveKey puede controlarla, permítelo y vuelve a intentarlo.",
+  "La saisie automatique s'est arrêtée : l'app que vous remplissez doit rester au premier plan pendant que SaveKey tape. Si macOS a demandé si SaveKey peut la contrôler, autorisez-le, puis réessayez.",
+  "La digitazione automatica si è interrotta: l'app che compili deve restare in primo piano mentre SaveKey digita. Se macOS ha chiesto se SaveKey può controllarla, consentilo, poi riprova.",
+  "A digitação automática parou: o app que você preenche precisa ficar na frente enquanto o SaveKey digita. Se o macOS perguntou se o SaveKey pode controlá-lo, permita e tente de novo.",
+  "A digitação automática parou: a app que está a preencher tem de ficar à frente enquanto o SaveKey escreve. Se o macOS perguntou se o SaveKey a pode controlar, autorize e tente novamente.")
+D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
+  "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")
 D("auto_type_unavailable",
   "Auto-Type ist auf diesem Desktop nicht verfügbar.",
   "La autoescritura no está disponible en este escritorio.",
@@ -237,16 +261,7 @@ D("quick_unlock_footer_mac",
   "SaveKey conserva la chiave principale di questo database nel portachiavi di login e chiede Touch ID, o la password del Mac, ogni volta prima di usarla. La tua password non viene mai salvata. Finché hai effettuato l'accesso, altri programmi che esegui possono leggerla dal portachiavi.",
   "O SaveKey guarda a chave mestra deste banco de dados nas suas chaves de início de sessão e pede o Touch ID, ou a senha do seu Mac, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem lê-la das chaves.",
   "O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves de início de sessão e pede o Touch ID, ou a palavra-passe do seu Mac, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem lê-la do porta-chaves.")
-D("auto_type_not_allowed_mac",
-  "Auto-Type braucht zwei Erlaubnisse auf deinem Mac. Schalte unter Systemeinstellungen › Datenschutz & Sicherheit SaveKey bei Bedienungshilfen ein und bei Automation „System Events“ für SaveKey, dann versuche es erneut.",
-  "La autoescritura necesita dos permisos en tu Mac. En Ajustes del Sistema › Privacidad y seguridad, activa SaveKey en Accesibilidad y «System Events» para SaveKey en Automatización, y vuelve a intentarlo.",
-  "La saisie automatique a besoin de deux autorisations sur votre Mac. Dans Réglages Système › Confidentialité et sécurité, activez SaveKey dans Accessibilité, et « System Events » pour SaveKey dans Automatisation, puis réessayez.",
-  "La digitazione automatica richiede due permessi sul Mac. In Impostazioni di Sistema › Privacy e sicurezza, attiva SaveKey in Accessibilità e «System Events» per SaveKey in Automazione, poi riprova.",
-  "A digitação automática precisa de duas permissões no seu Mac. Em Ajustes do Sistema › Privacidade e Segurança, ative o SaveKey em Acessibilidade e o “System Events” para o SaveKey em Automação, e tente de novo.",
-  "A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.")
 
-D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
-  "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")
 # Import on the start screen: a new database holding the export.
 D("import_into_new",
   "%1$d Einträge aus %2$s kommen in diese neue Datenbank, ihre Ordner als Gruppen.",

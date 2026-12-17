@@ -345,6 +345,10 @@
     <string name="auto_type">Saisie automatique</string>
     <string name="fill">Remplir</string>
     <string name="auto_type_not_allowed">La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.</string>
+    <string name="auto_type_not_allowed_mac">La saisie automatique a besoin de votre autorisation pour que SaveKey contrôle l'app que vous remplissez. Cliquez sur « Ouvrir Confidentialité et sécurité », autorisez SaveKey, puis quittez SaveKey et rouvrez-le.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey n'est pas autorisé à contrôler %1$s. Cliquez sur « Ouvrir Confidentialité et sécurité », autorisez SaveKey à contrôler %1$s, puis quittez SaveKey et rouvrez-le.</string>
+    <string name="auto_type_stopped_mac">La saisie automatique s'est arrêtée : l'app que vous remplissez doit rester au premier plan pendant que SaveKey tape. Si macOS a demandé si SaveKey peut la contrôler, autorisez-le, puis réessayez.</string>
+    <string name="open_privacy_settings">Ouvrir Confidentialité et sécurité</string>
     <string name="auto_type_unavailable">La saisie automatique n'est pas disponible sur ce bureau.</string>
     <string name="import_and_export">Importer et exporter</string>
     <string name="import_from_other">Importer depuis un autre gestionnaire de mots de passe…</string>
@@ -368,7 +372,5 @@
     <string name="quick_unlock_reason">Déverrouiller une base de données SaveKey</string>
     <string name="quick_unlock_footer_windows">SaveKey conserve la clé maîtresse de cette base de données chiffrée pour votre compte Windows et demande Windows Hello (visage, empreinte ou code PIN) à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que vous êtes connecté, les autres programmes que vous lancez peuvent la déchiffrer.</string>
     <string name="quick_unlock_footer_mac">SaveKey conserve la clé maîtresse de cette base de données dans votre trousseau de session et demande Touch ID, ou le mot de passe de votre Mac, à chaque fois avant de l'utiliser. Votre mot de passe n'est jamais enregistré. Tant que vous êtes connecté, les autres programmes que vous lancez peuvent la lire dans le trousseau.</string>
-    <string name="auto_type_not_allowed_mac">La saisie automatique a besoin de deux autorisations sur votre Mac. Dans Réglages Système › Confidentialité et sécurité, activez SaveKey dans Accessibilité, et « System Events » pour SaveKey dans Automatisation, puis réessayez.</string>
-    <string name="open_privacy_settings">Ouvrir Confidentialité et sécurité</string>
     <string name="import_into_new">%1$d entrées de %2$s vont dans cette nouvelle base de données, avec ses dossiers comme groupes.</string>
 </resources>

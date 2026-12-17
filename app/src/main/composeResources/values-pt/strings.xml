@@ -345,6 +345,10 @@
     <string name="auto_type">Digitação automática</string>
     <string name="fill">Preencher</string>
     <string name="auto_type_not_allowed">A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.</string>
+    <string name="auto_type_not_allowed_mac">A digitação automática precisa da sua autorização para o SaveKey controlar a app que está a preencher. Clique em «Abrir Privacidade e segurança», autorize o SaveKey aí e depois feche o SaveKey e volte a abri-lo.</string>
+    <string name="auto_type_not_allowed_mac_app">O SaveKey não tem autorização para controlar %1$s. Clique em «Abrir Privacidade e segurança», autorize o SaveKey a controlar %1$s e depois feche o SaveKey e volte a abri-lo.</string>
+    <string name="auto_type_stopped_mac">A digitação automática parou: a app que está a preencher tem de ficar à frente enquanto o SaveKey escreve. Se o macOS perguntou se o SaveKey a pode controlar, autorize e tente novamente.</string>
+    <string name="open_privacy_settings">Abrir Privacidade e segurança</string>
     <string name="auto_type_unavailable">A digitação automática não está disponível neste ambiente de trabalho.</string>
     <string name="import_and_export">Importar e exportar</string>
     <string name="import_from_other">Importar de outro gestor de palavras-passe…</string>
@@ -368,7 +372,5 @@
     <string name="quick_unlock_reason">Desbloquear uma base de dados do SaveKey</string>
     <string name="quick_unlock_footer_windows">O SaveKey guarda a chave mestra desta base de dados encriptada para a sua conta do Windows e pede o Windows Hello (rosto, impressão digital ou PIN) sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem desencriptá-la.</string>
     <string name="quick_unlock_footer_mac">O SaveKey guarda a chave mestra desta base de dados no seu porta-chaves de início de sessão e pede o Touch ID, ou a palavra-passe do seu Mac, sempre antes de a usar. A sua palavra-passe nunca é guardada. Enquanto tiver sessão iniciada, outros programas que executar podem lê-la do porta-chaves.</string>
-    <string name="auto_type_not_allowed_mac">A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.</string>
-    <string name="open_privacy_settings">Abrir Privacidade e segurança</string>
     <string name="import_into_new">%1$d entradas do %2$s vão para esta nova base de dados, com as pastas dele como grupos.</string>
 </resources>

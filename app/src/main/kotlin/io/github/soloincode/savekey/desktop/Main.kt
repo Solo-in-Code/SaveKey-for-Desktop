@@ -17,6 +17,7 @@ import io.github.soloincode.savekey.desktop.data.TemporaryFiles
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
 import androidx.compose.ui.window.rememberWindowState
+import java.awt.Desktop
 import java.awt.KeyboardFocusManager
 import java.beans.PropertyChangeListener
 import kotlin.system.exitProcess
@@ -56,6 +57,10 @@ fun main(args: Array<String>) {
             state.minimizeWindow = { windowState.isMinimized = true }
             state.bringToFront = {
                 windowState.isMinimized = false
+                // On macOS SaveKey may be hidden (auto-type): the app itself comes back to the front.
+                if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.APP_REQUEST_FOREGROUND)) {
+                    Desktop.getDesktop().requestForeground(true)
+                }
                 window.toFront()
                 window.requestFocus()
             }

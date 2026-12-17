@@ -51,6 +51,25 @@ tasks.jar {
     manifest { attributes("Implementation-Title" to "SaveKey", "Implementation-Version" to appVersion) }
 }
 
+// On macOS, SaveKey's typing helper for auto-type (tools/macos/savekey-type.swift), compiled with
+// the Mac's own Swift compiler into the app's resources for this Mac's processor. Elsewhere the
+// folder stays empty.
+val appResources = layout.buildDirectory.dir("app-resources")
+val macTypingHelper by tasks.registering(Exec::class) {
+    val source = rootProject.file("tools/macos/savekey-type.swift")
+    val arch = if (System.getProperty("os.arch") == "aarch64") "arm64" else "x64"
+    val output = appResources.map { it.file("macos-$arch/savekey-type") }
+    onlyIf { System.getProperty("os.name").lowercase().startsWith("mac") }
+    inputs.file(source)
+    outputs.file(output)
+    doFirst { output.get().asFile.parentFile.mkdirs() }
+    commandLine("swiftc", "-O", "-o", output.get().asFile.path, source.path)
+}
+tasks.matching { it.name == "prepareAppResources" }.configureEach {
+    dependsOn(macTypingHelper)
+    doFirst { appResources.get().asFile.mkdirs() }
+}
+
 compose.desktop {
     application {
         mainClass = "io.github.soloincode.savekey.desktop.MainKt"
@@ -68,19 +87,14 @@ compose.desktop {
             // The Java modules the app needs (./gradlew :app:suggestRuntimeModules), plus XML for
             // the KeePass engine and HTTP for website icons.
             modules("java.instrument", "java.naming", "java.net.http", "java.sql", "java.xml", "jdk.unsupported")
+            // Files the app carries for one system only: on macOS, the typing helper (below).
+            appResourcesRootDir.set(appResources)
             // The app's icon, made from branding/savekey-icon.svg by tools/branding/make_icons.py.
             windows { iconFile.set(rootProject.file("branding/windows/SaveKey.ico")) }
             macOS {
                 iconFile.set(rootProject.file("branding/macos/SaveKey.icns"))
-                // macOS keeps its permissions (auto-type's Accessibility and Automation) by the app's ID.
+                // macOS keeps its permissions (auto-type's control of other apps) by the app's ID.
                 bundleID = "io.github.soloincode.SaveKey"
-                // Without this, macOS refuses auto-type's System Events without asking.
-                infoPlist {
-                    extraKeysRawXml = """
-                        <key>NSAppleEventsUsageDescription</key>
-                        <string>SaveKey types user names and passwords into other apps through System Events (auto-type).</string>
-                    """.trimIndent()
-                }
             }
         }
     }

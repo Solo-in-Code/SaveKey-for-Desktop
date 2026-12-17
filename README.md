@@ -76,7 +76,11 @@ user name, Tab, password, Enter, into the window used before SaveKey:
 - **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.
 - **Linux, X11:** through the X server's XTEST extension.
 - **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
-- **macOS:** through System Events; macOS asks once for the Accessibility permission.
+- **macOS:** with SaveKey's own small helper (`tools/macos/savekey-type.swift`, built into the app),
+  characters as Unicode. SaveKey steps aside as ⌘H does, so the app you were in comes back, and
+  stops if another app comes to the front. It needs SaveKey allowed in System Settings › Privacy &
+  Security: under System & App Protection Override from macOS 27.3 (the whole Mac, or chosen apps
+  such as Safari), under Accessibility before.
 
 ## Build it yourself
 

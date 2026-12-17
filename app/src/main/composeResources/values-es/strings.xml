@@ -345,6 +345,10 @@
     <string name="auto_type">Autoescritura</string>
     <string name="fill">Rellenar</string>
     <string name="auto_type_not_allowed">La autoescritura necesita permiso del escritorio para usar el teclado, y no se concedió. Vuelve a intentarlo para que se te pregunte de nuevo.</string>
+    <string name="auto_type_not_allowed_mac">La autoescritura necesita tu permiso para que SaveKey controle la app que rellenas. Haz clic en «Abrir Privacidad y seguridad», da permiso a SaveKey allí y después cierra SaveKey y vuelve a abrirlo.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey no tiene permiso para controlar %1$s. Haz clic en «Abrir Privacidad y seguridad», permite que SaveKey controle %1$s y después cierra SaveKey y vuelve a abrirlo.</string>
+    <string name="auto_type_stopped_mac">La autoescritura se detuvo: la app que rellenas tiene que seguir delante mientras SaveKey escribe. Si macOS preguntó si SaveKey puede controlarla, permítelo y vuelve a intentarlo.</string>
+    <string name="open_privacy_settings">Abrir Privacidad y seguridad</string>
     <string name="auto_type_unavailable">La autoescritura no está disponible en este escritorio.</string>
     <string name="import_and_export">Importar y exportar</string>
     <string name="import_from_other">Importar de otro gestor de contraseñas…</string>
@@ -368,7 +372,5 @@
     <string name="quick_unlock_reason">Desbloquear una base de datos de SaveKey</string>
     <string name="quick_unlock_footer_windows">SaveKey guarda la clave maestra de esta base de datos cifrada para tu cuenta de Windows y pide Windows Hello (cara, huella o PIN) cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden descifrarla.</string>
     <string name="quick_unlock_footer_mac">SaveKey guarda la clave maestra de esta base de datos en tu llavero de inicio de sesión y pide Touch ID, o la contraseña de tu Mac, cada vez antes de usarla. Tu contraseña nunca se guarda. Mientras tengas la sesión iniciada, otros programas que ejecutes pueden leerla del llavero.</string>
-    <string name="auto_type_not_allowed_mac">La autoescritura necesita dos permisos en tu Mac. En Ajustes del Sistema › Privacidad y seguridad, activa SaveKey en Accesibilidad y «System Events» para SaveKey en Automatización, y vuelve a intentarlo.</string>
-    <string name="open_privacy_settings">Abrir Privacidad y seguridad</string>
     <string name="import_into_new">%1$d entradas de %2$s van a esta nueva base de datos, con sus carpetas como grupos.</string>
 </resources>

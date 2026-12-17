@@ -55,6 +55,16 @@ N("auto_type", "Autoskriving", "Autoskriving")
 N("auto_type_not_allowed",
   "Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.",
   "Autoskriving treng løyve frå skrivebordet til å bruke tastaturet, og det vart ikkje gitt. Prøv igjen for å bli spurd på nytt.")
+N("auto_type_not_allowed_mac",
+  "Autoskriving trenger tillatelsen din til at SaveKey kan styre appen du fyller ut i. Klikk på «Åpne Personvern og sikkerhet», gi SaveKey tilgang der, og start SaveKey på nytt.",
+  "Autoskriving treng løyvet ditt til at SaveKey kan styre appen du fyller ut i. Klikk på «Opne Personvern og tryggleik», gi SaveKey tilgang der, og start SaveKey på nytt.")
+N("auto_type_not_allowed_mac_app",
+  "SaveKey har ikke lov til å styre %1$s. Klikk på «Åpne Personvern og sikkerhet», la SaveKey styre %1$s, og start SaveKey på nytt.",
+  "SaveKey har ikkje lov til å styre %1$s. Klikk på «Opne Personvern og tryggleik», la SaveKey styre %1$s, og start SaveKey på nytt.")
+N("auto_type_stopped_mac",
+  "Autoskrivingen stoppet: Appen du fyller ut i, må være i forgrunnen mens SaveKey skriver. Hvis macOS spurte om SaveKey kan styre den, tillat det og prøv igjen.",
+  "Autoskrivinga stoppa: Appen du fyller ut i, må vere i framgrunnen medan SaveKey skriv. Om macOS spurde om SaveKey kan styre den, tillat det og prøv igjen.")
+N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")
 N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebordet.", "Autoskriving er ikkje tilgjengeleg på dette skrivebordet.")
 N("fill", "Fyll ut", "Fyll ut")
 
@@ -104,11 +114,7 @@ N("quick_unlock_footer_windows",
 N("quick_unlock_footer_mac",
   "SaveKey oppbevarer hovednøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, lese den fra nøkkelringen.",
   "SaveKey tek vare på hovudnøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, kvar gong før han blir brukt. Passordet ditt blir aldri lagra. Medan du er pålogga, kan andre program du køyrer, lese han frå nøkkelringen.")
-N("auto_type_not_allowed_mac",
-  "Autoskriving trenger to tillatelser på Macen din. I Systeminnstillinger › Personvern og sikkerhet slår du på SaveKey under Tilgjengelighet, og «System Events» for SaveKey under Automatisering, og prøver igjen.",
-  "Autoskriving treng to løyve på Macen din. I Systeminnstillingar › Personvern og tryggleik slår du på SaveKey under Tilgjenge, og «System Events» for SaveKey under Automatisering, og prøver igjen.")
 
-N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")
 N("import_into_new",
   "%1$d oppføringer fra %2$s kommer i denne nye databasen, med mappene som grupper.",
   "%1$d oppføringar frå %2$s kjem i denne nye databasen, med mappene som grupper.")

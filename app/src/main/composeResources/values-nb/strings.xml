@@ -345,6 +345,10 @@
     <string name="auto_type">Autoskriving</string>
     <string name="fill">Fyll ut</string>
     <string name="auto_type_not_allowed">Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.</string>
+    <string name="auto_type_not_allowed_mac">Autoskriving trenger tillatelsen din til at SaveKey kan styre appen du fyller ut i. Klikk på «Åpne Personvern og sikkerhet», gi SaveKey tilgang der, og start SaveKey på nytt.</string>
+    <string name="auto_type_not_allowed_mac_app">SaveKey har ikke lov til å styre %1$s. Klikk på «Åpne Personvern og sikkerhet», la SaveKey styre %1$s, og start SaveKey på nytt.</string>
+    <string name="auto_type_stopped_mac">Autoskrivingen stoppet: Appen du fyller ut i, må være i forgrunnen mens SaveKey skriver. Hvis macOS spurte om SaveKey kan styre den, tillat det og prøv igjen.</string>
+    <string name="open_privacy_settings">Åpne Personvern og sikkerhet</string>
     <string name="auto_type_unavailable">Autoskriving er ikke tilgjengelig på dette skrivebordet.</string>
     <string name="import_and_export">Import og eksport</string>
     <string name="import_from_other">Importer fra en annen passordbehandler …</string>
@@ -368,7 +372,5 @@
     <string name="quick_unlock_reason">Låse opp en SaveKey-database</string>
     <string name="quick_unlock_footer_windows">SaveKey oppbevarer hovednøkkelen til denne databasen kryptert for Windows-kontoen din og ber om Windows Hello (ansikt, fingeravtrykk eller PIN) hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, dekryptere den.</string>
     <string name="quick_unlock_footer_mac">SaveKey oppbevarer hovednøkkelen til denne databasen i påloggingsnøkkelringen din og ber om Touch ID, eller passordet til Macen din, hver gang før den brukes. Passordet ditt lagres aldri. Mens du er pålogget, kan andre programmer du kjører, lese den fra nøkkelringen.</string>
-    <string name="auto_type_not_allowed_mac">Autoskriving trenger to tillatelser på Macen din. I Systeminnstillinger › Personvern og sikkerhet slår du på SaveKey under Tilgjengelighet, og «System Events» for SaveKey under Automatisering, og prøver igjen.</string>
-    <string name="open_privacy_settings">Åpne Personvern og sikkerhet</string>
     <string name="import_into_new">%1$d oppføringer fra %2$s kommer i denne nye databasen, med mappene som grupper.</string>
 </resources>
