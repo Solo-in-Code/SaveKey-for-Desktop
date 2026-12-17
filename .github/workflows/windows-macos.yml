@@ -109,9 +109,8 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           app=app/build/compose/binaries/main/app/SaveKey.app
-          find app/build/app-resources "$app/Contents/app" -maxdepth 2 | grep -v "\.jar$" || true
-          grep "resources.dir" "$app/Contents/app/SaveKey.cfg" || true
-          test -x "$app/Contents/app/resources/savekey-type"
+          # The packaging drops the file's "runnable" mark; SaveKey runs a copy of its own (MacAutoTyper).
+          test -f "$app/Contents/app/resources/savekey-type"
           file "$app/Contents/app/resources/savekey-type"
           icon=$(plutil -extract CFBundleIconFile raw "$app/Contents/Info.plist")
           echo "CFBundleIconFile: $icon"

@@ -18,14 +18,39 @@ class MacAutoTyper(
     private val commands: QuickUnlock.Commands = QuickUnlock.Commands.System,
     /** The helper; in the packaged app, in its resources. */
     private val helper: File? = System.getProperty("compose.application.resources.dir")?.let { File(it, "savekey-type") },
+    /** Where a runnable copy goes when the app's own isn't marked runnable (the packaging drops that mark). */
+    private val cache: File = File(AppDirs.cache, "bin"),
 ) : AutoTyper {
-    override fun isAvailable() = helper?.canExecute() == true
+    /** The helper as it can be run: the app's own, or a copy only this user can read and run. */
+    private fun runnable(): File? {
+        val h = helper?.takeIf { it.isFile } ?: return null
+        if (h.canExecute()) return h
+        return try {
+            val copy = File(cache, h.name)
+            if (!copy.isFile || !copy.readBytes().contentEquals(h.readBytes())) {
+                cache.mkdirs()
+                cache.setReadable(false, false); cache.setReadable(true, true)
+                cache.setWritable(false, false); cache.setWritable(true, true)
+                cache.setExecutable(false, false); cache.setExecutable(true, true)
+                val tmp = File(cache, h.name + ".tmp")
+                h.copyTo(tmp, overwrite = true)
+                tmp.setReadable(false, false); tmp.setReadable(true, true)
+                tmp.setExecutable(true, true)
+                if (!tmp.renameTo(copy)) { copy.delete(); tmp.renameTo(copy) }
+            }
+            copy.takeIf { it.canExecute() }
+        } catch (_: java.io.IOException) {
+            null
+        }
+    }
+
+    override fun isAvailable() = helper?.isFile == true
 
     /** Nothing to ask beforehand: macOS asks itself, for the app in front, when SaveKey first types into it. */
     override fun prepare() = if (isAvailable()) AutoTyper.Result.OK else AutoTyper.Result.UNAVAILABLE
 
     override fun type(actions: List<Action>): AutoTyper.Result {
-        val path = helper?.takeIf { it.canExecute() } ?: return AutoTyper.Result.UNAVAILABLE
+        val path = runnable() ?: return AutoTyper.Result.UNAVAILABLE
         val script = script(actions).toByteArray(Charsets.UTF_8)
         val result = commands.run(listOf(path.path), script, interactive = true)
         script.fill(0)

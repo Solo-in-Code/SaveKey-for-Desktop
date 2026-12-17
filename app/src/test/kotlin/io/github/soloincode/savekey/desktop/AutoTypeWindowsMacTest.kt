@@ -104,6 +104,16 @@ class AutoTypeWindowsMacTest {
         assertEquals(listOf(helper.path), ok.ran.single().first)
         assertEquals("text ${Base64.getEncoder().encodeToString("secret".toByteArray())}\n", ok.ran.single().second)
         assertEquals(AutoTyper.Result.UNAVAILABLE, MacAutoTyper(Recorder(1 to ByteArray(0)), helper).type(emptyList()))
+        // The packaged app's copy may not be marked runnable: SaveKey runs a copy of its own.
+        val packaged = tmp.newFile("packaged-savekey-type").apply { writeText("helper"); setExecutable(false) }
+        val cache = File(tmp.root, "cache")
+        val copied = Recorder(0 to "ok\n".toByteArray())
+        assertEquals(AutoTyper.Result.OK, MacAutoTyper(copied, packaged, cache).type(emptyList()))
+        val copy = File(cache, "packaged-savekey-type")
+        assertEquals(listOf(copy.path), copied.ran.single().first)
+        assertTrue(copy.canExecute())
+        assertEquals("helper", copy.readText())
+
         // Without the helper (a development build), no auto-type.
         val none = MacAutoTyper(Recorder(null), File(tmp.root, "missing"))
         assertFalse(none.isAvailable())

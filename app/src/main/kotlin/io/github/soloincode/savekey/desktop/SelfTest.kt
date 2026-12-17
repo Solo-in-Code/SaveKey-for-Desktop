@@ -4,6 +4,9 @@ package io.github.soloincode.savekey.desktop
 import io.github.soloincode.savekey.core.CompositeKey
 import io.github.soloincode.savekey.core.Database
 import io.github.soloincode.savekey.core.Kdbx
+import io.github.soloincode.savekey.desktop.data.AutoTypeSequence
+import io.github.soloincode.savekey.desktop.data.AutoTyper
+import io.github.soloincode.savekey.desktop.data.MacAutoTyper
 import javax.net.ssl.SSLContext
 
 /**
@@ -26,6 +29,12 @@ object SelfTest {
         check("KeePass database: create, save, reopen") { databaseRoundTrip() }
         check("Skia graphics library loads") { org.jetbrains.skiko.Library.load(); true }
         check("TLS offers $PQ_GROUP") { PQ_GROUP in tlsGroups() }
+        // On a Mac, auto-type's typing helper runs from the app (no keys: it only answers).
+        if (System.getProperty("os.name").lowercase().startsWith("mac")) {
+            check("Auto-type: the typing helper runs") {
+                MacAutoTyper().type(listOf(AutoTypeSequence.Action.Delay(1))) == AutoTyper.Result.OK
+            }
+        }
         log(if (ok) "Self-test passed." else "Self-test failed.")
         return ok
     }
