@@ -9,6 +9,9 @@ local.properties
 # Packages made by tools/linux/package.sh
 /dist/
 
+# tools/release/sign-release.sh's work folder
+/release-signing/
+
 # Signing keys never go in the repository
 *.jks
 *.keystore

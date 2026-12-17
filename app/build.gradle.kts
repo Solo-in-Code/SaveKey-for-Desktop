@@ -59,11 +59,14 @@ val macTypingHelper by tasks.registering(Exec::class) {
     val source = rootProject.file("tools/macos/savekey-type.swift")
     val arch = if (System.getProperty("os.arch") == "aarch64") "arm64" else "x64"
     val output = appResources.map { it.file("macos-$arch/savekey-type") }
+    // For every Mac SaveKey runs on, not only the macOS that builds it: macOS 11 was the first on
+    // Apple silicon (Intel Macs: 10.15, the first with CGPreflightPostEventAccess).
+    val target = if (arch == "arm64") "arm64-apple-macos11.0" else "x86_64-apple-macos10.15"
     onlyIf { System.getProperty("os.name").lowercase().startsWith("mac") }
     inputs.file(source)
     outputs.file(output)
     doFirst { output.get().asFile.parentFile.mkdirs() }
-    commandLine("swiftc", "-O", "-o", output.get().asFile.path, source.path)
+    commandLine("swiftc", "-O", "-target", target, "-o", output.get().asFile.path, source.path)
 }
 tasks.matching { it.name == "prepareAppResources" }.configureEach {
     dependsOn(macTypingHelper)

@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds a release from a version tag (v1.0.0, or v1.1.0-beta.1 for a pre-release) and puts every
+# download on a *draft* GitHub release, with SHA256SUMS and the CHANGELOG.md section as its notes.
+# The downloads come from the same workflows that check every push: Linux (with its distributions
+# and the Flatpak sandbox), Windows and macOS (with the app's self-test), and the reproducible
+# build, whose two builds must equal the Linux package and Flatpak published. On their own computer
+# the owner then signs SHA256SUMS with SaveKey for Desktop's OpenPGP key
+# (tools/release/sign-release.sh) and publishes the draft: no key is ever on GitHub (RELEASING.md).
+#
+# Actions › Release › Run workflow does a trial run on any branch: everything is built and kept as
+# the artifact savekey-release-trial; nothing is published.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  version:
+    name: Version matches the tag
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: v
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            v="${GITHUB_REF_NAME#v}"
+            python3 tools/release/version.py check "$v"
+            # The public half of the release key, which signs SHA256SUMS (RELEASING.md, Once).
+            sh tools/release/sign-release.sh fingerprint
+          else
+            v="$(python3 tools/release/version.py | awk 'NR == 1 { print $1 }')-trial"
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+
+  linux:
+    needs: version
+    uses: ./.github/workflows/linux.yml
+
+  windows-macos:
+    needs: version
+    uses: ./.github/workflows/windows-macos.yml
+
+  reproducible:
+    needs: version
+    uses: ./.github/workflows/reproducible.yml
+
+  draft:
+    name: Draft release
+    needs: [version, linux, windows-macos, reproducible]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # to create the draft
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+
+      - name: Name the downloads
+        env:
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          mkdir dist
+          for arch in x86_64 aarch64; do
+            cp "artifacts/savekey-linux-$arch/SaveKey-linux-$arch.tar.gz" "dist/SaveKey-$V-linux-$arch.tar.gz"
+            cp "artifacts/savekey-linux-$arch/SaveKey-$arch.flatpak" "dist/SaveKey-$V-$arch.flatpak"
+          done
+          cp artifacts/savekey-macos-aarch64/SaveKey-macos-aarch64.zip "dist/SaveKey-$V-macos-aarch64.zip"
+          # The Windows app folder as one folder in the zip: unpack it anywhere and run SaveKey.exe.
+          mkdir windows
+          cp -a artifacts/savekey-windows-x86_64 windows/SaveKey
+          test -f windows/SaveKey/SaveKey.exe
+          (cd windows && zip -q -r -X "../dist/SaveKey-$V-windows-x86_64.zip" SaveKey)
+          (cd dist && sha256sum -- * > SHA256SUMS && cat SHA256SUMS)
+
+      # What anyone gets by building this source: the reproducible workflow built the x86-64
+      # package and Flatpak twice (two Ubuntu versions, two folders), and both must be these.
+      - name: The Linux package and Flatpak are the reproducible ones
+        env:
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          same() { # same PUBLISHED BUILT
+            got=$(sha256sum "dist/$1" | cut -d' ' -f1)
+            for build in package-ubuntu-24.04 package-ubuntu-22.04; do
+              want=$(cut -d' ' -f1 "artifacts/$build/$2.sha256")
+              if [ "$got" != "$want" ]; then
+                echo "::error::$1 ($got) differs from the reproducible build on $build ($want)."
+                exit 1
+              fi
+            done
+            echo "$1: $got, as both reproducible builds"
+          }
+          same "SaveKey-$V-linux-x86_64.tar.gz" SaveKey-linux-x86_64.tar.gz
+          same "SaveKey-$V-x86_64.flatpak" SaveKey-x86_64.flatpak
+
+      - uses: actions/upload-artifact@v7
+        if: github.ref_type != 'tag'
+        with:
+          name: savekey-release-trial
+          path: dist/
+          if-no-files-found: error
+
+      - name: Create the draft release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          V: ${{ needs.version.outputs.version }}
+        run: |
+          fingerprint=$(sh tools/release/sign-release.sh fingerprint)
+          # In groups of four, as gpg shows it.
+          shown=$(echo "$fingerprint" | sed 's/..../& /g; s/ $//')
+          readme="https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md"
+          {
+            python3 tools/release/version.py notes "$V"
+            echo
+            echo "### Downloads"
+            echo
+            echo "- **Linux** (any distribution, x86-64 or ARM64): \`SaveKey-$V-linux-x86_64.tar.gz\` or \`SaveKey-$V-linux-aarch64.tar.gz\`: unpack it and run \`sh install.sh\`. Or the Flatpak: \`SaveKey-$V-x86_64.flatpak\` or \`SaveKey-$V-aarch64.flatpak\` (\`flatpak install --user\`)."
+            echo "- **Windows 10 and 11** (x86-64): \`SaveKey-$V-windows-x86_64.zip\`: unpack it anywhere and run \`SaveKey.exe\`. The first time, Windows may say it protected your PC: **More info › Run anyway**."
+            echo "- **Mac** with Apple silicon: \`SaveKey-$V-macos-aarch64.zip\`: unzip it and move SaveKey to Applications. It isn't signed by Apple yet, so the first time: open it, then **System Settings › Privacy & Security › Open Anyway**."
+            echo
+            echo "Installing, first start and quick unlock on each system: [README]($readme)."
+            echo
+            echo "### Checking a download"
+            echo
+            echo "\`SHA256SUMS\` lists every file's SHA-256, and \`SHA256SUMS.asc\` is its signature with SaveKey for Desktop's release key, fingerprint \`$shown\` (\`packaging/release-key.asc\` in the repository):"
+            echo
+            echo '```sh'
+            echo 'gpg --import release-key.asc'
+            echo 'gpg --verify SHA256SUMS.asc SHA256SUMS'
+            echo 'sha256sum -c --ignore-missing SHA256SUMS'
+            echo '```'
+            echo
+            echo "The Linux package and Flatpak are reproducible: built from this tag with the JDK in \`tools/jdk-version.txt\`, they come out byte for byte the same (README, Build it yourself)."
+          } > notes.md
+          cat notes.md
+          pre=""
+          case "$V" in *-*) pre="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" \
+            --draft $pre --title "SaveKey for Desktop $V" --notes-file notes.md --verify-tag

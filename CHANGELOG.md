@@ -1,0 +1,42 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later -->
+# Changelog
+
+What changes in each SaveKey for Desktop release. The newest is at the top; each release page on
+GitHub shows its section from here.
+
+## 1.0.0
+
+The first release of SaveKey for Desktop: the KeePass password manager of SaveKey for iPhone and
+Android, on Linux, Windows and Mac. The same database opens on every device.
+
+- KeePass databases (KDBX 3.1 and 4.x): open, edit and create, with a master password, a key file
+  or both. The engine is SaveKey for Android's.
+- Quick unlock, if you turn it on: your keyring with your password or fingerprint on Linux (in
+  the Flatpak too), Windows Hello on Windows, Touch ID or your Mac's password on a Mac.
+- Fill: types an entry's user name and password (its KeePass auto-type sequence) into the app you
+  were in. Ctrl+Shift+V, or ⌘⇧V on a Mac.
+- One-time codes (TOTP, HOTP, Steam), payment cards and secure notes; the password and passphrase
+  generator.
+- Entry history with restore, attachments, tags, expiry dates, custom fields; duplicate and move
+  entries and groups.
+- Changes from other devices are merged as KeePassXC does, so databases in synced folders
+  (InLines, Syncthing, rclone…) stay whole, conflict copies included. The previous version is
+  backed up before each save.
+- Import from other password managers (Bitwarden JSON and CSV, Apple Passwords, Chrome, Edge,
+  Brave, Firefox, 1Password, LastPass, Proton Pass): into a new database from the start screen, or
+  into an open one from its settings.
+- Website icons, if you turn them on, fetched over post-quantum TLS.
+- Keyboard shortcuts in KeePassXC's style.
+- Nine languages: English, German, Spanish, French, Italian, Norwegian (Bokmål and Nynorsk) and
+  Portuguese (Brazil and Portugal).
+
+### Linux
+- One package for every distribution, x86-64 or ARM64: unpack it and run `install.sh`. Or the
+  Flatpak bundle. Both are reproducible: building this version's source gives the same files.
+
+### Windows
+- Windows 10 and 11 (x86-64): unpack the zip anywhere and run `SaveKey.exe`.
+
+### Mac
+- Macs with Apple silicon. SaveKey isn't signed by Apple yet: the first time, allow it in System
+  Settings › Privacy & Security (**Open Anyway**).
