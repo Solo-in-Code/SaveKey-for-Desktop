@@ -16,6 +16,8 @@ class MacAutoTyper(
     private val commands: QuickUnlock.Commands = QuickUnlock.Commands.System,
     /** Pause between key presses, in seconds. */
     private val keyDelay: String = "0.012",
+    /** Makes macOS check SaveKey itself for the Accessibility permission; tests use a stand-in. */
+    private val askAsSaveKey: () -> Unit = ::pressShift,
 ) : AutoTyper {
     override fun isAvailable() = true
 
@@ -33,7 +35,12 @@ class MacAutoTyper(
             null, interactive = true,
         ) ?: return AutoTyper.Result.UNAVAILABLE
         if (code != 0) return AutoTyper.Result.UNAVAILABLE
-        return if (String(output).trim() == "keys events") AutoTyper.Result.OK else AutoTyper.Result.NOT_ALLOWED
+        val answer = String(output).trim()
+        // osascript asked on SaveKey's behalf; if macOS didn't take that as SaveKey asking (no dialog,
+        // SaveKey not in the list), SaveKey asks itself: a key it presses makes macOS check SaveKey,
+        // show its dialog and list SaveKey. Without the permission, macOS drops the key.
+        if (answer.startsWith("no-keys")) askAsSaveKey()
+        return if (answer == "keys events") AutoTyper.Result.OK else AutoTyper.Result.NOT_ALLOWED
     }
 
     /** Opens System Settings at Privacy & Security › Accessibility, where SaveKey's switch is. */
@@ -122,5 +129,18 @@ class MacAutoTyper(
         SpecialKey.F14 -> 107
         SpecialKey.F15 -> 113
         SpecialKey.F16 -> 106
+    }
+}
+
+/** Presses and releases Shift from SaveKey's own process (Java's Robot), which nothing reacts to. */
+private fun pressShift() {
+    try {
+        java.awt.Robot().apply {
+            keyPress(java.awt.event.KeyEvent.VK_SHIFT)
+            keyRelease(java.awt.event.KeyEvent.VK_SHIFT)
+        }
+    } catch (_: java.awt.AWTException) {
+    } catch (_: java.awt.HeadlessException) {
+    } catch (_: SecurityException) {
     }
 }

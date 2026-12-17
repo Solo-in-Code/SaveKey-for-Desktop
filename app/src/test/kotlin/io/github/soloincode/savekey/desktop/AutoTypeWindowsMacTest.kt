@@ -98,8 +98,13 @@ class AutoTypeWindowsMacTest {
         assertEquals(AutoTyper.Result.OK, MacAutoTyper(asked).prepare())
         assertTrue(asked.ran.single().first[4].contains("AXIsProcessTrustedWithOptions"))
         assertTrue(asked.ran.single().first[4].contains("Application('System Events').name()"))
-        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "no-keys events\n".toByteArray())).prepare())
-        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "keys no-events\n".toByteArray())).prepare())
+        // Without Accessibility, SaveKey also asks macOS itself; not when it has it.
+        var selfAsks = 0
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "no-keys events\n".toByteArray()), askAsSaveKey = { selfAsks++ }).prepare())
+        assertEquals(1, selfAsks)
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(Recorder(0 to "keys no-events\n".toByteArray()), askAsSaveKey = { selfAsks++ }).prepare())
+        assertEquals(AutoTyper.Result.OK, MacAutoTyper(Recorder(0 to "keys events\n".toByteArray()), askAsSaveKey = { selfAsks++ }).prepare())
+        assertEquals(1, selfAsks)
     }
 
     // The real systems, on CI.
