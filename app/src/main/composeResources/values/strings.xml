@@ -375,6 +375,8 @@
     <string name="auto_type">Auto-type</string>
     <string name="fill">Fill</string>
     <string name="auto_type_not_allowed">Auto-type needs the desktop’s permission to use the keyboard, and it wasn’t given. Try again to be asked again.</string>
+    <string name="auto_type_not_allowed_mac">Auto-type needs your permission for SaveKey to control your Mac. In System Settings › Privacy &amp; Security › Accessibility, turn on SaveKey, then try again.</string>
+    <string name="open_privacy_settings">Open Privacy &amp; Security</string>
     <string name="auto_type_unavailable">Auto-type isn’t available on this desktop.</string>
     <!-- Import and export (Database settings) -->
     <string name="import_and_export">Import and export</string>

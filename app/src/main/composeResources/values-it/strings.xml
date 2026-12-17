@@ -345,6 +345,8 @@
     <string name="auto_type">Digitazione automatica</string>
     <string name="fill">Compila</string>
     <string name="auto_type_not_allowed">La digitazione automatica richiede il permesso del desktop per usare la tastiera, che non è stato concesso. Riprova per ricevere di nuovo la richiesta.</string>
+    <string name="auto_type_not_allowed_mac">La digitazione automatica richiede il tuo permesso perché SaveKey controlli il Mac. In Impostazioni di Sistema › Privacy e sicurezza › Accessibilità, attiva SaveKey, poi riprova.</string>
+    <string name="open_privacy_settings">Apri Privacy e sicurezza</string>
     <string name="auto_type_unavailable">La digitazione automatica non è disponibile su questo desktop.</string>
     <string name="import_and_export">Importa ed esporta</string>
     <string name="import_from_other">Importa da un altro gestore di password…</string>

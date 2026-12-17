@@ -345,6 +345,8 @@
     <string name="auto_type">Autoskriving</string>
     <string name="fill">Fyll ut</string>
     <string name="auto_type_not_allowed">Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.</string>
+    <string name="auto_type_not_allowed_mac">Autoskriving trenger tillatelsen din til at SaveKey kan styre Macen. I Systeminnstillinger › Personvern og sikkerhet › Tilgjengelighet slår du på SaveKey, og prøver igjen.</string>
+    <string name="open_privacy_settings">Åpne Personvern og sikkerhet</string>
     <string name="auto_type_unavailable">Autoskriving er ikke tilgjengelig på dette skrivebordet.</string>
     <string name="import_and_export">Import og eksport</string>
     <string name="import_from_other">Importer fra en annen passordbehandler …</string>

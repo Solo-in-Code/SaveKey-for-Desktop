@@ -77,7 +77,8 @@ user name, Tab, password, Enter, into the window used before SaveKey:
 - **Linux, X11:** through the X server's XTEST extension.
 - **Windows:** with `SendInput`, characters as Unicode, so any keyboard layout works.
 - **macOS:** with SaveKey's own small helper (`tools/macos/savekey-type.swift`, built into the app),
-  characters as Unicode; macOS asks once whether SaveKey may control the app you fill into.
+  characters as Unicode. It needs SaveKey switched on in System Settings › Privacy & Security ›
+  Accessibility: the first Fill asks macOS to show its request and puts SaveKey in that list.
 
 ## Build it yourself
 

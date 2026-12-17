@@ -100,10 +100,18 @@ class AutoTypeWindowsMacTest {
         assertTrue(typer.isAvailable())
         assertEquals(AutoTyper.Result.OK, typer.prepare())
         assertEquals(AutoTyper.Result.OK, typer.type(listOf(Action.Text("secret"))))
-        // Only the helper's path on its command line; what is typed goes on standard input.
-        assertEquals(listOf(helper.path), ok.ran.single().first)
-        assertEquals("text ${Base64.getEncoder().encodeToString("secret".toByteArray())}\n", ok.ran.single().second)
+        // First the permission check (nothing to type), then the typing. Only the helper's path on its
+        // command line; what is typed goes on standard input.
+        assertEquals(2, ok.ran.size)
+        assertEquals(listOf(helper.path) to "", ok.ran.first())
+        assertEquals(listOf(helper.path), ok.ran.last().first)
+        assertEquals("text ${Base64.getEncoder().encodeToString("secret".toByteArray())}\n", ok.ran.last().second)
         assertEquals(AutoTyper.Result.UNAVAILABLE, MacAutoTyper(Recorder(1 to ByteArray(0)), helper).type(emptyList()))
+        // Without the Mac's permission: nothing typed, and SaveKey says so before its window steps aside.
+        val refused = Recorder(3 to "noaccess\n".toByteArray())
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(refused, helper).prepare())
+        assertEquals("", refused.ran.single().second)
+        assertEquals(AutoTyper.Result.NOT_ALLOWED, MacAutoTyper(refused, helper).type(listOf(Action.Text("secret"))))
         // The packaged app's copy may not be marked runnable: SaveKey runs a copy of its own.
         // (Windows has no such mark: every file there counts as runnable.)
         if (!os.startsWith("windows")) {
@@ -142,6 +150,7 @@ class AutoTypeWindowsMacTest {
         val log = build.inputStream.bufferedReader().readText()
         assertTrue(build.waitFor(300, TimeUnit.SECONDS))
         assertEquals(log, 0, build.exitValue())
-        assertEquals(AutoTyper.Result.OK, MacAutoTyper(helper = helper).type(listOf(Action.Delay(1))))
+        // "ok", or "noaccess" on a Mac that hasn't let this test's process control it.
+        assertTrue(MacAutoTyper(helper = helper).type(listOf(Action.Delay(1))) != AutoTyper.Result.UNAVAILABLE)
     }
 }

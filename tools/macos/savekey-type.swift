@@ -2,16 +2,20 @@
 // SaveKey's typing helper on macOS (auto-type), built into SaveKey.app by the Gradle build.
 //
 // Reads what to type on standard input, one command per line, and posts keyboard events to the app
-// in front, as SaveKey (its parent): macOS 27.3 asks the person once whether SaveKey may control
-// that app; older macOS asks for Accessibility. Characters go as Unicode, so they come out whatever
-// the keyboard layout; keys and chords as virtual key codes.
+// in front, as SaveKey (its parent). Characters go as Unicode, so they come out whatever the
+// keyboard layout; keys and chords as virtual key codes.
+//
+// macOS drops such events without a word unless the person has let SaveKey control the Mac
+// (Privacy & Security › Accessibility). So the helper checks that first: without it, it asks macOS
+// to show its request (which also puts SaveKey in that list, switched off), types nothing and
+// prints "noaccess".
 //
 //   text <base64 of UTF-8>     the characters (a line break is Return, a tab is Tab)
 //   key <keycode> [flags]      a key, with modifiers: s shift, c control, a option, m command
 //   char <base64> <flags>      a character with modifiers (Ctrl+A and the like), when no key code is known
 //   delay <milliseconds>
 //
-// Prints "ok" at the end.
+// Prints "ok" at the end. With nothing on standard input, it only checks the permission.
 import CoreGraphics
 import Foundation
 
@@ -41,6 +45,12 @@ func press(_ key: CGKeyCode, _ modifiers: CGEventFlags = [], unicode: [UniChar]?
 
 func decode(_ s: Substring) -> String {
     String(decoding: Data(base64Encoded: String(s)) ?? Data(), as: UTF8.self)
+}
+
+if !CGPreflightPostEventAccess() {
+    _ = CGRequestPostEventAccess()
+    print("noaccess")
+    exit(3)
 }
 
 while let line = readLine(strippingNewline: true) {

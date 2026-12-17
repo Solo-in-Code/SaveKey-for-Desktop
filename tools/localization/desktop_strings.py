@@ -127,6 +127,16 @@ D("auto_type_not_allowed",
   "La digitazione automatica richiede il permesso del desktop per usare la tastiera, che non è stato concesso. Riprova per ricevere di nuovo la richiesta.",
   "A digitação automática precisa da permissão da área de trabalho para usar o teclado, e ela não foi concedida. Tente de novo para ser perguntado outra vez.",
   "A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.")
+# macOS: SaveKey has to be switched on under Accessibility before it can type.
+D("auto_type_not_allowed_mac",
+  "Auto-Type braucht deine Erlaubnis, dass SaveKey deinen Mac steuern darf. Schalte SaveKey unter Systemeinstellungen › Datenschutz & Sicherheit › Bedienungshilfen ein und versuche es dann erneut.",
+  "La autoescritura necesita tu permiso para que SaveKey controle tu Mac. En Ajustes del Sistema › Privacidad y seguridad › Accesibilidad, activa SaveKey y vuelve a intentarlo.",
+  "La saisie automatique a besoin de votre autorisation pour que SaveKey contrôle votre Mac. Dans Réglages Système › Confidentialité et sécurité › Accessibilité, activez SaveKey, puis réessayez.",
+  "La digitazione automatica richiede il tuo permesso perché SaveKey controlli il Mac. In Impostazioni di Sistema › Privacy e sicurezza › Accessibilità, attiva SaveKey, poi riprova.",
+  "A digitação automática precisa da sua permissão para o SaveKey controlar o seu Mac. Em Ajustes do Sistema › Privacidade e Segurança › Acessibilidade, ative o SaveKey e tente de novo.",
+  "A digitação automática precisa da sua autorização para o SaveKey controlar o seu Mac. Em Definições do Sistema › Privacidade e segurança › Acessibilidade, ative o SaveKey e tente novamente.")
+D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
+  "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")
 D("auto_type_unavailable",
   "Auto-Type ist auf diesem Desktop nicht verfügbar.",
   "La autoescritura no está disponible en este escritorio.",

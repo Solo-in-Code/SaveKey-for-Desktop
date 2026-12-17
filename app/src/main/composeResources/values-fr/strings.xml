@@ -345,6 +345,8 @@
     <string name="auto_type">Saisie automatique</string>
     <string name="fill">Remplir</string>
     <string name="auto_type_not_allowed">La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.</string>
+    <string name="auto_type_not_allowed_mac">La saisie automatique a besoin de votre autorisation pour que SaveKey contrôle votre Mac. Dans Réglages Système › Confidentialité et sécurité › Accessibilité, activez SaveKey, puis réessayez.</string>
+    <string name="open_privacy_settings">Ouvrir Confidentialité et sécurité</string>
     <string name="auto_type_unavailable">La saisie automatique n'est pas disponible sur ce bureau.</string>
     <string name="import_and_export">Importer et exporter</string>
     <string name="import_from_other">Importer depuis un autre gestionnaire de mots de passe…</string>

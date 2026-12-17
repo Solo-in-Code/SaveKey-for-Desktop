@@ -55,6 +55,10 @@ N("auto_type", "Autoskriving", "Autoskriving")
 N("auto_type_not_allowed",
   "Autoskriving trenger tillatelse fra skrivebordet til å bruke tastaturet, og den ble ikke gitt. Prøv igjen for å bli spurt på nytt.",
   "Autoskriving treng løyve frå skrivebordet til å bruke tastaturet, og det vart ikkje gitt. Prøv igjen for å bli spurd på nytt.")
+N("auto_type_not_allowed_mac",
+  "Autoskriving trenger tillatelsen din til at SaveKey kan styre Macen. I Systeminnstillinger › Personvern og sikkerhet › Tilgjengelighet slår du på SaveKey, og prøver igjen.",
+  "Autoskriving treng løyvet ditt til at SaveKey kan styre Macen. I Systeminnstillingar › Personvern og tryggleik › Tilgjenge slår du på SaveKey, og prøver igjen.")
+N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")
 N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebordet.", "Autoskriving er ikkje tilgjengeleg på dette skrivebordet.")
 N("fill", "Fyll ut", "Fyll ut")
 

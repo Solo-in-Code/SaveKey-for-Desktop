@@ -32,7 +32,8 @@ object SelfTest {
         // On a Mac, auto-type's typing helper runs from the app (no keys: it only answers).
         if (System.getProperty("os.name").lowercase().startsWith("mac")) {
             check("Auto-type: the typing helper runs") {
-                MacAutoTyper().type(listOf(AutoTypeSequence.Action.Delay(1))) == AutoTyper.Result.OK
+                // It answers: "ok", or that this Mac hasn't let SaveKey type yet.
+                MacAutoTyper().type(listOf(AutoTypeSequence.Action.Delay(1))) != AutoTyper.Result.UNAVAILABLE
             }
         }
         log(if (ok) "Self-test passed." else "Self-test failed.")
