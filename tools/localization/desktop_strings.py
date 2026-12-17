@@ -245,6 +245,8 @@ D("auto_type_not_allowed_mac",
   "A digitação automática precisa de duas permissões no seu Mac. Em Ajustes do Sistema › Privacidade e Segurança, ative o SaveKey em Acessibilidade e o “System Events” para o SaveKey em Automação, e tente de novo.",
   "A digitação automática precisa de duas autorizações no seu Mac. Em Definições do Sistema › Privacidade e segurança, ative o SaveKey em Acessibilidade e o «System Events» para o SaveKey em Automatização, e tente de novo.")
 
+D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
+  "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")
 # Import on the start screen: a new database holding the export.
 D("import_into_new",
   "%1$d Einträge aus %2$s kommen in diese neue Datenbank, ihre Ordner als Gruppen.",

@@ -400,5 +400,6 @@
     <string name="quick_unlock_footer_windows">SaveKey keeps this database’s master key encrypted for your Windows account and asks for Windows Hello (face, fingerprint or PIN) each time before using it. Your password is never stored. While you are signed in, other programs you run can decrypt it.</string>
     <string name="quick_unlock_footer_mac">SaveKey keeps this database’s master key in your login keychain and asks for Touch ID, or your Mac’s password, each time before using it. Your password is never stored. While you are logged in, other programs you run can read it from the keychain.</string>
     <string name="auto_type_not_allowed_mac">Auto-type needs two permissions on your Mac. In System Settings › Privacy &amp; Security, turn on SaveKey under Accessibility, and System Events for SaveKey under Automation, then try again.</string>
+    <string name="open_privacy_settings">Open Privacy &amp; Security</string>
     <string name="import_into_new">%1$d entries from %2$s go into this new database, with its folders as groups.</string>
 </resources>

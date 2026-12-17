@@ -82,6 +82,15 @@ jobs:
       - name: Build the app folder
         run: ./gradlew --no-daemon --no-build-cache :app:createDistributable
 
+      # macOS keeps privacy permissions (Accessibility, for auto-type) by the app's signature: this
+      # build has no certificate, so it is signed "ad hoc", and the whole bundle must match it.
+      - name: Check the Mac app's signature
+        if: runner.os == 'macOS'
+        run: |
+          app=app/build/compose/binaries/main/app/SaveKey.app
+          codesign -dv --verbose=2 "$app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+
       # The database engine, Skia and post-quantum TLS, in the built app. The
       # output goes through a file: SaveKey's Windows launcher has no console of its own.
       - name: Self-test
