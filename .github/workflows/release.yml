@@ -14,6 +14,8 @@ name: Release
 on:
   push:
     tags: ["v[0-9]*"]
+    # Only to try the release workflow from its pull request; removed before merging.
+    branches: [release-workflow]
   workflow_dispatch:
 
 permissions:
