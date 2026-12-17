@@ -30,12 +30,14 @@ can come later.
 
 | Key | Signs | Expires |
 |---|---|---|
-| **SaveKey for Desktop release key** (OpenPGP), its public half in `packaging/release-key.asc` | `SHA256SUMS`, so anyone can check that every download comes from you | Every two years: extend it (below) |
+| **SaveKey for Desktop release key** (OpenPGP, Ed25519), fingerprint `0427 2196 A378 BAEA 4EBC  218B 2333 3944 E135 2D3F`; its public half is `packaging/release-key.asc` | `SHA256SUMS`, so anyone can check that every download comes from you | On 16 December 2028: extend it before then (below) |
 
 SaveKey for Desktop has a key of its own: not SaveKey for Android's, and not the Solo-in-Code
 release key of InLines and SeedLock. Only you keep its private half.
 
 ## Once: make the release key
+
+Done on 17 December 2026 (the key above). The steps stay here in case a new key is ever needed.
 
 On your own computer. Arch Linux: `sudo pacman -S gnupg github-cli`, then `gh auth login`.
 
@@ -69,16 +71,18 @@ On your own computer. Arch Linux: `sudo pacman -S gnupg github-cli`, then `gh au
 4. **Publish its public half:**
 
    ```sh
-   gpg --armor --export FINGERPRINT > release-key.asc
+   gpg --armor --export-options export-minimal --export FINGERPRINT > release-key.asc
    ```
 
-   It goes into the repository as `packaging/release-key.asc`, and its fingerprint into the README
+   With `FINGERPRINT` there, the file holds this one key; without it, gpg exports every public key
+   it has. It goes into the repository as `packaging/release-key.asc`, and its fingerprint into the README
    (Checking a download). It's public, so a session can add both, or upload it on the website (in
    the `packaging` folder: **Add file › Upload files**). You can also upload it at
    [keys.openpgp.org/upload](https://keys.openpgp.org/upload).
 
    Then `sh tools/release/sign-release.sh fingerprint` prints the fingerprint the repository holds:
    it must be yours. Every release's notes show it, and the signing script signs only with that key.
+   CI checks that the file holds one key, the one the README shows.
 
 ## Each release
 
@@ -120,11 +124,11 @@ On your own computer. Arch Linux: `sudo pacman -S gnupg github-cli`, then `gh au
 
 ## Every two years: extend the release key
 
-Before it expires, on the computer that has it:
+Before it expires (16 December 2028), on the computer that has it:
 
 ```sh
-gpg --quick-set-expire FINGERPRINT 2y
-gpg --armor --export FINGERPRINT > release-key.asc
+gpg --quick-set-expire 04272196A378BAEA4EBC218B23333944E1352D3F 2y
+gpg --armor --export-options export-minimal --export 04272196A378BAEA4EBC218B23333944E1352D3F > release-key.asc
 ```
 
 The new `release-key.asc` replaces `packaging/release-key.asc` (the fingerprint stays the same);

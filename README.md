@@ -39,8 +39,8 @@ download for every system:
 
 `SHA256SUMS` lists every file's SHA-256, and `SHA256SUMS.asc` is its signature with SaveKey for
 Desktop's release key, made on the maintainer's own computer ([RELEASING.md](RELEASING.md)). The key
-is [`packaging/release-key.asc`](packaging/release-key.asc), and each release's notes show its
-fingerprint. With GnuPG:
+is [`packaging/release-key.asc`](packaging/release-key.asc), "SaveKey for Desktop releases",
+fingerprint `0427 2196 A378 BAEA 4EBC  218B 2333 3944 E135 2D3F` (each release's notes show it too). With GnuPG:
 
 ```sh
 gpg --import release-key.asc

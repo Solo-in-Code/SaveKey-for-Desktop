@@ -119,8 +119,8 @@ jobs:
           V: ${{ needs.version.outputs.version }}
         run: |
           fingerprint=$(sh tools/release/sign-release.sh fingerprint)
-          # In groups of four, as gpg shows it.
-          shown=$(echo "$fingerprint" | sed 's/..../& /g; s/ $//')
+          # In groups of four, as gpg --fingerprint shows it.
+          shown=$(echo "$fingerprint" | sed 's/..../& /g; s/ $//; s/^\(\([^ ]* \)\{5\}\)/\1 /')
           readme="https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_REF_NAME/README.md"
           {
             python3 tools/release/version.py notes "$V"
