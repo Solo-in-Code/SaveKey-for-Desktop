@@ -370,4 +370,5 @@
     <string name="quick_unlock_footer_mac">O SaveKey guarda a chave mestra deste banco de dados nas suas chaves de início de sessão e pede o Touch ID, ou a senha do seu Mac, toda vez antes de usá-la. Sua senha nunca é armazenada. Enquanto você estiver conectado, outros programas que você executar podem lê-la das chaves.</string>
     <string name="auto_type_not_allowed_mac">A digitação automática precisa de duas permissões no seu Mac. Em Ajustes do Sistema › Privacidade e Segurança, ative o SaveKey em Acessibilidade e o “System Events” para o SaveKey em Automação, e tente de novo.</string>
     <string name="open_privacy_settings">Abrir Privacidade e Segurança</string>
+    <string name="import_into_new">%1$d entradas do %2$s vão para este novo banco de dados, com as pastas dele como grupos.</string>
 </resources>

@@ -109,3 +109,6 @@ N("auto_type_not_allowed_mac",
   "Autoskriving treng to løyve på Macen din. I Systeminnstillingar › Personvern og tryggleik slår du på SaveKey under Tilgjenge, og «System Events» for SaveKey under Automatisering, og prøver igjen.")
 
 N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")
+N("import_into_new",
+  "%1$d oppføringer fra %2$s kommer i denne nye databasen, med mappene som grupper.",
+  "%1$d oppføringar frå %2$s kjem i denne nye databasen, med mappene som grupper.")

@@ -247,3 +247,11 @@ D("auto_type_not_allowed_mac",
 
 D("open_privacy_settings", "Datenschutz & Sicherheit öffnen", "Abrir Privacidad y seguridad", "Ouvrir Confidentialité et sécurité",
   "Apri Privacy e sicurezza", "Abrir Privacidade e Segurança", "Abrir Privacidade e segurança")
+# Import on the start screen: a new database holding the export.
+D("import_into_new",
+  "%1$d Einträge aus %2$s kommen in diese neue Datenbank, ihre Ordner als Gruppen.",
+  "%1$d entradas de %2$s van a esta nueva base de datos, con sus carpetas como grupos.",
+  "%1$d entrées de %2$s vont dans cette nouvelle base de données, avec ses dossiers comme groupes.",
+  "%1$d voci da %2$s vanno in questo nuovo database, con le sue cartelle come gruppi.",
+  "%1$d entradas do %2$s vão para este novo banco de dados, com as pastas dele como grupos.",
+  "%1$d entradas do %2$s vão para esta nova base de dados, com as pastas dele como grupos.")
