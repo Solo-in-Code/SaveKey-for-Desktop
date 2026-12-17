@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop.ui
 
+import org.jetbrains.compose.resources.StringResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
@@ -71,9 +72,6 @@ fun ImportExportSection(
     var message by remember { mutableStateOf<String?>(null) }
     val importTitle = stringResource(Res.string.import_from_other)
     val exportTitle = stringResource(Res.string.export_ellipsis).removeSuffix("…")
-    val unknown = stringResource(Res.string.import_unknown)
-    val encrypted = stringResource(Res.string.import_encrypted)
-    val empty = stringResource(Res.string.import_empty)
     var groupName by remember { mutableStateOf("") }
 
     Section(stringResource(Res.string.import_and_export)) {
@@ -87,11 +85,7 @@ fun ImportExportSection(
                     groupName = getString(Res.string.imported_from, it.source.displayName) + " (" + LocalDate.now() + ")"
                     preview = it
                 }.onFailure {
-                    message = when ((it as? PasswordImport.ImportException)?.reason) {
-                        PasswordImport.Reason.ENCRYPTED -> encrypted
-                        PasswordImport.Reason.EMPTY -> empty
-                        else -> unknown
-                    }
+                    message = getString(importProblem((it as? PasswordImport.ImportException)?.reason))
                 }
             }
         }
@@ -156,6 +150,13 @@ fun ImportExportSection(
 }
 
 /** The file dialogs for import and export; tests replace them. */
+/** What to tell the person when an export can't be read. */
+fun importProblem(reason: PasswordImport.Reason?): StringResource = when (reason) {
+    PasswordImport.Reason.ENCRYPTED -> Res.string.import_encrypted
+    PasswordImport.Reason.EMPTY -> Res.string.import_empty
+    else -> Res.string.import_unknown
+}
+
 object ImportExportFiles {
     var chooseImport: (String) -> File? = { chooseFile(it) }
     var chooseExport: (String, String) -> File? = { title, name -> chooseSaveFile(title, name) }

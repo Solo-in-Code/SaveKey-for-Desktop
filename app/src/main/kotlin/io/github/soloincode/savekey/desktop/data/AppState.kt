@@ -20,7 +20,8 @@ sealed interface Screen {
     data object Databases : Screen
     data class Unlock(val ref: DatabaseRef) : Screen
     data class Open(val ref: DatabaseRef) : Screen
-    data object NewDatabase : Screen
+    /** A new database; with [imported], it holds another password manager's export instead of the starter folders. */
+    data class NewDatabase(val imported: PasswordImport.Result? = null) : Screen
 }
 
 /**

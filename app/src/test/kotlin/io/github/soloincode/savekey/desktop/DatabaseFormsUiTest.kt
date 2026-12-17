@@ -2,6 +2,9 @@
 package io.github.soloincode.savekey.desktop
 
 import androidx.compose.ui.test.ComposeUiTest
+import io.github.soloincode.savekey.desktop.ui.DatabasesScreen
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -103,6 +106,51 @@ class DatabaseFormsUiTest {
         if ("posix" in FileSystems.getDefault().supportedFileAttributeViews()) {
             assertEquals("rw-------", PosixFilePermissions.toString(Files.getPosixFilePermissions(file.toPath())))
         }
+        state.lock()
+    }
+
+    @Test
+    fun importFromAnotherPasswordManagerIntoANewDatabase() = runComposeUiTest {
+        val state = state(DatabaseStore(tmp.newFolder("config")))
+        val folder = tmp.newFolder("databases")
+        val export = tmp.newFile("bitwarden.json").apply {
+            writeText("""{"encrypted": false, "folders": [{"id": "f1", "name": "Work"}], "items": [
+              {"type": 1, "name": "GitHub", "folderId": "f1", "login": {"username": "ada", "password": "gh", "uris": [{"uri": "https://github.com"}]}},
+              {"type": 1, "name": "Netflix", "login": {"username": "ada@example.com", "password": "nf"}},
+              {"type": 2, "name": "Wi-Fi", "notes": "Key: 42", "secureNote": {"type": 0}}]}""")
+        }
+        val encrypted = tmp.newFile("encrypted.json").apply { writeText("""{"encrypted": true, "items": []}""") }
+        var chosen = encrypted
+        // The start screen, then the new database screen it leads to, as App shows them.
+        setContent {
+            SaveKeyTheme(false) {
+                when (val s = state.screen) {
+                    is Screen.NewDatabase -> NewDatabaseScreen(state, s.imported, chooseTarget = { _, name -> File(folder, name) })
+                    else -> DatabasesScreen(state, chooseImport = { chosen })
+                }
+            }
+        }
+
+        // An export that can't be read says why, on the start screen.
+        onNodeWithTag("import into new database").performClick()
+        waitUntil(timeoutMillis = 5000) { onAllNodesWithText("This export is encrypted", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        assertTrue(state.screen is Screen.Databases)
+
+        chosen = export
+        onNodeWithTag("import into new database").performClick()
+        waitUntil(timeoutMillis = 5000) { state.screen is Screen.NewDatabase }
+        onNodeWithTag("import summary").assertTextEquals("3 entries from Bitwarden go into this new database, with its folders as groups.")
+        onNodeWithTag("new password").performTextInput("correct horse battery")
+        onNodeWithTag("confirm password").performTextInput("correct horse battery")
+        onNodeWithTag("create").performClick()
+        waitUntil(timeoutMillis = 15_000) { state.screen is Screen.Open }
+
+        // The export, and only it: its folders as groups, no starter folders or sample entry.
+        val db = Kdbx.open(File(folder, "Passwords.kdbx").readBytes(), CompositeKey.of("correct horse battery", null))
+        assertEquals(listOf("Work"), db.root.groups.map { it.name }.filter { it != "Recycle Bin" })
+        assertEquals(listOf("Netflix", "Wi-Fi"), db.root.entries.map { it.title }.sorted())
+        val github = db.root.groups.single { it.name == "Work" }.entries.single()
+        assertEquals("ada" to "gh", github.userName to github.password)
         state.lock()
     }
 

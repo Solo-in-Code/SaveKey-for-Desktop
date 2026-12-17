@@ -219,8 +219,11 @@ object PasswordImport {
      * Adds [result]'s items to [db] in a new group [groupName] under the top group, with the other
      * manager's folders as groups inside it. Returns the new group.
      */
-    fun addTo(db: Database, result: Result, groupName: String): KPGroup {
-        val top = db.createGroup(groupName, db.root)
+    fun addTo(db: Database, result: Result, groupName: String): KPGroup =
+        db.createGroup(groupName, db.root).also { addInto(db, result, it) }
+
+    /** Adds [result]'s items to [top], with the other manager's folders as groups inside it. */
+    fun addInto(db: Database, result: Result, top: KPGroup) {
         val folders = mutableMapOf("" to top)
         fun folder(path: String): KPGroup = folders.getOrPut(path) {
             val parent = folder(path.substringBeforeLast('/', ""))
@@ -230,7 +233,6 @@ object PasswordImport {
             val e = db.createEntry(folder(item.folder.split('/').filter { it.isNotBlank() }.joinToString("/")))
             fill(e, item)
         }
-        return top
     }
 
     private fun fill(e: KPEntry, item: Item) {
