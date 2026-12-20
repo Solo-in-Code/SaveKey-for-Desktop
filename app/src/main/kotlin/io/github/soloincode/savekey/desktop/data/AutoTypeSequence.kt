@@ -15,6 +15,13 @@ import io.github.soloincode.savekey.core.OTPConfig
 object AutoTypeSequence {
     const val DEFAULT = "{USERNAME}{TAB}{PASSWORD}{ENTER}"
 
+    /**
+     * "Fill username" and "Fill password", for logins that ask on two pages (Google's, for example),
+     * followed by Enter only if Settings says so.
+     */
+    fun usernameOnly(enter: Boolean) = "{USERNAME}" + if (enter) "{ENTER}" else ""
+    fun passwordOnly(enter: Boolean) = "{PASSWORD}" + if (enter) "{ENTER}" else ""
+
     /** One thing to do: type text, press a key (with modifiers), or wait. */
     sealed interface Action {
         data class Text(val text: String) : Action

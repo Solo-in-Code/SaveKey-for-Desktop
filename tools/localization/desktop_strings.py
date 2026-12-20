@@ -159,6 +159,122 @@ D("auto_type_unavailable",
   "A digitação automática não está disponível nesta área de trabalho.",
   "A digitação automática não está disponível neste ambiente de trabalho.")
 D("fill", "Ausfüllen", "Rellenar", "Remplir", "Compila", "Preencher", "Preencher")
+D("fill_username", "Benutzername ausfüllen", "Rellenar usuario", "Remplir le nom d'utilisateur",
+  "Compila nome utente", "Preencher usuário", "Preencher utilizador")
+D("fill_password", "Passwort ausfüllen", "Rellenar contraseña", "Remplir le mot de passe",
+  "Compila password", "Preencher senha", "Preencher palavra-passe")
+# Fill: two-page logins, the entry's own sequence.
+D("more_fill",
+  "Weiteres Ausfüllen",
+  "Otros rellenos",
+  "Autres remplissages",
+  "Altre compilazioni",
+  "Outros preenchimentos",
+  "Outros preenchimentos")
+D("fill_password_next",
+  "Warte auf die Passwortseite und drücke dann „Passwort ausfüllen“.",
+  "Espera a la página de la contraseña y pulsa «Rellenar contraseña».",
+  "Attendez la page du mot de passe, puis appuyez sur « Remplir le mot de passe ».",
+  "Attendi la pagina della password, poi premi «Compila password».",
+  "Espere a página da senha e pressione “Preencher senha”.",
+  "Aguarde pela página da palavra-passe e prima «Preencher palavra-passe».")
+D("start_again",
+  "Neu beginnen",
+  "Empezar de nuevo",
+  "Recommencer",
+  "Ricomincia",
+  "Recomeçar",
+  "Recomeçar")
+D("two_pages_title",
+  "Diesen Eintrag in zwei Schritten ausfüllen?",
+  "¿Rellenar esta entrada en dos pasos?",
+  "Remplir cette entrée en deux étapes ?",
+  "Compilare questa voce in due passaggi?",
+  "Preencher esta entrada em duas etapas?",
+  "Preencher esta entrada em dois passos?")
+D("two_pages_text",
+  "Fragt diese Website auf einer zweiten Seite nach dem Passwort? Ab jetzt tippt „Ausfüllen“ zuerst den Benutzernamen und beim nächsten Drücken das Passwort. Du kannst das im Abschnitt Auto-Type des Eintrags ändern.",
+  "¿Este sitio pide la contraseña en una segunda página? A partir de ahora, «Rellenar» escribe primero el usuario y, al pulsarlo de nuevo, la contraseña. Puedes cambiarlo en la sección Autoescritura de la entrada.",
+  "Ce site demande-t-il le mot de passe sur une deuxième page ? Désormais, « Remplir » tape d'abord le nom d'utilisateur, puis le mot de passe à la pression suivante. Vous pouvez le changer dans la section Saisie automatique de l'entrée.",
+  "Questo sito chiede la password in una seconda pagina? D'ora in poi, «Compila» digita prima il nome utente, poi la password alla pressione successiva. Puoi cambiarlo nella sezione Digitazione automatica della voce.",
+  "Este site pede a senha em uma segunda página? A partir de agora, “Preencher” digita primeiro o usuário e, ao pressionar de novo, a senha. Você pode mudar isso na seção Digitação automática da entrada.",
+  "Este site pede a palavra-passe numa segunda página? A partir de agora, «Preencher» escreve primeiro o utilizador e, ao premir de novo, a palavra-passe. Pode mudar isto na secção Digitação automática da entrada.")
+D("two_pages_yes",
+  "In zwei Schritten ausfüllen",
+  "Rellenar en dos pasos",
+  "Remplir en deux étapes",
+  "Compila in due passaggi",
+  "Preencher em duas etapas",
+  "Preencher em dois passos")
+D("not_now",
+  "Nicht jetzt",
+  "Ahora no",
+  "Pas maintenant",
+  "Non ora",
+  "Agora não",
+  "Agora não")
+D("auto_type_one_page",
+  "Benutzername und Passwort auf einer Seite",
+  "Usuario y contraseña en una página",
+  "Nom d'utilisateur et mot de passe sur une page",
+  "Nome utente e password su una pagina",
+  "Usuário e senha em uma página",
+  "Utilizador e palavra-passe numa página")
+D("auto_type_two_pages",
+  "Benutzername und Passwort auf zwei Seiten",
+  "Usuario y contraseña en dos páginas",
+  "Nom d'utilisateur et mot de passe sur deux pages",
+  "Nome utente e password su due pagine",
+  "Usuário e senha em duas páginas",
+  "Utilizador e palavra-passe em duas páginas")
+D("auto_type_own",
+  "Eigene Sequenz",
+  "Secuencia propia",
+  "Séquence personnalisée",
+  "Sequenza personalizzata",
+  "Sequência própria",
+  "Sequência própria")
+D("auto_type_sequence",
+  "Sequenz",
+  "Secuencia",
+  "Séquence",
+  "Sequenza",
+  "Sequência",
+  "Sequência")
+D("auto_type_one_page_footer",
+  "„Ausfüllen“ tippt den Benutzernamen, Tab, das Passwort und Enter (oder die eigene Sequenz der Gruppe).",
+  "«Rellenar» escribe el usuario, Tab, la contraseña e Intro (o la secuencia propia del grupo).",
+  "« Remplir » tape le nom d'utilisateur, Tab, le mot de passe et Entrée (ou la séquence propre au groupe).",
+  "«Compila» digita il nome utente, Tab, la password e Invio (o la sequenza del gruppo).",
+  "“Preencher” digita o usuário, Tab, a senha e Enter (ou a sequência própria do grupo).",
+  "«Preencher» escreve o utilizador, Tab, a palavra-passe e Enter (ou a sequência própria do grupo).")
+D("auto_type_two_pages_footer",
+  "„Ausfüllen“ tippt den Benutzernamen und Enter. Danach tippt „Passwort ausfüllen“ auf der Passwortseite das Passwort und Enter.",
+  "«Rellenar» escribe el usuario e Intro. Después, en la página de la contraseña, «Rellenar contraseña» escribe la contraseña e Intro.",
+  "« Remplir » tape le nom d'utilisateur et Entrée. Ensuite, sur la page du mot de passe, « Remplir le mot de passe » tape le mot de passe et Entrée.",
+  "«Compila» digita il nome utente e Invio. Poi, nella pagina della password, «Compila password» digita la password e Invio.",
+  "“Preencher” digita o usuário e Enter. Depois, na página da senha, “Preencher senha” digita a senha e Enter.",
+  "«Preencher» escreve o utilizador e Enter. Depois, na página da palavra-passe, «Preencher palavra-passe» escreve a palavra-passe e Enter.")
+D("auto_type_own_footer",
+  "Eine KeePass-Sequenz, etwa {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} wartet drei Sekunden; braucht die Seite länger, landet der Rest im falschen Feld.",
+  "Una secuencia de KeePass, como {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} espera tres segundos; si la página tarda más, lo que sigue va al campo equivocado.",
+  "Une séquence KeePass, comme {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} attend trois secondes ; si la page met plus de temps, la suite va dans le mauvais champ.",
+  "Una sequenza di KeePass, come {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} attende tre secondi; se la pagina impiega di più, il resto finisce nel campo sbagliato.",
+  "Uma sequência do KeePass, como {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} espera três segundos; se a página demorar mais, o resto vai para o campo errado.",
+  "Uma sequência do KeePass, como {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} espera três segundos; se a página demorar mais, o resto vai para o campo errado.")
+D("enter_after_fill_one", "Nach „Benutzername ausfüllen“ oder „Passwort ausfüllen“ Enter drücken",
+  "Pulsar Intro tras «Rellenar usuario» o «Rellenar contraseña»",
+  "Appuyer sur Entrée après « Remplir le nom d'utilisateur » ou « Remplir le mot de passe »",
+  "Premi Invio dopo «Compila nome utente» o «Compila password»",
+  "Pressionar Enter após “Preencher usuário” ou “Preencher senha”",
+  "Premir Enter depois de «Preencher utilizador» ou «Preencher palavra-passe»")
+D("enter_after_fill_one_footer",
+  "Für Anmeldungen auf zwei Seiten, wie bei Google: Enter schickt jede Seite von selbst ab.",
+  "Para inicios de sesión en dos páginas, como el de Google: Intro envía cada página por sí solo.",
+  "Pour les connexions sur deux pages, comme celle de Google : Entrée envoie chaque page d'elle-même.",
+  "Per gli accessi su due pagine, come quello di Google: Invio invia ogni pagina da solo.",
+  "Para logins em duas páginas, como o do Google: o Enter envia cada página sozinho.",
+  "Para inícios de sessão em duas páginas, como o da Google: o Enter envia cada página sozinho.")
 
 # Settings › Colours, and the top group's label.
 D("colours", "Farben", "Colores", "Couleurs", "Colori", "Cores", "Cores")
