@@ -126,6 +126,27 @@ class AutoTypeUiTest {
     }
 
     @Test
+    fun fillsTheUsernameOrThePasswordAloneForTwoPageLogins() = runComposeUiTest {
+        // Google asks for the username on one page and the password on the next: each alone, then Enter.
+        val typer = FakeTyper()
+        val state = opened(typer)
+        state.minimizeWindow = {}
+        onNodeWithText("Mail").performClick()
+        onNodeWithTag("fill username").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 1 }
+        onNodeWithTag("fill password").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 2 }
+        val enter = AutoTypeSequence.Action.Key(AutoTypeSequence.SpecialKey.ENTER)
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada"), enter), typer.typed[0])
+        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret"), enter), typer.typed[1])
+        // Off for this entry: neither button.
+        onNodeWithText("Bank").performClick()
+        onNodeWithTag("fill username").assertDoesNotExist()
+        onNodeWithTag("fill password").assertDoesNotExist()
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
     fun saysWhenTheDesktopSaidNo() = runComposeUiTest {
         val typer = FakeTyper(AutoTyper.Result.NOT_ALLOWED)
         val state = opened(typer)

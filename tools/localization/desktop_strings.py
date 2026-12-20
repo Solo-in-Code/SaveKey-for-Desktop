@@ -159,6 +159,10 @@ D("auto_type_unavailable",
   "A digitação automática não está disponível nesta área de trabalho.",
   "A digitação automática não está disponível neste ambiente de trabalho.")
 D("fill", "Ausfüllen", "Rellenar", "Remplir", "Compila", "Preencher", "Preencher")
+D("fill_username", "Benutzername ausfüllen", "Rellenar usuario", "Remplir le nom d'utilisateur",
+  "Compila nome utente", "Preencher usuário", "Preencher utilizador")
+D("fill_password", "Passwort ausfüllen", "Rellenar contraseña", "Remplir le mot de passe",
+  "Compila password", "Preencher senha", "Preencher palavra-passe")
 
 # Settings › Colours, and the top group's label.
 D("colours", "Farben", "Colores", "Couleurs", "Colori", "Cores", "Cores")

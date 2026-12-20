@@ -344,6 +344,8 @@
     <string name="prompt_quick_unlock_automatically">Automatisch nach schnellem Entsperren fragen</string>
     <string name="auto_type">Auto-Type</string>
     <string name="fill">Ausfüllen</string>
+    <string name="fill_username">Benutzername ausfüllen</string>
+    <string name="fill_password">Passwort ausfüllen</string>
     <string name="auto_type_not_allowed">Auto-Type braucht die Erlaubnis des Desktops, die Tastatur zu verwenden, und sie wurde nicht erteilt. Versuche es noch einmal, um erneut gefragt zu werden.</string>
     <string name="auto_type_not_allowed_mac">Auto-Type braucht deine Erlaubnis, dass SaveKey die App steuern darf, in die du ausfüllst. Klicke auf „Datenschutz &amp; Sicherheit öffnen“, erlaube es SaveKey dort, beende dann SaveKey und öffne es erneut.</string>
     <string name="auto_type_not_allowed_mac_app">SaveKey darf %1$s nicht steuern. Klicke auf „Datenschutz &amp; Sicherheit öffnen“, erlaube SaveKey, %1$s zu steuern, beende dann SaveKey und öffne es erneut.</string>

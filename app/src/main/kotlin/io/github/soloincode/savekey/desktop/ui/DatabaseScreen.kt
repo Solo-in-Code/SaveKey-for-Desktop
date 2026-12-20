@@ -128,6 +128,8 @@ import io.github.soloincode.savekey.desktop.resources.auto_type_stopped_mac
 import io.github.soloincode.savekey.desktop.data.MacAutoTyper
 import io.github.soloincode.savekey.desktop.resources.auto_type_unavailable
 import io.github.soloincode.savekey.desktop.resources.fill
+import io.github.soloincode.savekey.desktop.resources.fill_password
+import io.github.soloincode.savekey.desktop.resources.fill_username
 import io.github.soloincode.savekey.desktop.resources.recycle_bin
 import java.util.UUID
 
@@ -192,8 +194,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
             else -> Res.string.auto_type_unavailable to null
         }
     }
-    fun autoType(e: KPEntry) {
-        val sequence = AutoTypeSequence.sequenceFor(e) ?: return
+    /** Types the entry's sequence, or [only] (its username or password alone) into the app used before SaveKey. */
+    fun autoType(e: KPEntry, only: String? = null) {
+        val sequence = AutoTypeSequence.sequenceFor(e)?.let { only ?: it } ?: return
         // The values as they are now; typed after SaveKey's window is out of the way.
         val actions = AutoTypeSequence.actions(sequence, e)
         autoTypeScope.launch {
@@ -409,7 +412,8 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                             Row(Modifier.padding(start = (depth * 16).dp), verticalAlignment = Alignment.CenterVertically) {
                                 KeePassIcon(g.iconID, db.meta.customIcon(g.customIconUUID), size = 22.dp)
                                 Spacer(Modifier.width(8.dp))
-                                Text(groupName(g, db), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                // Light: the regular weight looked bold beside the entries (owner's draft).
+                                Text(groupName(g, db), fontWeight = FontWeight.Light, maxLines = 1, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -459,7 +463,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                     EntryIcon(e, db.meta.customIcon(e.customIconUUID), size = 30.dp, dimmed = e.times.isExpired)
                                     Spacer(Modifier.width(10.dp))
                                     Column {
-                                        Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.SemiBold,
+                                        Text(e.title.ifBlank { stringResource(Res.string.no_title) }, fontWeight = FontWeight.Medium,
                                             maxLines = 1, overflow = TextOverflow.Ellipsis)
                                         // A note without a username shows when it changed (its text stays private), as on iPhone.
                                         // A card shows its brand, last digits and expiry.
@@ -579,6 +583,17 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                     }
                                     Spacer(Modifier.width(12.dp))
                                     Text(autoTypeShortcut, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
+                                    // Logins that ask for the username and the password on two pages: one at a time,
+                                    // each followed by Enter, as Fill ends.
+                                    Spacer(Modifier.width(16.dp))
+                                    if (entry.userName.isNotEmpty()) {
+                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.USERNAME_ONLY) },
+                                            modifier = Modifier.testTag("fill username")) { Text(stringResource(Res.string.fill_username)) }
+                                    }
+                                    if (entry.password.isNotEmpty()) {
+                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.PASSWORD_ONLY) },
+                                            modifier = Modifier.testTag("fill password")) { Text(stringResource(Res.string.fill_password)) }
+                                    }
                                 }
                             }
                             if (writable) {

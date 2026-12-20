@@ -344,6 +344,8 @@
     <string name="prompt_quick_unlock_automatically">Pedir o desbloqueio rápido automaticamente</string>
     <string name="auto_type">Digitação automática</string>
     <string name="fill">Preencher</string>
+    <string name="fill_username">Preencher utilizador</string>
+    <string name="fill_password">Preencher palavra-passe</string>
     <string name="auto_type_not_allowed">A digitação automática precisa da autorização do ambiente de trabalho para usar o teclado, e esta não foi dada. Tente de novo para voltar a ser perguntado.</string>
     <string name="auto_type_not_allowed_mac">A digitação automática precisa da sua autorização para o SaveKey controlar a app que está a preencher. Clique em «Abrir Privacidade e segurança», autorize o SaveKey aí e depois feche o SaveKey e volte a abri-lo.</string>
     <string name="auto_type_not_allowed_mac_app">O SaveKey não tem autorização para controlar %1$s. Clique em «Abrir Privacidade e segurança», autorize o SaveKey a controlar %1$s e depois feche o SaveKey e volte a abri-lo.</string>

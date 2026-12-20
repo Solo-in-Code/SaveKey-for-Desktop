@@ -67,6 +67,8 @@ N("auto_type_stopped_mac",
 N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")
 N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebordet.", "Autoskriving er ikkje tilgjengeleg på dette skrivebordet.")
 N("fill", "Fyll ut", "Fyll ut")
+N("fill_username", "Fyll ut brukernavn", "Fyll ut brukarnamn")
+N("fill_password", "Fyll ut passord", "Fyll ut passord")
 
 # Settings › Colours, and the top group's label.
 N("colours", "Farger", "Fargar")
