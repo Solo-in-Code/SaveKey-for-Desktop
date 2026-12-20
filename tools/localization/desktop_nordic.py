@@ -69,9 +69,9 @@ N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebo
 N("fill", "Fyll ut", "Fyll ut")
 N("fill_username", "Fyll ut brukernavn", "Fyll ut brukarnamn")
 N("fill_password", "Fyll ut passord", "Fyll ut passord")
-N("more",
-  "Mer",
-  "Meir")
+N("more_fill",
+  "Mer utfylling",
+  "Meir utfylling")
 N("fill_password_next",
   "Vent på passordsiden, og trykk så «Fyll ut passord».",
   "Vent på passordsida, og trykk så «Fyll ut passord».")

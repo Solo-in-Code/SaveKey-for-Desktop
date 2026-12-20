@@ -346,7 +346,7 @@
     <string name="fill">Fyll ut</string>
     <string name="fill_username">Fyll ut brukernavn</string>
     <string name="fill_password">Fyll ut passord</string>
-    <string name="more">Mer</string>
+    <string name="more_fill">Mer utfylling</string>
     <string name="fill_password_next">Vent på passordsiden, og trykk så «Fyll ut passord».</string>
     <string name="start_again">Start på nytt</string>
     <string name="two_pages_title">Fylle ut denne oppføringen i to trinn?</string>

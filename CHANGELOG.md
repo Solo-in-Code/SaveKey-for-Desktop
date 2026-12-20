@@ -10,7 +10,7 @@ GitHub shows its section from here.
   (its editor, Auto-type). Fill then types the username and Enter, and becomes Fill password for
   the next page. After Fill username and Fill password on the same entry, SaveKey offers to set it.
 - An entry's own KeePass sequence can be set in its editor (Auto-type › Own sequence).
-- More, beside Fill: the username or the password alone. Settings › Auto-type can press Enter after
+- More fill, beside Fill: the username or the password alone. Settings › Auto-type can press Enter after
   each (off by default).
 - The group and entry lists are a little lighter: group names in Light, entry titles in Medium.
 

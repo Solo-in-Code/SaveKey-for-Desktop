@@ -346,7 +346,7 @@
     <string name="fill">Compila</string>
     <string name="fill_username">Compila nome utente</string>
     <string name="fill_password">Compila password</string>
-    <string name="more">Altro</string>
+    <string name="more_fill">Altre compilazioni</string>
     <string name="fill_password_next">Attendi la pagina della password, poi premi «Compila password».</string>
     <string name="start_again">Ricomincia</string>
     <string name="two_pages_title">Compilare questa voce in due passaggi?</string>

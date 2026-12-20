@@ -164,13 +164,13 @@ D("fill_username", "Benutzername ausfüllen", "Rellenar usuario", "Remplir le no
 D("fill_password", "Passwort ausfüllen", "Rellenar contraseña", "Remplir le mot de passe",
   "Compila password", "Preencher senha", "Preencher palavra-passe")
 # Fill: two-page logins, the entry's own sequence.
-D("more",
-  "Mehr",
-  "Más",
-  "Plus",
-  "Altro",
-  "Mais",
-  "Mais")
+D("more_fill",
+  "Weiteres Ausfüllen",
+  "Otros rellenos",
+  "Autres remplissages",
+  "Altre compilazioni",
+  "Outros preenchimentos",
+  "Outros preenchimentos")
 D("fill_password_next",
   "Warte auf die Passwortseite und drücke dann „Passwort ausfüllen“.",
   "Espera a la página de la contraseña y pulsa «Rellenar contraseña».",

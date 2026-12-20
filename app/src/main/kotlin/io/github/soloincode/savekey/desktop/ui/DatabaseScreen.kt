@@ -132,10 +132,9 @@ import io.github.soloincode.savekey.desktop.resources.fill_password
 import io.github.soloincode.savekey.desktop.resources.fill_username
 import io.github.soloincode.savekey.desktop.resources.recycle_bin
 import java.util.UUID
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import io.github.soloincode.savekey.desktop.data.AutoTypeChoice
-import io.github.soloincode.savekey.desktop.resources.more
+import io.github.soloincode.savekey.desktop.resources.more_fill
 import io.github.soloincode.savekey.desktop.resources.fill_password_next
 import io.github.soloincode.savekey.desktop.resources.start_again
 import io.github.soloincode.savekey.desktop.resources.two_pages_title
@@ -661,9 +660,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                         var more by remember { mutableStateOf(false) }
                                         Box {
                                             TextButton(onClick = { more = true }, modifier = Modifier.testTag("fill more")) {
-                                                Text(stringResource(Res.string.more) + "  ▾")
+                                                Text(stringResource(Res.string.more_fill) + "  ▾")
                                             }
-                                            DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
+                                            SKDropdownMenu(expanded = more, onDismissRequest = { more = false }) {
                                                 if (entry.userName.isNotEmpty()) {
                                                     DropdownMenuItem(text = { Text(stringResource(Res.string.fill_username)) },
                                                         onClick = { more = false; fillOne(entry, username = true) },

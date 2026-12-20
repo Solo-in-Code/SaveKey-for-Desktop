@@ -346,7 +346,7 @@
     <string name="fill">Preencher</string>
     <string name="fill_username">Preencher utilizador</string>
     <string name="fill_password">Preencher palavra-passe</string>
-    <string name="more">Mais</string>
+    <string name="more_fill">Outros preenchimentos</string>
     <string name="fill_password_next">Aguarde pela página da palavra-passe e prima «Preencher palavra-passe».</string>
     <string name="start_again">Recomeçar</string>
     <string name="two_pages_title">Preencher esta entrada em dois passos?</string>

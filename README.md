@@ -120,7 +120,7 @@ user name, Tab, password, Enter, into the window used before SaveKey. Each entry
   offers to remember this.
 - **Own sequence:** a KeePass sequence, which KeePass and KeePassXC follow too.
 
-**More** beside Fill types the user name or the password alone; Settings › Auto-type can press Enter
+**More fill** beside Fill types the user name or the password alone; Settings › Auto-type can press Enter
 after each (off by default). How each system types:
 
 - **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.

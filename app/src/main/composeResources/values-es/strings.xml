@@ -346,7 +346,7 @@
     <string name="fill">Rellenar</string>
     <string name="fill_username">Rellenar usuario</string>
     <string name="fill_password">Rellenar contraseña</string>
-    <string name="more">Más</string>
+    <string name="more_fill">Otros rellenos</string>
     <string name="fill_password_next">Espera a la página de la contraseña y pulsa «Rellenar contraseña».</string>
     <string name="start_again">Empezar de nuevo</string>
     <string name="two_pages_title">¿Rellenar esta entrada en dos pasos?</string>
