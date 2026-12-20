@@ -13,6 +13,8 @@ GitHub shows its section from here.
 - More fill, beside Fill: the username or the password alone. Settings › Auto-type can press Enter after
   each (off by default).
 - The group and entry lists are a little lighter: group names in Light, entry titles in Medium.
+- Drop-down menus in the app's look: the rows' colour and rounded corners.
+- The Flatpak opens on GNOME again (Java 27's GTK look failed in its sandbox before the window opened).
 
 ## 1.0.0
 

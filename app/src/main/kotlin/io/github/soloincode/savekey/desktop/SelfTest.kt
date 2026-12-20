@@ -28,6 +28,18 @@ object SelfTest {
 
         check("KeePass database: create, save, reopen") { databaseRoundTrip() }
         check("Skia graphics library loads") { org.jetbrains.skiko.Library.load(); true }
+        // As when the window opens: Swing's look for this desktop (GTK's on GNOME, or Swing's own where
+        // GTK's fails, as in the Flatpak), then a Swing dialog's parts with it.
+        check("Swing's look for this desktop") {
+            log("     look: ${SwingLook.setUp() ?: "Swing's own (the system's failed)"}")
+            // With a display (a desktop, which has fonts): a Swing dialog's parts in that look, and
+            // SaveKey's file dialog (AWT's, drawn by GTK on Linux), made but not shown.
+            if (!java.awt.GraphicsEnvironment.isHeadless()) {
+                javax.swing.JFileChooser()
+                java.awt.FileDialog(null as java.awt.Frame?).apply { addNotify(); dispose() }
+            }
+            true
+        }
         check("TLS offers $PQ_GROUP") { PQ_GROUP in tlsGroups() }
         // On a Mac, auto-type's typing helper runs from the app (no keys: it only answers).
         if (System.getProperty("os.name").lowercase().startsWith("mac")) {
