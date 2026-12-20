@@ -32,9 +32,10 @@ object SelfTest {
         // GTK's fails, as in the Flatpak), then a Swing dialog's parts with it.
         check("Swing's look for this desktop") {
             log("     look: ${SwingLook.setUp() ?: "Swing's own (the system's failed)"}")
-            javax.swing.JFileChooser()
-            // With a display: SaveKey's file dialog (AWT's, drawn by GTK on Linux), made but not shown.
+            // With a display (a desktop, which has fonts): a Swing dialog's parts in that look, and
+            // SaveKey's file dialog (AWT's, drawn by GTK on Linux), made but not shown.
             if (!java.awt.GraphicsEnvironment.isHeadless()) {
+                javax.swing.JFileChooser()
                 java.awt.FileDialog(null as java.awt.Frame?).apply { addNotify(); dispose() }
             }
             true
