@@ -112,8 +112,8 @@ asks the system who you are before using it:
 
 The Fill button (or Ctrl+Shift+V, ⌘⇧V on a Mac) types an entry's KeePass sequence, by default
 user name, Tab, password, Enter, into the window used before SaveKey. For logins that ask on two
-pages (Google's, for example), **Fill username** and **Fill password** type one at a time, each
-followed by Enter:
+pages (Google's, for example), **Fill username** and **Fill password** type one at a time; Settings ›
+Auto-type can press Enter after each (off by default):
 
 - **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.
 - **Linux, X11:** through the X server's XTEST extension.

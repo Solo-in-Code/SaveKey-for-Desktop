@@ -43,6 +43,9 @@ import androidx.compose.runtime.produceState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import io.github.soloincode.savekey.desktop.data.QuickUnlock
+import io.github.soloincode.savekey.desktop.resources.auto_type
+import io.github.soloincode.savekey.desktop.resources.enter_after_fill_one
+import io.github.soloincode.savekey.desktop.resources.enter_after_fill_one_footer
 import io.github.soloincode.savekey.desktop.resources.prompt_quick_unlock_automatically
 import io.github.soloincode.savekey.desktop.resources.Res
 import io.github.soloincode.savekey.desktop.resources.colour_orange
@@ -99,6 +102,7 @@ private const val SOURCE_URL = "https://github.com/Solo-in-Code/SaveKey-for-Desk
 @Composable
 fun SettingsScreen(state: AppState) {
     val s = state.settings
+    val autoTypeHere by produceState(false) { value = withContext(Dispatchers.IO) { state.autoTyper.isAvailable() } }
     val quickUnlockHere by produceState(false) {
         value = withContext(Dispatchers.IO) { state.quickUnlock.availability() } != QuickUnlock.Availability.Unsupported
     }
@@ -134,6 +138,14 @@ fun SettingsScreen(state: AppState) {
                     }
                 }
                 Footer(stringResource(Res.string.lock_in_background_footer))
+
+                // Only where this desktop can type.
+                if (autoTypeHere) {
+                    Section(stringResource(Res.string.auto_type)) {
+                        Toggle(stringResource(Res.string.enter_after_fill_one), s.enterAfterFillOne, s::changeEnterAfterFillOne)
+                    }
+                    Footer(stringResource(Res.string.enter_after_fill_one_footer))
+                }
 
                 Section(stringResource(Res.string.display)) {
                     Picker(stringResource(Res.string.appearance), "appearance",

@@ -163,6 +163,19 @@ D("fill_username", "Benutzername ausfüllen", "Rellenar usuario", "Remplir le no
   "Compila nome utente", "Preencher usuário", "Preencher utilizador")
 D("fill_password", "Passwort ausfüllen", "Rellenar contraseña", "Remplir le mot de passe",
   "Compila password", "Preencher senha", "Preencher palavra-passe")
+D("enter_after_fill_one", "Nach „Benutzername ausfüllen“ oder „Passwort ausfüllen“ Enter drücken",
+  "Pulsar Intro tras «Rellenar usuario» o «Rellenar contraseña»",
+  "Appuyer sur Entrée après « Remplir le nom d'utilisateur » ou « Remplir le mot de passe »",
+  "Premi Invio dopo «Compila nome utente» o «Compila password»",
+  "Pressionar Enter após “Preencher usuário” ou “Preencher senha”",
+  "Premir Enter depois de «Preencher utilizador» ou «Preencher palavra-passe»")
+D("enter_after_fill_one_footer",
+  "Für Anmeldungen auf zwei Seiten, wie bei Google: Enter schickt jede Seite von selbst ab.",
+  "Para inicios de sesión en dos páginas, como el de Google: Intro envía cada página por sí solo.",
+  "Pour les connexions sur deux pages, comme celle de Google : Entrée envoie chaque page d'elle-même.",
+  "Per gli accessi su due pagine, come quello di Google: Invio invia ogni pagina da solo.",
+  "Para logins em duas páginas, como o do Google: o Enter envia cada página sozinho.",
+  "Para inícios de sessão em duas páginas, como o da Google: o Enter envia cada página sozinho.")
 
 # Settings › Colours, and the top group's label.
 D("colours", "Farben", "Colores", "Couleurs", "Colori", "Cores", "Cores")

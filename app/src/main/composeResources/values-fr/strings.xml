@@ -346,6 +346,8 @@
     <string name="fill">Remplir</string>
     <string name="fill_username">Remplir le nom d'utilisateur</string>
     <string name="fill_password">Remplir le mot de passe</string>
+    <string name="enter_after_fill_one">Appuyer sur Entrée après « Remplir le nom d'utilisateur » ou « Remplir le mot de passe »</string>
+    <string name="enter_after_fill_one_footer">Pour les connexions sur deux pages, comme celle de Google : Entrée envoie chaque page d'elle-même.</string>
     <string name="auto_type_not_allowed">La saisie automatique a besoin de l'autorisation du bureau pour utiliser le clavier, et elle n'a pas été accordée. Réessayez pour qu'elle vous soit redemandée.</string>
     <string name="auto_type_not_allowed_mac">La saisie automatique a besoin de votre autorisation pour que SaveKey contrôle l'app que vous remplissez. Cliquez sur « Ouvrir Confidentialité et sécurité », autorisez SaveKey, puis quittez SaveKey et rouvrez-le.</string>
     <string name="auto_type_not_allowed_mac_app">SaveKey n'est pas autorisé à contrôler %1$s. Cliquez sur « Ouvrir Confidentialité et sécurité », autorisez SaveKey à contrôler %1$s, puis quittez SaveKey et rouvrez-le.</string>

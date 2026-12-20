@@ -584,14 +584,14 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                                     Spacer(Modifier.width(12.dp))
                                     Text(autoTypeShortcut, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
                                     // Logins that ask for the username and the password on two pages: one at a time,
-                                    // each followed by Enter, as Fill ends.
+                                    // then Enter if Settings says so (off by default).
                                     Spacer(Modifier.width(16.dp))
                                     if (entry.userName.isNotEmpty()) {
-                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.USERNAME_ONLY) },
+                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.usernameOnly(state.settings.enterAfterFillOne)) },
                                             modifier = Modifier.testTag("fill username")) { Text(stringResource(Res.string.fill_username)) }
                                     }
                                     if (entry.password.isNotEmpty()) {
-                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.PASSWORD_ONLY) },
+                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.passwordOnly(state.settings.enterAfterFillOne)) },
                                             modifier = Modifier.testTag("fill password")) { Text(stringResource(Res.string.fill_password)) }
                                     }
                                 }

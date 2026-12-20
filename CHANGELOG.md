@@ -7,7 +7,8 @@ GitHub shows its section from here.
 ## Unreleased
 
 - Fill username and Fill password, beside Fill: for logins that ask for the username and the
-  password on two pages (Google's, for example), each typed alone and followed by Enter.
+  password on two pages (Google's, for example), each typed alone. Settings › Auto-type can press
+  Enter after each (off by default).
 - The group and entry lists are a little lighter: group names in Light, entry titles in Medium.
 
 ## 1.0.0

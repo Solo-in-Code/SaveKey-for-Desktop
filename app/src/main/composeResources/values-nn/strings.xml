@@ -346,6 +346,8 @@
     <string name="fill">Fyll ut</string>
     <string name="fill_username">Fyll ut brukarnamn</string>
     <string name="fill_password">Fyll ut passord</string>
+    <string name="enter_after_fill_one">Trykk Enter etter «Fyll ut brukarnamn» eller «Fyll ut passord»</string>
+    <string name="enter_after_fill_one_footer">For innloggingar over to sider, som Google sine: Enter sender kvar side av seg sjølv.</string>
     <string name="auto_type_not_allowed">Autoskriving treng løyve frå skrivebordet til å bruke tastaturet, og det vart ikkje gitt. Prøv igjen for å bli spurd på nytt.</string>
     <string name="auto_type_not_allowed_mac">Autoskriving treng løyvet ditt til at SaveKey kan styre appen du fyller ut i. Klikk på «Opne Personvern og tryggleik», gi SaveKey tilgang der, og start SaveKey på nytt.</string>
     <string name="auto_type_not_allowed_mac_app">SaveKey har ikkje lov til å styre %1$s. Klikk på «Opne Personvern og tryggleik», la SaveKey styre %1$s, og start SaveKey på nytt.</string>

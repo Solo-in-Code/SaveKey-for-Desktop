@@ -127,18 +127,28 @@ class AutoTypeUiTest {
 
     @Test
     fun fillsTheUsernameOrThePasswordAloneForTwoPageLogins() = runComposeUiTest {
-        // Google asks for the username on one page and the password on the next: each alone, then Enter.
+        // Google asks for the username on one page and the password on the next: each alone, and
+        // Enter after it only when Settings says so (off by default).
         val typer = FakeTyper()
         val state = opened(typer)
         state.minimizeWindow = {}
+        assertEquals(false, state.settings.enterAfterFillOne)
         onNodeWithText("Mail").performClick()
         onNodeWithTag("fill username").performClick()
         waitUntil(timeoutMillis = 20_000) { typer.typed.size == 1 }
         onNodeWithTag("fill password").performClick()
         waitUntil(timeoutMillis = 20_000) { typer.typed.size == 2 }
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada")), typer.typed[0])
+        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret")), typer.typed[1])
+        state.settings.changeEnterAfterFillOne(true)
+        onNodeWithTag("fill username").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 3 }
+        onNodeWithTag("fill password").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 4 }
         val enter = AutoTypeSequence.Action.Key(AutoTypeSequence.SpecialKey.ENTER)
-        assertEquals(listOf(AutoTypeSequence.Action.Text("ada"), enter), typer.typed[0])
-        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret"), enter), typer.typed[1])
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada"), enter), typer.typed[2])
+        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret"), enter), typer.typed[3])
+        state.settings.changeEnterAfterFillOne(false)
         // Off for this entry: neither button.
         onNodeWithText("Bank").performClick()
         onNodeWithTag("fill username").assertDoesNotExist()

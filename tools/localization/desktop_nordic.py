@@ -69,6 +69,10 @@ N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebo
 N("fill", "Fyll ut", "Fyll ut")
 N("fill_username", "Fyll ut brukernavn", "Fyll ut brukarnamn")
 N("fill_password", "Fyll ut passord", "Fyll ut passord")
+N("enter_after_fill_one", "Trykk Enter etter «Fyll ut brukernavn» eller «Fyll ut passord»",
+  "Trykk Enter etter «Fyll ut brukarnamn» eller «Fyll ut passord»")
+N("enter_after_fill_one_footer", "For innlogginger over to sider, som Googles: Enter sender hver side av seg selv.",
+  "For innloggingar over to sider, som Google sine: Enter sender kvar side av seg sjølv.")
 
 # Settings › Colours, and the top group's label.
 N("colours", "Farger", "Fargar")
