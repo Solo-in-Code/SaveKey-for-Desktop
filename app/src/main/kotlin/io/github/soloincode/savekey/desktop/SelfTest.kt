@@ -28,6 +28,10 @@ object SelfTest {
 
         check("KeePass database: create, save, reopen") { databaseRoundTrip() }
         check("Skia graphics library loads") { org.jetbrains.skiko.Library.load(); true }
+        // As when the window opens: Swing's look for this desktop (GTK on GNOME).
+        check("Swing's look for this desktop") {
+            javax.swing.UIManager.setLookAndFeel(javax.swing.UIManager.getSystemLookAndFeelClassName()); true
+        }
         check("TLS offers $PQ_GROUP") { PQ_GROUP in tlsGroups() }
         // On a Mac, auto-type's typing helper runs from the app (no keys: it only answers).
         if (System.getProperty("os.name").lowercase().startsWith("mac")) {

@@ -186,7 +186,7 @@ jobs:
           name: savekey-linux-${{ matrix.arch }}
       - name: Install Flatpak and the Freedesktop runtime from Flathub
         run: |
-          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q flatpak >/dev/null
+          sudo apt-get update -q >/dev/null && sudo apt-get install -y -q flatpak xvfb >/dev/null
           flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
           flatpak install --user -y --noninteractive flathub org.freedesktop.Platform//26.08
       - name: Install the bundle and run SaveKey's self-test in its sandbox
@@ -196,3 +196,6 @@ jobs:
           flatpak info --user --show-permissions io.github.soloincode.SaveKey
           flatpak run io.github.soloincode.SaveKey --version
           flatpak run io.github.soloincode.SaveKey --self-test
+          # Again as on a GNOME desktop, with a display: Swing's look is GTK's, as when the window opens.
+          XDG_CURRENT_DESKTOP=GNOME GNOME_DESKTOP_SESSION_ID=this-is-deprecated xvfb-run -a \
+            flatpak run io.github.soloincode.SaveKey --self-test
