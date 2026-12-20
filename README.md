@@ -111,9 +111,17 @@ asks the system who you are before using it:
 ## Auto-type
 
 The Fill button (or Ctrl+Shift+V, ⌘⇧V on a Mac) types an entry's KeePass sequence, by default
-user name, Tab, password, Enter, into the window used before SaveKey. For logins that ask on two
-pages (Google's, for example), **Fill username** and **Fill password** type one at a time; Settings ›
-Auto-type can press Enter after each (off by default):
+user name, Tab, password, Enter, into the window used before SaveKey. Each entry's editor says how
+(Auto-type):
+
+- **Username and password on one page:** the sequence above (or the group's own).
+- **On two pages,** like Google's login: Fill types the user name and Enter, then becomes **Fill
+  password** for the next page. After Fill username and Fill password on the same entry, SaveKey
+  offers to remember this.
+- **Own sequence:** a KeePass sequence, which KeePass and KeePassXC follow too.
+
+**More** beside Fill types the user name or the password alone; Settings › Auto-type can press Enter
+after each (off by default). How each system types:
 
 - **Linux, Wayland:** through the desktop's Remote Desktop portal; GNOME and KDE ask once.
 - **Linux, X11:** through the X server's XTEST extension.

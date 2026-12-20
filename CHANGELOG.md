@@ -6,9 +6,12 @@ GitHub shows its section from here.
 
 ## Unreleased
 
-- Fill username and Fill password, beside Fill: for logins that ask for the username and the
-  password on two pages (Google's, for example), each typed alone. Settings › Auto-type can press
-  Enter after each (off by default).
+- Logins on two pages, like Google's: an entry can be set to "Username and password on two pages"
+  (its editor, Auto-type). Fill then types the username and Enter, and becomes Fill password for
+  the next page. After Fill username and Fill password on the same entry, SaveKey offers to set it.
+- An entry's own KeePass sequence can be set in its editor (Auto-type › Own sequence).
+- More, beside Fill: the username or the password alone. Settings › Auto-type can press Enter after
+  each (off by default).
 - The group and entry lists are a little lighter: group names in Light, entry titles in Medium.
 
 ## 1.0.0

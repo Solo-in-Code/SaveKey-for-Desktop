@@ -88,6 +88,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.jetbrains.compose.resources.stringResource
+import io.github.soloincode.savekey.desktop.data.AutoTypeChoice
+import io.github.soloincode.savekey.desktop.data.AutoTypeSequence
+import io.github.soloincode.savekey.desktop.resources.auto_type
+import io.github.soloincode.savekey.desktop.resources.fill
+import io.github.soloincode.savekey.desktop.resources.auto_type_one_page
+import io.github.soloincode.savekey.desktop.resources.auto_type_two_pages
+import io.github.soloincode.savekey.desktop.resources.auto_type_own
+import io.github.soloincode.savekey.desktop.resources.auto_type_sequence
+import io.github.soloincode.savekey.desktop.resources.auto_type_one_page_footer
+import io.github.soloincode.savekey.desktop.resources.auto_type_two_pages_footer
+import io.github.soloincode.savekey.desktop.resources.auto_type_own_footer
 
 /**
  * Edits a draft of an entry (a new one or a copy of an existing one): the standard fields, a
@@ -109,6 +120,9 @@ fun EntryEditor(
     onChange: (EntryDraft) -> Unit,
     onSave: () -> Unit,
     onCancel: () -> Unit,
+    /** How Fill types this entry (Desktop only); null hides the section (notes, or no auto-type here). */
+    autoType: AutoTypeChoice? = null,
+    onAutoTypeChange: (AutoTypeChoice) -> Unit = {},
 ) {
     var pickingExpiry by remember { mutableStateOf(false) }
     var showPassword by remember { mutableStateOf(showByDefault) }
@@ -187,6 +201,35 @@ fun EntryEditor(
                     pickingExpiry = false
                     onChange(draft.copy(expiry = it))
                 }
+            }
+
+            // How Fill types this entry: one page (as KeePass does), two pages (Google's login, for
+            // example), or the entry's own KeePass sequence.
+            if (autoType != null) {
+                Section(stringResource(Res.string.auto_type)) {
+                    Picker(stringResource(Res.string.fill), "auto-type mode",
+                        listOf(
+                            AutoTypeChoice.Mode.ONE_PAGE to stringResource(Res.string.auto_type_one_page),
+                            AutoTypeChoice.Mode.TWO_PAGES to stringResource(Res.string.auto_type_two_pages),
+                            AutoTypeChoice.Mode.OWN to stringResource(Res.string.auto_type_own),
+                        ),
+                        autoType.mode,
+                    ) { mode ->
+                        // An own sequence starts from KeePass's default, to change rather than to write.
+                        val sequence = if (mode == AutoTypeChoice.Mode.OWN && autoType.sequence.isBlank()) AutoTypeSequence.DEFAULT else autoType.sequence
+                        onAutoTypeChange(autoType.copy(mode = mode, sequence = sequence))
+                    }
+                }
+                if (autoType.mode == AutoTypeChoice.Mode.OWN) {
+                    OutlinedTextField(autoType.sequence, { onAutoTypeChange(autoType.copy(sequence = it)) },
+                        label = { Text(stringResource(Res.string.auto_type_sequence)) }, singleLine = true,
+                        modifier = Modifier.fillMaxWidth().padding(top = 8.dp).testTag("auto-type sequence"))
+                }
+                Footer(stringResource(when (autoType.mode) {
+                    AutoTypeChoice.Mode.ONE_PAGE -> Res.string.auto_type_one_page_footer
+                    AutoTypeChoice.Mode.TWO_PAGES -> Res.string.auto_type_two_pages_footer
+                    AutoTypeChoice.Mode.OWN -> Res.string.auto_type_own_footer
+                }))
             }
 
             if (showsOtp) {

@@ -132,6 +132,16 @@ import io.github.soloincode.savekey.desktop.resources.fill_password
 import io.github.soloincode.savekey.desktop.resources.fill_username
 import io.github.soloincode.savekey.desktop.resources.recycle_bin
 import java.util.UUID
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import io.github.soloincode.savekey.desktop.data.AutoTypeChoice
+import io.github.soloincode.savekey.desktop.resources.more
+import io.github.soloincode.savekey.desktop.resources.fill_password_next
+import io.github.soloincode.savekey.desktop.resources.start_again
+import io.github.soloincode.savekey.desktop.resources.two_pages_title
+import io.github.soloincode.savekey.desktop.resources.two_pages_text
+import io.github.soloincode.savekey.desktop.resources.two_pages_yes
+import io.github.soloincode.savekey.desktop.resources.not_now
 
 /** What the right pane is editing: an existing entry, or a new one in a group. */
 private sealed interface Editing {
@@ -150,6 +160,8 @@ private sealed interface Ask {
     data class NewGroup(val parent: UUID) : Ask
     data class EditGroup(val uuid: UUID) : Ask
     class Discard(val then: () -> Unit) : Ask
+    /** After Fill username, then Fill password on the same entry: fill it in two steps from now on? */
+    data class TwoPages(val uuid: UUID) : Ask
 }
 
 /** The open database: groups, the entries of the chosen group (or of a search), and an entry. */
@@ -162,6 +174,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
     var editing by remember(db) { mutableStateOf<Editing?>(null) }
     var original by remember(db) { mutableStateOf<EntryDraft?>(null) }
     var draft by remember(db) { mutableStateOf<EntryDraft?>(null) }
+    // How Fill types the entry being edited (Desktop only, beside the shared editor's draft).
+    var autoTypeOriginal by remember(db) { mutableStateOf<AutoTypeChoice?>(null) }
+    var autoTypeDraft by remember(db) { mutableStateOf<AutoTypeChoice?>(null) }
     var cardOriginal by remember(db) { mutableStateOf<CardForm?>(null) }
     var cardForm by remember(db) { mutableStateOf<CardForm?>(null) }
     var ask by remember(db) { mutableStateOf<Ask?>(null) }
@@ -195,7 +210,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         }
     }
     /** Types the entry's sequence, or [only] (its username or password alone) into the app used before SaveKey. */
-    fun autoType(e: KPEntry, only: String? = null) {
+    fun autoType(e: KPEntry, only: String? = null, onTyped: () -> Unit = {}) {
         val sequence = AutoTypeSequence.sequenceFor(e)?.let { only ?: it } ?: return
         // The values as they are now; typed after SaveKey's window is out of the way.
         val actions = AutoTypeSequence.actions(sequence, e)
@@ -220,6 +235,47 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 // SaveKey's window is out of the way: bring it back, or the message would go unseen.
                 state.bringToFront()
                 autoTypeMessage = autoTypeProblem(typed)
+            } else {
+                onTyped()
+            }
+        }
+    }
+
+    // A two-page entry whose username was typed: its next Fill types the password (for 5 minutes,
+    // until another entry is chosen, or Start again).
+    var passwordNext by remember(db) { mutableStateOf<UUID?>(null) }
+    LaunchedEffect(entryId) { if (passwordNext != entryId) passwordNext = null }
+    LaunchedEffect(passwordNext) { if (passwordNext != null) { delay(5 * 60_000L); passwordNext = null } }
+    // Fill username, then Fill password, on the same entry: SaveKey offers to remember two pages
+    // for it (once per entry while the database is open).
+    var usernameAlone by remember(db) { mutableStateOf<Pair<UUID, Long>?>(null) }
+    val notAskedAgain = remember(db) { mutableSetOf<UUID>() }
+
+    /** Fill: the whole sequence, or for a two-page entry the username first and the password at the next press. */
+    fun fill(e: KPEntry) {
+        if (AutoTypeChoice.of(e).mode != AutoTypeChoice.Mode.TWO_PAGES) return autoType(e)
+        if (passwordNext == e.uuid || e.userName.isEmpty()) {
+            autoType(e, AutoTypeSequence.passwordOnly(true)) { passwordNext = null }
+        } else {
+            autoType(e, AutoTypeSequence.usernameOnly(true)) { if (e.password.isNotEmpty()) passwordNext = e.uuid }
+        }
+    }
+
+    /** "More": the username or the password alone, then Enter if Settings says so. */
+    fun fillOne(e: KPEntry, username: Boolean) {
+        val enter = state.settings.enterAfterFillOne
+        if (username) {
+            autoType(e, AutoTypeSequence.usernameOnly(enter)) { usernameAlone = e.uuid to System.currentTimeMillis() }
+        } else {
+            autoType(e, AutoTypeSequence.passwordOnly(enter)) {
+                val u = usernameAlone
+                usernameAlone = null
+                val recent = u != null && u.first == e.uuid && System.currentTimeMillis() - u.second < 5 * 60_000L
+                if (recent && state.isWritable && e.uuid !in notAskedAgain &&
+                    AutoTypeChoice.of(e).mode == AutoTypeChoice.Mode.ONE_PAGE && ask == null && editing == null) {
+                    state.bringToFront()
+                    ask = Ask.TwoPages(e.uuid)
+                }
             }
         }
     }
@@ -254,7 +310,8 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         val o = original
         val f = cardForm
         val fo = cardOriginal
-        val unsaved = (d != null && o != null && !d.sameAs(o)) || (f != null && fo != null && !f.sameAs(fo))
+        val unsaved = (d != null && o != null && (!d.sameAs(o) || autoTypeDraft != autoTypeOriginal)) ||
+            (f != null && fo != null && !f.sameAs(fo))
         if (editing != null && unsaved) {
             ask = Ask.Discard { editing = null; draft = null; cardForm = null; then() }
         } else {
@@ -269,6 +326,10 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         editing = target
         original = start
         draft = start
+        val choice = (target as? Editing.Entry)?.let { db.entry(it.uuid) }?.let(AutoTypeChoice::of)
+            ?: AutoTypeChoice(AutoTypeChoice.Mode.ONE_PAGE)
+        autoTypeOriginal = choice
+        autoTypeDraft = choice
     }
 
     fun startCard(target: Editing.Card) {
@@ -296,10 +357,16 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
         state.commit()
     }
 
+    /** The editor's auto-type choice, written only if it changed (other apps' settings stay as they are). */
+    fun applyAutoType(e: KPEntry) {
+        val choice = autoTypeDraft ?: return
+        if (choice != AutoTypeChoice.of(e)) choice.applyTo(e)
+    }
+
     fun saveDraft() {
         val d = draft ?: return
         when (val target = editing) {
-            is Editing.Entry -> db.entry(target.uuid)?.let { d.saveEdit(it, db) }
+            is Editing.Entry -> db.entry(target.uuid)?.let { d.saveEdit(it, db); applyAutoType(it) }
             is Editing.New -> {
                 val group = db.group(target.group) ?: db.root
                 val into = if (target.note && !SpecialFolder.NOTES.contains(group, db, notesName)) {
@@ -307,7 +374,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 } else {
                     group
                 }
-                entryId = d.saveNew(into, db).uuid
+                entryId = d.saveNew(into, db).also(::applyAutoType).uuid
                 // A note made elsewhere: show it where it went, in the Notes folder.
                 if (into !== group) groupId = into.uuid
             }
@@ -353,7 +420,7 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 inNotes -> startEditing(Editing.New(group.uuid, note = true), newNoteDraft(db))
                 else -> startEditing(Editing.New(group.uuid), EntryDraft.new(db))
             }
-            Shortcut.AutoType -> if (e != null && autoTypeHere && AutoTypeSequence.sequenceFor(e) != null) autoType(e) else return false
+            Shortcut.AutoType -> if (e != null && autoTypeHere && AutoTypeSequence.sequenceFor(e) != null) fill(e) else return false
             Shortcut.EditEntry -> when {
                 !writable || e == null -> return false
                 PaymentCard.from(e) != null -> startCard(Editing.Card(e.uuid, null))
@@ -551,6 +618,9 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                         ),
                         draft = d,
                         onChange = { draft = it },
+                        // How Fill types it: for entries (not notes), where this desktop can type.
+                        autoType = autoTypeDraft.takeIf { !note && autoTypeHere },
+                        onAutoTypeChange = { autoTypeDraft = it },
                         onSave = ::saveDraft,
                         onCancel = { leaving {} },
                     )
@@ -577,22 +647,45 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                             // "Fill": types into the app used before SaveKey (auto-type, as KeePassXC does; also
                             // when read-only), with its shortcut beside it for those who prefer the keyboard.
                             if (canAutoType) {
+                                val secondStep = passwordNext == entry.uuid
                                 Row(Modifier.padding(start = 24.dp, top = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-                                    SKButton(onClick = { autoType(entry) }, modifier = Modifier.testTag("auto-type")) {
-                                        Text(stringResource(Res.string.fill))
+                                    SKButton(onClick = { fill(entry) }, modifier = Modifier.testTag("auto-type")) {
+                                        Text(stringResource(if (secondStep) Res.string.fill_password else Res.string.fill))
                                     }
                                     Spacer(Modifier.width(12.dp))
                                     Text(autoTypeShortcut, color = SK.colors.secondaryText, style = MaterialTheme.typography.bodySmall)
-                                    // Logins that ask for the username and the password on two pages: one at a time,
-                                    // then Enter if Settings says so (off by default).
-                                    Spacer(Modifier.width(16.dp))
-                                    if (entry.userName.isNotEmpty()) {
-                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.usernameOnly(state.settings.enterAfterFillOne)) },
-                                            modifier = Modifier.testTag("fill username")) { Text(stringResource(Res.string.fill_username)) }
+                                    // The username or the password alone, for the odd page that asks for one of them:
+                                    // in a small menu, so Fill stays the one main button.
+                                    if (!secondStep && (entry.userName.isNotEmpty() || entry.password.isNotEmpty())) {
+                                        Spacer(Modifier.width(8.dp))
+                                        var more by remember { mutableStateOf(false) }
+                                        Box {
+                                            TextButton(onClick = { more = true }, modifier = Modifier.testTag("fill more")) {
+                                                Text(stringResource(Res.string.more) + "  ▾")
+                                            }
+                                            DropdownMenu(expanded = more, onDismissRequest = { more = false }) {
+                                                if (entry.userName.isNotEmpty()) {
+                                                    DropdownMenuItem(text = { Text(stringResource(Res.string.fill_username)) },
+                                                        onClick = { more = false; fillOne(entry, username = true) },
+                                                        modifier = Modifier.testTag("fill username"))
+                                                }
+                                                if (entry.password.isNotEmpty()) {
+                                                    DropdownMenuItem(text = { Text(stringResource(Res.string.fill_password)) },
+                                                        onClick = { more = false; fillOne(entry, username = false) },
+                                                        modifier = Modifier.testTag("fill password"))
+                                                }
+                                            }
+                                        }
                                     }
-                                    if (entry.password.isNotEmpty()) {
-                                        TextButton(onClick = { autoType(entry, AutoTypeSequence.passwordOnly(state.settings.enterAfterFillOne)) },
-                                            modifier = Modifier.testTag("fill password")) { Text(stringResource(Res.string.fill_password)) }
+                                }
+                                // A two-page login, halfway: what to do next, and a way back.
+                                if (secondStep) {
+                                    Row(Modifier.padding(start = 28.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+                                        Text(stringResource(Res.string.fill_password_next), color = SK.colors.secondaryText,
+                                            style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f, fill = false))
+                                        TextButton(onClick = { passwordNext = null }, modifier = Modifier.testTag("fill start again")) {
+                                            Text(stringResource(Res.string.start_again))
+                                        }
                                     }
                                 }
                             }
@@ -724,6 +817,21 @@ fun DatabaseScreen(state: AppState, ref: DatabaseRef, db: Database) {
                 onDismiss = { ask = null },
             )
         }
+        is Ask.TwoPages -> ConfirmDialog(
+            stringResource(Res.string.two_pages_title), stringResource(Res.string.two_pages_text), stringResource(Res.string.two_pages_yes),
+            destructive = false,
+            onConfirm = {
+                ask = null
+                db.entry(a.uuid)?.let { e ->
+                    e.backupToHistory(db.meta.historyMaxItems, db.meta.historyMaxSize)
+                    AutoTypeChoice(AutoTypeChoice.Mode.TWO_PAGES).applyTo(e)
+                    e.times.touch(modified = true)
+                    state.commit()
+                }
+            },
+            onDismiss = { notAskedAgain += a.uuid; ask = null },
+            dismiss = stringResource(Res.string.not_now),
+        )
         is Ask.Discard -> ConfirmDialog(
             stringResource(Res.string.discard_changes_title), null, stringResource(Res.string.discard_changes), destructive = true,
             onConfirm = a.then, onDismiss = { ask = null }, dismiss = stringResource(Res.string.keep_editing),
