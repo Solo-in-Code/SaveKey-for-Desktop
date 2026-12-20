@@ -67,6 +67,54 @@ N("auto_type_stopped_mac",
 N("open_privacy_settings", "Åpne Personvern og sikkerhet", "Opne Personvern og tryggleik")
 N("auto_type_unavailable", "Autoskriving er ikke tilgjengelig på dette skrivebordet.", "Autoskriving er ikkje tilgjengeleg på dette skrivebordet.")
 N("fill", "Fyll ut", "Fyll ut")
+N("fill_username", "Fyll ut brukernavn", "Fyll ut brukarnamn")
+N("fill_password", "Fyll ut passord", "Fyll ut passord")
+N("more_fill",
+  "Mer utfylling",
+  "Meir utfylling")
+N("fill_password_next",
+  "Vent på passordsiden, og trykk så «Fyll ut passord».",
+  "Vent på passordsida, og trykk så «Fyll ut passord».")
+N("start_again",
+  "Start på nytt",
+  "Start på nytt")
+N("two_pages_title",
+  "Fylle ut denne oppføringen i to trinn?",
+  "Fylle ut denne oppføringa i to steg?")
+N("two_pages_text",
+  "Spør dette nettstedet om passordet på en side nummer to? Fra nå av skriver «Fyll ut» brukernavnet først og passordet ved neste trykk. Du kan endre dette i oppføringens Autoskriving-del.",
+  "Spør denne nettstaden om passordet på ei side nummer to? Frå no av skriv «Fyll ut» brukarnamnet først og passordet ved neste trykk. Du kan endre dette i Autoskriving-delen til oppføringa.")
+N("two_pages_yes",
+  "Fyll ut i to trinn",
+  "Fyll ut i to steg")
+N("not_now",
+  "Ikke nå",
+  "Ikkje no")
+N("auto_type_one_page",
+  "Brukernavn og passord på én side",
+  "Brukarnamn og passord på éi side")
+N("auto_type_two_pages",
+  "Brukernavn og passord på to sider",
+  "Brukarnamn og passord på to sider")
+N("auto_type_own",
+  "Egen sekvens",
+  "Eigen sekvens")
+N("auto_type_sequence",
+  "Sekvens",
+  "Sekvens")
+N("auto_type_one_page_footer",
+  "«Fyll ut» skriver brukernavnet, Tab, passordet og Enter (eller gruppens egen sekvens).",
+  "«Fyll ut» skriv brukarnamnet, Tab, passordet og Enter (eller den eigne sekvensen til gruppa).")
+N("auto_type_two_pages_footer",
+  "«Fyll ut» skriver brukernavnet og Enter. Deretter, på passordsiden, skriver «Fyll ut passord» passordet og Enter.",
+  "«Fyll ut» skriv brukarnamnet og Enter. Deretter, på passordsida, skriv «Fyll ut passord» passordet og Enter.")
+N("auto_type_own_footer",
+  "En KeePass-sekvens, for eksempel {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} venter tre sekunder; bruker siden lengre tid, havner resten i feil felt.",
+  "Ein KeePass-sekvens, til dømes {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} ventar tre sekund; brukar sida lengre tid, hamnar resten i feil felt.")
+N("enter_after_fill_one", "Trykk Enter etter «Fyll ut brukernavn» eller «Fyll ut passord»",
+  "Trykk Enter etter «Fyll ut brukarnamn» eller «Fyll ut passord»")
+N("enter_after_fill_one_footer", "For innlogginger over to sider, som Googles: Enter sender hver side av seg selv.",
+  "For innloggingar over to sider, som Google sine: Enter sender kvar side av seg sjølv.")
 
 # Settings › Colours, and the top group's label.
 N("colours", "Farger", "Fargar")

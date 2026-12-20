@@ -374,6 +374,24 @@
     <!-- Auto-type -->
     <string name="auto_type">Auto-type</string>
     <string name="fill">Fill</string>
+    <string name="fill_username">Fill username</string>
+    <string name="fill_password">Fill password</string>
+    <string name="more_fill">More fill</string>
+    <string name="fill_password_next">Wait for the password page, then press Fill password.</string>
+    <string name="start_again">Start again</string>
+    <string name="two_pages_title">Fill this entry in two steps?</string>
+    <string name="two_pages_text">Does this site ask for the password on a second page? From now on, Fill types the username first, then the password at the next press. You can change this in the entry’s Auto-type section.</string>
+    <string name="two_pages_yes">Fill in two steps</string>
+    <string name="not_now">Not now</string>
+    <string name="auto_type_one_page">Username and password on one page</string>
+    <string name="auto_type_two_pages">Username and password on two pages</string>
+    <string name="auto_type_own">Own sequence</string>
+    <string name="auto_type_sequence">Sequence</string>
+    <string name="auto_type_one_page_footer">Fill types the username, Tab, the password and Enter (or the group’s own sequence).</string>
+    <string name="auto_type_two_pages_footer">Fill types the username and Enter. Then, on the password page, Fill password types the password and Enter.</string>
+    <string name="auto_type_own_footer">A KeePass sequence, such as {USERNAME}{TAB}{PASSWORD}{ENTER}. {DELAY 3000} waits three seconds; if the page takes longer, what follows goes into the wrong field.</string>
+    <string name="enter_after_fill_one">Press Enter after Fill username or Fill password</string>
+    <string name="enter_after_fill_one_footer">For logins that ask on two pages, like Google’s: Enter sends each page by itself.</string>
     <string name="auto_type_not_allowed">Auto-type needs the desktop’s permission to use the keyboard, and it wasn’t given. Try again to be asked again.</string>
     <string name="auto_type_not_allowed_mac">Auto-type needs your permission for SaveKey to control the app you fill into. Click Open Privacy &amp; Security, allow SaveKey there, then quit SaveKey and open it again.</string>
     <string name="auto_type_not_allowed_mac_app">SaveKey isn’t allowed to control %1$s. Click Open Privacy &amp; Security, allow SaveKey to control %1$s, then quit SaveKey and open it again.</string>

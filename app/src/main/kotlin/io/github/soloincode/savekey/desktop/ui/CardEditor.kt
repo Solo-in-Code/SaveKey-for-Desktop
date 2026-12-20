@@ -19,7 +19,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -209,7 +208,7 @@ private fun NumberMenu(label: String, tag: String, options: List<Int>, text: (In
     var open by remember { mutableStateOf(false) }
     Box {
         TextButton(onClick = { open = true }, modifier = Modifier.testTag(tag)) { Text(label, fontFamily = FontFamily.Monospace) }
-        DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+        SKDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             for (o in options) {
                 DropdownMenuItem(text = { Text(text(o)) }, onClick = {
                     open = false
@@ -249,7 +248,7 @@ private fun PhotoSlot(data: ByteArray?, label: String, tag: String, onPicked: (B
             Spacer(Modifier.height(4.dp))
             Text(label, style = MaterialTheme.typography.bodySmall, color = c.secondaryText)
         }
-        DropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
+        SKDropdownMenu(expanded = menu, onDismissRequest = { menu = false }) {
             DropdownMenuItem(text = { Text(chooseTitle) }, onClick = {
                 menu = false
                 choose()

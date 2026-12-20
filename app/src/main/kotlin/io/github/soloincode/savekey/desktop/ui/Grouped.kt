@@ -69,6 +69,19 @@ fun Toggle(label: String, checked: Boolean, onChange: (Boolean) -> Unit) {
 }
 
 /** The current choice; clicking opens the list of choices (like an iOS menu picker). */
+/** A drop-down menu in the app's look: the colour of the rows (as the username field's) and their rounded corners. */
+@Composable
+fun SKDropdownMenu(expanded: Boolean, onDismissRequest: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    DropdownMenu(
+        expanded = expanded,
+        onDismissRequest = onDismissRequest,
+        shape = RoundedCornerShape(10.dp),
+        containerColor = SK.colors.row,
+        tonalElevation = 0.dp,
+        content = content,
+    )
+}
+
 @Composable
 fun <T> Picker(label: String, tag: String, options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
@@ -80,7 +93,7 @@ fun <T> Picker(label: String, tag: String, options: List<Pair<T, String>>, selec
         }
         // Anchored at the row's bottom right, so the choices open under the current one.
         Box(Modifier.align(Alignment.BottomEnd)) {
-            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+            SKDropdownMenu(expanded = open, onDismissRequest = { open = false }) {
                 for ((value, text) in options) {
                     DropdownMenuItem(
                         text = { Text(text) },

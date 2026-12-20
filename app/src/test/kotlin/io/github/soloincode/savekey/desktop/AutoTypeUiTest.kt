@@ -40,6 +40,12 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.util.Locale
 import java.util.concurrent.Executors
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.onAllNodesWithText
+import io.github.soloincode.savekey.desktop.data.AutoTypeChoice
 
 /** Auto-type from an entry, with a pretend desktop. */
 @OptIn(ExperimentalTestApi::class)
@@ -122,6 +128,116 @@ class AutoTypeUiTest {
         // Off for this entry: no button.
         onNodeWithText("Bank").performClick()
         onNodeWithTag("auto-type").assertDoesNotExist()
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun fillsTheUsernameOrThePasswordAloneForTwoPageLogins() = runComposeUiTest {
+        // Google asks for the username on one page and the password on the next: each alone, and
+        // Enter after it only when Settings says so (off by default).
+        val typer = FakeTyper()
+        val state = opened(typer)
+        state.minimizeWindow = {}
+        assertEquals(false, state.settings.enterAfterFillOne)
+        onNodeWithText("Mail").performClick()
+        fillOne("fill username")
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 1 }
+        fillOne("fill password")
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 2 }
+        // Username, then password, on the same entry: SaveKey offers to remember two pages; not now.
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithText("Fill this entry in two steps?").fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithText("Not now").performClick()
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada")), typer.typed[0])
+        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret")), typer.typed[1])
+        state.settings.changeEnterAfterFillOne(true)
+        fillOne("fill username")
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 3 }
+        fillOne("fill password")
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 4 }
+        // Asked once per entry: not again after Not now.
+        onNodeWithText("Fill this entry in two steps?").assertDoesNotExist()
+        val enter = AutoTypeSequence.Action.Key(AutoTypeSequence.SpecialKey.ENTER)
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada"), enter), typer.typed[2])
+        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret"), enter), typer.typed[3])
+        state.settings.changeEnterAfterFillOne(false)
+        // Off for this entry: no menu.
+        onNodeWithText("Bank").performClick()
+        onNodeWithTag("fill more").assertDoesNotExist()
+        onNodeWithText("Lock").performClick()
+    }
+
+    private fun ComposeUiTest.fillOne(item: String) {
+        onNodeWithTag("fill more").performClick()
+        onNodeWithTag(item).performClick()
+    }
+
+    @Test
+    fun aTwoPageEntryFillsTheUsernameThenThePassword() = runComposeUiTest {
+        val typer = FakeTyper()
+        val state = opened(typer)
+        state.minimizeWindow = {}
+        val enter = AutoTypeSequence.Action.Key(AutoTypeSequence.SpecialKey.ENTER)
+        onNodeWithText("Mail").performClick()
+        // Fill username, then Fill password: SaveKey offers to fill this entry in two steps.
+        fillOne("fill username")
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 1 }
+        fillOne("fill password")
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithText("Fill in two steps").fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithText("Fill in two steps").performClick()
+        val mail = state.database!!.allEntries.single { it.title == "Mail" }
+        waitUntil(timeoutMillis = 20_000) { AutoTypeChoice.of(mail).mode == AutoTypeChoice.Mode.TWO_PAGES }
+        assertTrue("the previous version is kept", mail.history.isNotEmpty())
+
+        // Fill: the username and Enter; the button becomes Fill password, with what to do next.
+        typer.typed.clear()
+        onNodeWithTag("auto-type").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 1 }
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada"), enter), typer.typed[0])
+        onNodeWithText("Wait for the password page, then press Fill password.").assertExists()
+        onNodeWithTag("auto-type").assertTextEquals("Fill password")
+        // The next Fill (Ctrl+Shift+V too): the password and Enter; then it starts over.
+        assertTrue(state.shortcuts!!(press(Key.V, shift = true)))
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 2 }
+        assertEquals(listOf(AutoTypeSequence.Action.Text("s3cret"), enter), typer.typed[1])
+        waitUntil(timeoutMillis = 20_000) { onAllNodesWithText("Fill", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
+        onNodeWithTag("auto-type").assertTextEquals("Fill")
+
+        // Start again: back to the username.
+        onNodeWithTag("auto-type").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 3 }
+        onNodeWithTag("fill start again").performClick()
+        onNodeWithTag("auto-type").assertTextEquals("Fill")
+        onNodeWithText("Lock").performClick()
+    }
+
+    @Test
+    fun theEditorSetsHowFillTypesTheEntry() = runComposeUiTest {
+        val typer = FakeTyper()
+        val state = opened(typer)
+        state.minimizeWindow = {}
+        onNodeWithText("Mail").performClick()
+        onNodeWithTag("edit entry").performClick()
+        // Own sequence: it starts from KeePass's default, to change.
+        onNodeWithTag("auto-type mode").performScrollTo().performClick()
+        onNodeWithText("Own sequence").performClick()
+        onNodeWithTag("auto-type sequence").assertTextContains("{USERNAME}{TAB}{PASSWORD}{ENTER}")
+        onNodeWithTag("auto-type sequence").performTextReplacement("{USERNAME}{ENTER}{DELAY 10}{PASSWORD}{ENTER}")
+        onNodeWithText("Save").performClick()
+        val mail = state.database!!.allEntries.single { it.title == "Mail" }
+        waitUntil(timeoutMillis = 20_000) { AutoTypeChoice.ownSequence(mail) == "{USERNAME}{ENTER}{DELAY 10}{PASSWORD}{ENTER}" }
+        onNodeWithTag("auto-type").performClick()
+        waitUntil(timeoutMillis = 20_000) { typer.typed.size == 1 }
+        val enter = AutoTypeSequence.Action.Key(AutoTypeSequence.SpecialKey.ENTER)
+        assertEquals(listOf(AutoTypeSequence.Action.Text("ada"), enter, AutoTypeSequence.Action.Delay(10),
+            AutoTypeSequence.Action.Text("s3cret"), enter), typer.typed[0])
+
+        // Back to one page: the entry's own sequence goes; KeePass's default again.
+        onNodeWithTag("edit entry").performClick()
+        onNodeWithTag("auto-type mode").performScrollTo().performClick()
+        onNodeWithText("Username and password on one page").performClick()
+        onNodeWithText("Save").performClick()
+        waitUntil(timeoutMillis = 20_000) { AutoTypeChoice.ownSequence(mail) == null }
+        assertEquals(AutoTypeChoice.Mode.ONE_PAGE, AutoTypeChoice.of(mail).mode)
         onNodeWithText("Lock").performClick()
     }
 

@@ -56,6 +56,9 @@ class AppSettings(private val dir: File = AppDirs.config) {
         private set
     var showPasswordsByDefault by mutableStateOf(false)
         private set
+    /** Enter after Fill username or Fill password (off: the person presses it). */
+    var enterAfterFillOne by mutableStateOf(false)
+        private set
     var appearance by mutableStateOf(Appearance.SYSTEM)
         private set
     var showRecycleBin by mutableStateOf(true)
@@ -87,6 +90,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
     fun changeLockTimeout(v: Int) { lockTimeout = v; persist() }
     fun changeRememberKeyFiles(v: Boolean) { rememberKeyFiles = v; persist() }
     fun changeShowPasswordsByDefault(v: Boolean) { showPasswordsByDefault = v; persist() }
+    fun changeEnterAfterFillOne(v: Boolean) { enterAfterFillOne = v; persist() }
     fun changeAppearance(v: Appearance) { appearance = v; persist() }
     fun changeShowRecycleBin(v: Boolean) { showRecycleBin = v; persist() }
     fun changeEntrySort(v: EntrySort) { entrySort = v; persist() }
@@ -118,6 +122,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         lockTimeout = int("lockTimeout", lockTimeouts, 60)
         rememberKeyFiles = bool("rememberKeyFiles", true)
         showPasswordsByDefault = bool("showPasswords", false)
+        enterAfterFillOne = bool("enterAfterFillOne", false)
         appearance = Appearance.entries.firstOrNull { it.name == p.getProperty("appearance") } ?: Appearance.SYSTEM
         showRecycleBin = bool("showRecycleBin", true)
         entrySort = EntrySort.entries.firstOrNull { it.name == p.getProperty("entrySort") } ?: EntrySort.TITLE
@@ -134,6 +139,7 @@ class AppSettings(private val dir: File = AppDirs.config) {
         p.setProperty("lockTimeout", lockTimeout.toString())
         p.setProperty("rememberKeyFiles", rememberKeyFiles.toString())
         p.setProperty("showPasswords", showPasswordsByDefault.toString())
+        p.setProperty("enterAfterFillOne", enterAfterFillOne.toString())
         p.setProperty("appearance", appearance.name)
         p.setProperty("showRecycleBin", showRecycleBin.toString())
         p.setProperty("entrySort", entrySort.name)
