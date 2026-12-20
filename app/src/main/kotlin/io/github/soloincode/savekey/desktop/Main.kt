@@ -34,6 +34,8 @@ fun main(args: Array<String>) {
 
     // Attachments left from a run that didn't end normally.
     TemporaryFiles.clear()
+    // Before Compose starts: Swing's look, set where a failure can be caught (the Flatpak on GNOME).
+    SwingLook.setUp()
     application {
         val scope = rememberCoroutineScope()
         val state = remember { AppState(DatabaseStore(), SecureClipboard(scope), DatabaseSaver(scope), AppSettings(), scope) }
