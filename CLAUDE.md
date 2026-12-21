@@ -51,6 +51,8 @@ to the one that asked (for example an engine change for Desktop is an issue in S
   check that the merged tree equals the PR head, push with `--force-with-lease`, then wait for every
   workflow on main. A job that failed on a Maven Central 429 (or a runner/Docker hiccup) is re-run
   once.
+- **Status-only updates** (a released version in the family table or in the opening lines, and
+  nothing else) don't wait for "merge it": they are merged the same way once their checks pass.
 - **Keys and secrets:** never ask for or handle private keys or their passwords. The owner creates
   keys, sets secrets and pushes tags; only public fingerprints go into the repository.
 - **Releases** ([RELEASING.md](RELEASING.md)): a version tag makes a draft release on GitHub; the
