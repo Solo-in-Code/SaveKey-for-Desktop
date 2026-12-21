@@ -4,7 +4,7 @@
 What changes in each SaveKey for Desktop release. The newest is at the top; each release page on
 GitHub shows its section from here.
 
-## Unreleased
+## 1.0.1
 
 - Logins on two pages, like Google's: an entry can be set to "Username and password on two pages"
   (its editor, Auto-type). Fill then types the username and Enter, and becomes Fill password for
@@ -14,7 +14,8 @@ GitHub shows its section from here.
   each (off by default).
 - The group and entry lists are a little lighter: group names in Light, entry titles in Medium.
 - Drop-down menus in the app's look: the rows' colour and rounded corners.
-- The Flatpak opens on GNOME again (Java 27's GTK look failed in its sandbox before the window opened).
+- The Flatpak opens on GNOME: in 1.0.0 it stopped before its window appeared (Java 27's GTK look
+  failed inside the sandbox).
 
 ## 1.0.0
 

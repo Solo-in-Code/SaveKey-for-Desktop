@@ -20,6 +20,7 @@
   <url type="bugtracker">https://github.com/Solo-in-Code/SaveKey-for-Desktop/issues</url>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.1" date="2026-12-21"/>
     <release version="1.0.0" date="2026-12-18"/>
   </releases>
 </component>
