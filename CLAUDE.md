@@ -1,7 +1,7 @@
 # SaveKey for Desktop
 
 KeePass (KDBX) password manager for Linux, Windows and macOS: Kotlin and Compose for Desktop, with
-the KeePass engine (`core/`) shared with SaveKey for Android. Released: v1.0.0 on GitHub Releases
+the KeePass engine (`core/`) shared with SaveKey for Android. Released: v1.0.0 and v1.0.1 on GitHub Releases
 (Linux package and Flatpak, Windows, Mac with Apple silicon).
 
 ## The SaveKey family
@@ -14,7 +14,7 @@ attached to the session with push access).
 |---|---|---|---|
 | SaveKey for iPhone | [SaveKey-for-Iphone](https://github.com/Solo-in-Code/SaveKey-for-Iphone) | SwiftUI app. **The reference**: complete in every feature. | Released (v1.0.0, v1.1.0) |
 | SaveKey for Android | [SaveKey-for-Android](https://github.com/Solo-in-Code/SaveKey-for-Android) | Kotlin, Jetpack Compose. Owns the shared engine (`core/`). | Released (v1.0.0, v1.1.0) |
-| SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | This repository. | Released (v1.0.0) |
+| SaveKey for Desktop | [SaveKey-for-Desktop](https://github.com/Solo-in-Code/SaveKey-for-Desktop) | This repository. | Released (v1.0.0, v1.0.1) |
 | InLines | [InLines](https://github.com/Solo-in-Code/InLines) | Post-quantum, peer-to-peer sync of `.kdbx` files between your own devices (Rust core; Apple, Android, Linux, Windows apps). The SaveKey apps open the files it keeps in step. | Released (v1.0.0) |
 
 **Parity rule.** SaveKey for iPhone is the reference. Android and Desktop follow it: same features,
@@ -51,6 +51,8 @@ to the one that asked (for example an engine change for Desktop is an issue in S
   check that the merged tree equals the PR head, push with `--force-with-lease`, then wait for every
   workflow on main. A job that failed on a Maven Central 429 (or a runner/Docker hiccup) is re-run
   once.
+- **Status-only updates** (a released version in the family table or in the opening lines, and
+  nothing else) don't wait for "merge it": they are merged the same way once their checks pass.
 - **Keys and secrets:** never ask for or handle private keys or their passwords. The owner creates
   keys, sets secrets and pushes tags; only public fingerprints go into the repository.
 - **Releases** ([RELEASING.md](RELEASING.md)): a version tag makes a draft release on GitHub; the
