@@ -371,8 +371,9 @@
     <string name="import_and_export">Import und Export</string>
     <string name="import_from_other">Aus einem anderen Passwortmanager importieren …</string>
     <string name="export_ellipsis">Exportieren …</string>
-    <string name="import_footer">Liest einen Export aus Bitwarden (JSON oder CSV), Apple Passwörter, Chrome, Edge, Brave, Firefox, 1Password, LastPass oder Proton Pass in eine neue Gruppe ein. Seine Ordner werden zu Gruppen darin.</string>
+    <string name="import_footer">Liest einen Export aus Bitwarden (JSON oder CSV), Apple Passwörter oder Safari (CSV oder ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass oder Proton Pass in eine neue Gruppe ein. Seine Ordner werden zu Gruppen darin.</string>
     <string name="import_found">%1$d Einträge aus %2$s. Sie kommen in eine neue Gruppe, „%3$s“.</string>
+    <string name="import_passkeys">Nicht importierte Passkeys: %1$d. SaveKey kann sie nicht verwenden, lösche sie also nicht aus %2$s.</string>
     <string name="import_delete_file">Die Exportdatei ist nicht verschlüsselt: Lösche sie, wenn du fertig bist.</string>
     <string name="import_action">Importieren</string>
     <string name="imported_from">Importiert aus %1$s</string>

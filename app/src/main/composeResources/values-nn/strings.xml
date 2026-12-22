@@ -371,8 +371,9 @@
     <string name="import_and_export">Import og eksport</string>
     <string name="import_from_other">Importer frå ein annan passordhandsamar …</string>
     <string name="export_ellipsis">Eksporter …</string>
-    <string name="import_footer">Les ein eksport frå Bitwarden (JSON eller CSV), Apple Passord, Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i ei ny gruppe. Mappene blir grupper inni henne.</string>
+    <string name="import_footer">Les ein eksport frå Bitwarden (JSON eller CSV), Apple Passord eller Safari (CSV eller ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i ei ny gruppe. Mappene blir grupper inni henne.</string>
     <string name="import_found">%1$d oppføringar frå %2$s. Dei blir lagde i ei ny gruppe, «%3$s».</string>
+    <string name="import_passkeys">Passnøklar som ikkje vart importerte: %1$d. SaveKey kan ikkje bruke dei, så ikkje slett dei frå %2$s.</string>
     <string name="import_delete_file">Eksportfila er ikkje kryptert: slett ho når du er ferdig.</string>
     <string name="import_action">Importer</string>
     <string name="imported_from">Importert frå %1$s</string>

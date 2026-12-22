@@ -4,6 +4,7 @@ package io.github.soloincode.savekey.desktop.ui
 import io.github.soloincode.savekey.desktop.data.PasswordImport
 import io.github.soloincode.savekey.desktop.resources.import_action
 import io.github.soloincode.savekey.desktop.resources.import_into_new
+import io.github.soloincode.savekey.desktop.resources.import_passkeys
 import io.github.soloincode.savekey.desktop.resources.import_delete_file
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -163,6 +164,10 @@ fun NewDatabaseScreen(
                     Section(stringResource(Res.string.import_action)) {
                         Text(stringResource(Res.string.import_into_new, imported.items.size, imported.source.displayName),
                             modifier = Modifier.padding(12.dp).testTag("import summary"))
+                        if (imported.passkeyCount > 0) {
+                            Text(stringResource(Res.string.import_passkeys, imported.passkeyCount, imported.source.displayName),
+                                modifier = Modifier.padding(start = 12.dp, end = 12.dp, bottom = 12.dp).testTag("import passkeys"))
+                        }
                     }
                     Footer(stringResource(Res.string.import_delete_file))
                 }

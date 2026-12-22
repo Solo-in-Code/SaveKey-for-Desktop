@@ -290,12 +290,19 @@ D("import_from_other",
   "Importar de outro gerenciador de senhas…", "Importar de outro gestor de palavras-passe…")
 D("export_ellipsis", "Exportieren …", "Exportar…", "Exporter…", "Esporta…", "Exportar…", "Exportar…")
 D("import_footer",
-  "Liest einen Export aus Bitwarden (JSON oder CSV), Apple Passwörter, Chrome, Edge, Brave, Firefox, 1Password, LastPass oder Proton Pass in eine neue Gruppe ein. Seine Ordner werden zu Gruppen darin.",
-  "Lee una exportación de Bitwarden (JSON o CSV), Contraseñas de Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass en un grupo nuevo. Sus carpetas pasan a ser grupos dentro de él.",
-  "Lit un export de Bitwarden (JSON ou CSV), Mots de passe d'Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass dans un nouveau groupe. Ses dossiers deviennent des groupes à l'intérieur.",
-  "Legge un'esportazione da Bitwarden (JSON o CSV), Password di Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass in un nuovo gruppo. Le sue cartelle diventano gruppi al suo interno.",
-  "Lê uma exportação do Bitwarden (JSON ou CSV), Senhas da Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass em um novo grupo. As pastas dela viram grupos dentro dele.",
-  "Lê uma exportação do Bitwarden (JSON ou CSV), Palavras-passe da Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass para um novo grupo. As pastas passam a ser grupos dentro dele.")
+  "Liest einen Export aus Bitwarden (JSON oder CSV), Apple Passwörter oder Safari (CSV oder ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass oder Proton Pass in eine neue Gruppe ein. Seine Ordner werden zu Gruppen darin.",
+  "Lee una exportación de Bitwarden (JSON o CSV), Contraseñas de Apple o Safari (CSV o ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass en un grupo nuevo. Sus carpetas pasan a ser grupos dentro de él.",
+  "Lit un export de Bitwarden (JSON ou CSV), Mots de passe d'Apple ou Safari (CSV ou ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass dans un nouveau groupe. Ses dossiers deviennent des groupes à l'intérieur.",
+  "Legge un'esportazione da Bitwarden (JSON o CSV), Password di Apple o Safari (CSV o ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass o Proton Pass in un nuovo gruppo. Le sue cartelle diventano gruppi al suo interno.",
+  "Lê uma exportação do Bitwarden (JSON ou CSV), Senhas da Apple ou Safari (CSV ou ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass em um novo grupo. As pastas dela viram grupos dentro dele.",
+  "Lê uma exportação do Bitwarden (JSON ou CSV), Palavras-passe da Apple ou Safari (CSV ou ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass para um novo grupo. As pastas passam a ser grupos dentro dele.")
+D("import_passkeys",
+  "Nicht importierte Passkeys: %1$d. SaveKey kann sie nicht verwenden, lösche sie also nicht aus %2$s.",
+  "Llaves de acceso no importadas: %1$d. SaveKey no puede usarlas, así que no las borres de %2$s.",
+  "Clés d'accès non importées : %1$d. SaveKey ne peut pas les utiliser, ne les supprimez donc pas de %2$s.",
+  "Passkey non importate: %1$d. SaveKey non può usarle, quindi non eliminarle da %2$s.",
+  "Chaves de acesso não importadas: %1$d. O SaveKey não pode usá-las, então não as apague do %2$s.",
+  "Chaves de acesso não importadas: %1$d. O SaveKey não as pode usar, por isso não as apague do %2$s.")
 D("import_found",
   "%1$d Einträge aus %2$s. Sie kommen in eine neue Gruppe, „%3$s“.",
   "%1$d entradas de %2$s. Irán a un grupo nuevo, «%3$s».",
