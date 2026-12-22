@@ -4,6 +4,12 @@
 What changes in each SaveKey for Desktop release. The newest is at the top; each release page on
 GitHub shows its section from here.
 
+## Unreleased
+
+- The engine is SaveKey for Android's latest. Website icons now follow the engine's rules, the same
+  as on iPhone and Android. One difference: an icon address with a space in it is skipped, as there,
+  instead of being tried.
+
 ## 1.0.1
 
 - Logins on two pages, like Google's: an entry can be set to "Username and password on two pages"

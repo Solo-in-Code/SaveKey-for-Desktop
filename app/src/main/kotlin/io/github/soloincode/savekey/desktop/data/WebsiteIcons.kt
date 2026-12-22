@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.toComposeImageBitmap
 import io.github.soloincode.savekey.core.UrlMatcher
+import io.github.soloincode.savekey.core.WebsiteIcon
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -73,7 +74,7 @@ class WebsiteIconFetcher(private val http: Http = Http.Default()) {
     private fun fetchIcon(host: String): Icon? {
         val root = runCatching { URI("https://$host/") }.getOrNull() ?: return null
         val candidates = mutableListOf<URI>()
-        fetchPage(root)?.let { (html, url) -> candidates += WebsiteIcon.iconCandidates(html, url) }
+        fetchPage(root)?.let { (html, url) -> candidates += WebsiteIcon.iconCandidates(html, url.toString()).mapNotNull { runCatching { URI(it) }.getOrNull() } }
         for (path in listOf("/apple-touch-icon.png", "/favicon.ico")) {
             val url = URI("https://$host$path")
             if (url !in candidates) candidates += url

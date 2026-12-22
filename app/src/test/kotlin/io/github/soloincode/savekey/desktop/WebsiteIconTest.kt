@@ -1,8 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop
 
-import io.github.soloincode.savekey.core.KPEntry
-import io.github.soloincode.savekey.desktop.data.WebsiteIcon
 import io.github.soloincode.savekey.desktop.data.WebsiteIconFetcher
 import io.github.soloincode.savekey.desktop.data.WebsiteIconFetcher.Http
 import io.github.soloincode.savekey.desktop.data.WebsiteIconStore
@@ -26,72 +24,12 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 import java.net.URI
 
-/** The iPhone engine's WebsiteIconTests, and the Desktop downloader and cache, without a network. */
+/**
+ * Desktop's downloader and cache, without a network. Which site an entry's icon comes from and which
+ * icons a page declares are the engine's (core WebsiteIcon), tested there as on iPhone.
+ */
 class WebsiteIconTest {
     @get:Rule val tmp = TemporaryFolder()
-
-    private fun entry(title: String = "", url: String = "") = KPEntry().also {
-        it.title = title
-        it.url = url
-    }
-
-    @Test
-    fun hostForEntries() {
-        assertEquals("netflix.com", WebsiteIcon.host(entry(url = "https://www.netflix.com/login?next=/browse&token=secret")))
-        assertEquals("accounts.google.com", WebsiteIcon.host(entry(url = "accounts.google.com")))
-        assertEquals("known service by title", "netflix.com", WebsiteIcon.host(entry(title = "Netflix")))
-        assertEquals("disneyplus.com", WebsiteIcon.host(entry(title = "Disney+")))
-        assertNull("unknown titles are never guessed", WebsiteIcon.host(entry(title = "My bank")))
-        assertNull("local addresses are never contacted", WebsiteIcon.host(entry(url = "http://192.168.1.1")))
-        assertNull(WebsiteIcon.host(entry(url = "https://nas.local:5001")))
-        assertNull(WebsiteIcon.host(entry(url = "ssh://server.example.com")))
-        assertNull(WebsiteIcon.host(entry(url = "androidapp://com.netflix.mediaclient")))
-        assertEquals("netflix.com", WebsiteIcon.host(entry(title = "Netflix", url = "https://netflix.com")))
-    }
-
-    @Test
-    fun publicHostRules() {
-        assertTrue(WebsiteIcon.isPublicHost("netflix.com"))
-        assertTrue(WebsiteIcon.isPublicHost("bbc.co.uk"))
-        assertTrue(WebsiteIcon.isPublicHost("xn--80ak6aa92e.com"))
-        assertFalse(WebsiteIcon.isPublicHost("localhost"))
-        assertFalse(WebsiteIcon.isPublicHost("10.0.0.1"))
-        assertFalse(WebsiteIcon.isPublicHost("router.lan"))
-        assertFalse(WebsiteIcon.isPublicHost("intranet"))
-        assertFalse(WebsiteIcon.isPublicHost("my server.com"))
-    }
-
-    @Test
-    fun findsBestIconInHtml() {
-        val html = """
-            <!doctype html><html><head>
-            <meta charset="utf-8"><title>Netflix</title>
-            <link rel="shortcut icon" href="https://assets.example.net/icons/favicon.ico">
-            <LINK REL="apple-touch-icon" HREF="/icons/touch-180.png">
-            <link rel='icon' type='image/png' sizes='32x32' href='//cdn.example.net/icon-32.png'>
-            <link rel="icon" type="image/svg+xml" href="/icon.svg">
-            <link rel="mask-icon" href="/safari-pinned.svg" color="#e50914">
-            <link rel="icon" sizes="192x192" href="/icon-192.png?v=2&amp;x=1">
-            <link rel="stylesheet" href="/style.css">
-            </head><body><link rel="icon" href="/not-in-head.png"></body></html>
-        """.trimIndent()
-        val urls = WebsiteIcon.iconCandidates(html, URI("https://www.example.com/en/"))
-        assertEquals(
-            listOf(
-                "https://www.example.com/icon-192.png?v=2&x=1",
-                "https://www.example.com/icons/touch-180.png",
-                "https://cdn.example.net/icon-32.png",
-                "https://assets.example.net/icons/favicon.ico",
-            ),
-            urls.map { it.toString() },
-        )
-    }
-
-    @Test
-    fun upgradesHttpAndSkipsDataUris() {
-        val html = """<head><link rel="icon" href="http://example.com/a.png"><link rel="icon" href="data:image/png;base64,AAAA"></head>"""
-        assertEquals(listOf("https://example.com/a.png"), WebsiteIcon.iconCandidates(html, URI("https://example.com/")).map { it.toString() })
-    }
 
     /** A square picture, opaque to its corners or a small dot in the middle. */
     private fun png(side: Int, opaque: Boolean): ByteArray {
