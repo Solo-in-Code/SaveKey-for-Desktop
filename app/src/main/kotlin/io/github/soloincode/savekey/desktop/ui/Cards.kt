@@ -80,7 +80,7 @@ import io.github.soloincode.savekey.desktop.resources.valid_thru_expired
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.border
-import io.github.soloincode.savekey.desktop.data.WebsiteIcon
+import io.github.soloincode.savekey.core.WebsiteIcon
 import io.github.soloincode.savekey.desktop.data.WebsiteIconStore
 import org.jetbrains.compose.resources.stringResource
 

@@ -454,4 +454,11 @@
     <!-- AutoFill on Xiaomi phones (MIUI, HyperOS) -->
     <string name="xiaomi_popups">Allow pop-up windows</string>
     <string name="xiaomi_popups_footer">On Xiaomi phones, SaveKey needs “Display pop-up windows while running in the background”, or its unlock screen can’t open when you tap SaveKey in another app.</string>
+
+    <!-- Website icons (iPhone wording; "this phone" instead of "this iPhone") -->
+    <string name="website_icons">Website icons</string>
+    <string name="show_website_icons">Show website icons</string>
+    <string name="delete_downloaded_icons">Delete downloaded icons</string>
+    <string name="downloaded_icons_deleted">Downloaded icons deleted</string>
+    <string name="website_icons_footer">Entries with a web address show that site’s logo — for example the Netflix logo on a Netflix entry — instead of the standard icon. To get a logo, SaveKey connects to that website, which can see your IP address but nothing from your database. Logos are kept only on this phone. Entries with their own custom icon keep it.</string>
 </resources>
