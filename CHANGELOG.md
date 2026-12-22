@@ -4,6 +4,13 @@
 What changes in each SaveKey for Desktop release. The newest is at the top; each release page on
 GitHub shows its section from here.
 
+## Unreleased
+
+- Removing a database from the list also deletes its backup copy (the version before its last save,
+  kept in SaveKey's own folder), as on iPhone, so no hidden copy stays behind that could still open
+  with an old master password. The database file itself stays. Copies left by databases removed or
+  moved with 1.0.1 or earlier are deleted when SaveKey starts.
+
 ## 1.0.1
 
 - Logins on two pages, like Google's: an entry can be set to "Username and password on two pages"

@@ -64,8 +64,8 @@ object DatabaseFile {
      */
     fun backup(file: File, data: ByteArray, dir: File = File(AppDirs.config, "backups")) {
         privateFolder(dir)
-        val name = sha256(file.absolutePath.toByteArray()).joinToString("") { "%02x".format(it) }.take(24) + ".kdbx"
-        val target = File(dir, name)
+        val target = backupOf(file, dir)
+        val name = target.name
         // Created readable only by the user before anything is written to it.
         val tmp = if (posix(dir)) {
             Files.createTempFile(dir.toPath(), ".$name.", ".savekey-tmp", PosixFilePermissions.asFileAttribute(OWNER_ONLY)).toFile()
@@ -80,6 +80,24 @@ object DatabaseFile {
             Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING)
         } finally {
             tmp.delete()
+        }
+    }
+
+    /** Where [file]'s backup copy is kept: named after the file's place, so each database has one. */
+    fun backupOf(file: File, dir: File = File(AppDirs.config, "backups")): File =
+        File(dir, sha256(file.absolutePath.toByteArray()).joinToString("") { "%02x".format(it) }.take(24) + ".kdbx")
+
+    /** A backup copy's name, or one left half-written by [backup]. */
+    private val BACKUP_NAME = Regex("[0-9a-f]{24}\\.kdbx|\\.[0-9a-f]{24}\\.kdbx\\..*\\.savekey-tmp")
+
+    /**
+     * Deletes the backup copies in [dir] that belong to none of [kept]: databases removed from the
+     * list, or moved, before SaveKey deleted their copies. Only SaveKey's own copies are touched.
+     */
+    fun deleteOtherBackups(kept: Collection<File>, dir: File = File(AppDirs.config, "backups")) {
+        val keep = kept.map { backupOf(it, dir).name }.toSet()
+        dir.listFiles()?.forEach { f ->
+            if (f.isFile && f.name !in keep && BACKUP_NAME.matches(f.name)) f.delete()
         }
     }
 
