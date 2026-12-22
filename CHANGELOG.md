@@ -4,6 +4,21 @@
 What changes in each SaveKey for Desktop release. The newest is at the top; each release page on
 GitHub shows its section from here.
 
+## Unreleased
+
+- Import keeps what it used to lose, as on iPhone:
+  - Bitwarden bank accounts, driver's licences, passports and any newer item types, with their details as fields.
+  - Bitwarden organisation exports, with their collections as groups.
+  - Proton Pass's newer CSV: cards, identities and notes, several web addresses, and a vault's whole name.
+  - LastPass cards that were kept as notes.
+  - Safari's export ZIP, cards included, and CSV files saved as UTF-16.
+  - A custom field no longer overwrites the card or the one-time password. A card's PIN exported as a field comes back as the card's PIN.
+  - A quote inside a value (`c"pw`) stays a character.
+  - Passkeys can't be imported: SaveKey says how many, so they aren't deleted by mistake.
+- Export keeps what it used to leave out:
+  - An entry with only a one-time password is a login, also in the CSV, and keeps its code.
+  - A card's user name, password, web addresses and one-time password are kept as fields.
+
 ## 1.0.1
 
 - Logins on two pages, like Google's: an entry can be set to "Username and password on two pages"
