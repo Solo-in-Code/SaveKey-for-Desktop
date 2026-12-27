@@ -530,3 +530,12 @@ N("xiaomi_popups", "Tillat popup-vinduer", "Tillat popup-vindauge")
 N("xiaomi_popups_footer",
   "På Xiaomi-telefoner trenger SaveKey tillatelse til å vise popup-vinduer i bakgrunnen, ellers kan ikke opplåsingsskjermen åpnes når du trykker på SaveKey i en annen app.",
   "På Xiaomi-telefonar treng SaveKey løyve til å vise popup-vindauge i bakgrunnen, elles kan ikkje opplåsingsskjermen opnast når du trykkjer på SaveKey i ein annan app.")
+
+# Website icons
+N("website_icons", "Nettstedsikoner", "Nettstadikon")
+N("show_website_icons", "Vis nettstedsikoner", "Vis nettstadikon")
+N("delete_downloaded_icons", "Slett nedlastede ikoner", "Slett nedlasta ikon")
+N("downloaded_icons_deleted", "Nedlastede ikoner er slettet", "Nedlasta ikon er sletta")
+N("website_icons_footer",
+  "Oppføringer med en nettadresse viser logoen til nettstedet – for eksempel Netflix-logoen på en Netflix-oppføring – i stedet for standardikonet. For å hente en logo kobler SaveKey seg til nettstedet, som kan se IP-adressen din, men ingenting fra databasen din. Logoene lagres bare på denne telefonen. Oppføringer med eget ikon beholder det.",
+  "Oppføringar med ei nettadresse viser logoen til nettstaden – til dømes Netflix-logoen på ei Netflix-oppføring – i staden for standardikonet. For å hente ein logo koplar SaveKey seg til nettstaden, som kan sjå IP-adressa di, men ingenting frå databasen din. Logoane blir berre lagra på denne telefonen. Oppføringar med eige ikon held på det.")

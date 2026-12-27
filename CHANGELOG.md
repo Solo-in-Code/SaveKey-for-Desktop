@@ -10,6 +10,9 @@ GitHub shows its section from here.
   kept in SaveKey's own folder), as on iPhone, so no hidden copy stays behind that could still open
   with an old master password. The database file itself stays. Copies left by databases removed or
   moved with 1.0.1 or earlier are deleted when SaveKey starts.
+- The engine is SaveKey for Android's latest. Website icons now follow the engine's rules, the same
+  as on iPhone and Android. One difference: an icon address with a space in it is skipped, as there,
+  instead of being tried.
 
 ## 1.0.1
 
