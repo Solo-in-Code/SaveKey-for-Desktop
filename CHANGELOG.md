@@ -13,6 +13,18 @@ GitHub shows its section from here.
 - The engine is SaveKey for Android's latest. Website icons now follow the engine's rules, the same
   as on iPhone and Android. One difference: an icon address with a space in it is skipped, as there,
   instead of being tried.
+- Import keeps what it used to lose, as on iPhone:
+  - Bitwarden bank accounts, driver's licences, passports and any newer item types, with their details as fields.
+  - Bitwarden organisation exports, with their collections as groups.
+  - Proton Pass's newer CSV: cards, identities and notes, several web addresses, and a vault's whole name.
+  - LastPass cards that were kept as notes.
+  - Safari's export ZIP, cards included, and CSV files saved as UTF-16.
+  - A custom field no longer overwrites the card or the one-time password. A card's PIN exported as a field comes back as the card's PIN.
+  - A quote inside a value (`c"pw`) stays a character.
+  - Passkeys can't be imported: SaveKey says how many, so they aren't deleted by mistake.
+- Export keeps what it used to leave out:
+  - An entry with only a one-time password is a login, also in the CSV, and keeps its code.
+  - A card's user name, password, web addresses and one-time password are kept as fields.
 
 ## 1.0.1
 

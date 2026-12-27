@@ -36,6 +36,7 @@ import io.github.soloincode.savekey.desktop.resources.import_action
 import io.github.soloincode.savekey.desktop.resources.import_and_export
 import io.github.soloincode.savekey.desktop.resources.import_delete_file
 import io.github.soloincode.savekey.desktop.resources.import_done
+import io.github.soloincode.savekey.desktop.resources.import_passkeys
 import io.github.soloincode.savekey.desktop.resources.import_empty
 import io.github.soloincode.savekey.desktop.resources.import_encrypted
 import io.github.soloincode.savekey.desktop.resources.import_footer
@@ -79,7 +80,7 @@ fun ImportExportSection(
             val file = chooseImport(importTitle) ?: return@Action
             scope.launch {
                 val read = withContext(Dispatchers.IO) {
-                    runCatching { PasswordImport.read(file.readText(Charsets.UTF_8)) }
+                    runCatching { PasswordImport.read(file.readBytes()) }
                 }
                 read.onSuccess {
                     groupName = getString(Res.string.imported_from, it.source.displayName) + " (" + LocalDate.now() + ")"
@@ -100,6 +101,10 @@ fun ImportExportSection(
             text = {
                 Column(Modifier.widthIn(max = 460.dp)) {
                     Text(stringResource(Res.string.import_found, result.items.size, result.source.displayName, groupName))
+                    if (result.passkeyCount > 0) {
+                        Text(stringResource(Res.string.import_passkeys, result.passkeyCount, result.source.displayName),
+                            modifier = Modifier.padding(top = 12.dp).testTag("import passkeys"))
+                    }
                     Text(stringResource(Res.string.import_delete_file), color = SK.colors.secondaryText,
                         style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(top = 12.dp))
                 }

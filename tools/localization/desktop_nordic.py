@@ -127,8 +127,11 @@ N("import_and_export", "Import og eksport", "Import og eksport")
 N("import_from_other", "Importer fra en annen passordbehandler …", "Importer frå ein annan passordhandsamar …")
 N("export_ellipsis", "Eksporter …", "Eksporter …")
 N("import_footer",
-  "Leser en eksport fra Bitwarden (JSON eller CSV), Apple Passord, Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i en ny gruppe. Mappene blir grupper inni den.",
-  "Les ein eksport frå Bitwarden (JSON eller CSV), Apple Passord, Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i ei ny gruppe. Mappene blir grupper inni henne.")
+  "Leser en eksport fra Bitwarden (JSON eller CSV), Apple Passord eller Safari (CSV eller ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i en ny gruppe. Mappene blir grupper inni den.",
+  "Les ein eksport frå Bitwarden (JSON eller CSV), Apple Passord eller Safari (CSV eller ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass eller Proton Pass inn i ei ny gruppe. Mappene blir grupper inni henne.")
+N("import_passkeys",
+  "Passnøkler som ikke ble importert: %1$d. SaveKey kan ikke bruke dem, så ikke slett dem fra %2$s.",
+  "Passnøklar som ikkje vart importerte: %1$d. SaveKey kan ikkje bruke dei, så ikkje slett dei frå %2$s.")
 N("import_found", "%1$d oppføringer fra %2$s. De legges i en ny gruppe, «%3$s».", "%1$d oppføringar frå %2$s. Dei blir lagde i ei ny gruppe, «%3$s».")
 N("import_delete_file", "Eksportfilen er ikke kryptert: slett den når du er ferdig.", "Eksportfila er ikkje kryptert: slett ho når du er ferdig.")
 N("import_action", "Importer", "Importer")

@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 package io.github.soloincode.savekey.desktop.data
 
+import io.github.soloincode.savekey.core.CardBrand
 import io.github.soloincode.savekey.core.Database
 import io.github.soloincode.savekey.core.KPEntry
 import io.github.soloincode.savekey.core.KPGroup
 import io.github.soloincode.savekey.core.OTPConfig
 import io.github.soloincode.savekey.core.PaymentCard
-import io.github.soloincode.savekey.core.SpecialFolder
 import io.github.soloincode.savekey.core.UrlMatcher
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -35,15 +35,21 @@ object PasswordExport {
 
     private fun iso(i: Instant) = i.truncatedTo(ChronoUnit.MILLIS).toString()
 
-    private fun isNote(e: KPEntry, db: Database) =
-        e.userName.isEmpty() && e.password.isEmpty() && e.url.isEmpty() && SpecialFolder.NOTES.contains(e, db, "Notes")
+    private fun otpLink(e: KPEntry): String? = OTPConfig.from(e)?.uri
+
+    /** Nothing a login has: no user name, password, one-time password or web address (as on iPhone). */
+    private fun isNote(e: KPEntry) =
+        e.userName.isEmpty() && e.password.isEmpty() && otpLink(e) == null && UrlMatcher.urls(e).isEmpty()
+
+    private fun field(name: String, value: String, hidden: Boolean) =
+        mapOf("name" to name, "value" to value, "type" to if (hidden) 1 else 0, "linkedId" to null)
 
     /** Fields that aren't shown elsewhere in the export: no one-time password, card or extra-URL fields. */
     private fun customFields(e: KPEntry, card: PaymentCard?): List<Map<String, Any?>> {
         val cardKeys = card?.fieldKeys.orEmpty()
         return e.customFields
             .filter { !OTPConfig.isOtpField(it.key) && it.key !in cardKeys && !it.key.startsWith("KP2A_URL") }
-            .map { mapOf("name" to it.key, "value" to it.value, "type" to if (it.isProtected) 1 else 0, "linkedId" to null) }
+            .map { field(it.key, it.value, it.isProtected) }
     }
 
     /**
@@ -75,16 +81,21 @@ object PasswordExport {
                     put("type", 3)
                     put("card", linkedMapOf(
                         "cardholderName" to card.holder.ifEmpty { null },
-                        "brand" to card.brandName.ifEmpty { null },
+                        "brand" to (if (card.resolvedBrand == CardBrand.AMEX) "Amex" else card.brandName).ifEmpty { null },
                         "number" to card.number.ifEmpty { null },
                         "expMonth" to card.expiry?.month?.toString(),
                         "expYear" to card.expiry?.year?.toString(),
                         "code" to card.cvv.ifEmpty { null },
                     ))
-                    // The PIN has no place on a Bitwarden card: kept as a hidden field.
-                    if (card.pin.isNotEmpty()) put("fields", customFields(e, card) + mapOf("name" to "PIN", "value" to card.pin, "type" to 1, "linkedId" to null))
+                    // What a Bitwarden card has no place for is kept as fields.
+                    val extra = listOf(
+                        Triple("PIN", card.pin, true), Triple("Username", e.userName, false),
+                        Triple("Password", e.password, true), Triple("One-time password", otpLink(e).orEmpty(), true),
+                    ).filter { it.second.isNotEmpty() }.map { field(it.first, it.second, it.third) } +
+                        UrlMatcher.urls(e).map { field("Website", it, false) }
+                    put("fields", customFields(e, card) + extra)
                 }
-                isNote(e, db) -> common.apply {
+                isNote(e) -> common.apply {
                     put("type", 2)
                     put("secureNote", mapOf("type" to 0))
                 }
@@ -93,7 +104,7 @@ object PasswordExport {
                         "uris" to UrlMatcher.urls(e).map { mapOf("match" to null, "uri" to it) },
                         "username" to e.userName.ifEmpty { null },
                         "password" to e.password.ifEmpty { null },
-                        "totp" to OTPConfig.from(e)?.uri,
+                        "totp" to otpLink(e),
                     ))
                 }
             }
@@ -110,12 +121,15 @@ object PasswordExport {
      * CSV in the layout Chrome exports (name, url, username, password, note), which Chrome, Edge,
      * Brave, Firefox, Apple Passwords, Bitwarden and most others import, plus Apple's OTPAuth column
      * (the one-time code as an otpauth:// link), which Apple Passwords and Bitwarden read and the
-     * others skip. Logins only: notes without a password or address, and cards, are left out.
+     * others skip. Logins only: cards, and entries without a password, address or one-time password,
+     * are left out.
      */
     fun csv(db: Database): Export {
-        val logins = entries(db).filter { PaymentCard.from(it) == null && (it.password.isNotEmpty() || it.url.isNotEmpty()) }
+        val logins = entries(db).filter {
+            PaymentCard.from(it) == null && (it.password.isNotEmpty() || it.url.isNotEmpty() || otpLink(it) != null)
+        }
         val rows = listOf(listOf("name", "url", "username", "password", "note", "OTPAuth")) +
-            logins.map { listOf(it.title, it.url, it.userName, it.password, it.notes, OTPConfig.from(it)?.uri.orEmpty()) }
+            logins.map { listOf(it.title, it.url, it.userName, it.password, it.notes, otpLink(it).orEmpty()) }
         return Export(Csv.write(rows), logins.size, entries(db).size - logins.size)
     }
 }

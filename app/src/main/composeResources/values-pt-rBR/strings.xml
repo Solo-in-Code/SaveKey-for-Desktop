@@ -371,8 +371,9 @@
     <string name="import_and_export">Importar e exportar</string>
     <string name="import_from_other">Importar de outro gerenciador de senhas…</string>
     <string name="export_ellipsis">Exportar…</string>
-    <string name="import_footer">Lê uma exportação do Bitwarden (JSON ou CSV), Senhas da Apple, Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass em um novo grupo. As pastas dela viram grupos dentro dele.</string>
+    <string name="import_footer">Lê uma exportação do Bitwarden (JSON ou CSV), Senhas da Apple ou Safari (CSV ou ZIP), Chrome, Edge, Brave, Firefox, 1Password, LastPass ou Proton Pass em um novo grupo. As pastas dela viram grupos dentro dele.</string>
     <string name="import_found">%1$d entradas do %2$s. Elas vão para um novo grupo, “%3$s”.</string>
+    <string name="import_passkeys">Chaves de acesso não importadas: %1$d. O SaveKey não pode usá-las, então não as apague do %2$s.</string>
     <string name="import_delete_file">O arquivo exportado não está criptografado: apague-o quando terminar.</string>
     <string name="import_action">Importar</string>
     <string name="imported_from">Importado do %1$s</string>

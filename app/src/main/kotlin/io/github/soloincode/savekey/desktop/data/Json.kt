@@ -188,6 +188,7 @@ object Csv {
         var row = mutableListOf<String>()
         val field = StringBuilder()
         var quoted = false
+        var started = false
         var i = 0
         while (i < s.length) {
             val c = s[i]
@@ -198,16 +199,17 @@ object Csv {
                     field.append(c)
                 }
             } else {
-                when (c) {
-                    '"' -> quoted = true
-                    sep -> { row += field.toString(); field.clear() }
-                    '\r' -> {}
-                    '\n' -> {
-                        row += field.toString(); field.clear()
+                when {
+                    // Only at the start of a value: a quote inside an unquoted password is just a character.
+                    c == '"' && !started -> { quoted = true; started = true }
+                    c == sep -> { row += field.toString(); field.clear(); started = false }
+                    c == '\r' -> {}
+                    c == '\n' -> {
+                        row += field.toString(); field.clear(); started = false
                         if (row.any { it.isNotEmpty() }) rows += row
                         row = mutableListOf()
                     }
-                    else -> field.append(c)
+                    else -> { field.append(c); started = true }
                 }
             }
             i++
@@ -218,6 +220,9 @@ object Csv {
     }
 
     fun write(rows: List<List<String>>): String = rows.joinToString("\r\n", postfix = "\r\n") { row ->
-        row.joinToString(",") { v -> if (v.any { it == ',' || it == '"' || it == '\n' || it == '\r' }) "\"" + v.replace("\"", "\"\"") + "\"" else v }
+        row.joinToString(",") { v ->
+            val quote = v.any { it == ',' || it == '"' || it == '\n' || it == '\r' } || v.startsWith(" ") || v.endsWith(" ")
+            if (quote) "\"" + v.replace("\"", "\"\"") + "\"" else v
+        }
     }
 }

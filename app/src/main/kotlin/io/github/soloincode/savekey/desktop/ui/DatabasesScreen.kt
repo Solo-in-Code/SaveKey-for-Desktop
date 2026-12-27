@@ -161,7 +161,7 @@ fun DatabasesScreen(
                 error = null
                 val file = chooseImport(importTitle) ?: return@TextButton
                 scope.launch {
-                    val read = withContext(Dispatchers.IO) { runCatching { PasswordImport.read(file.readText(Charsets.UTF_8)) } }
+                    val read = withContext(Dispatchers.IO) { runCatching { PasswordImport.read(file.readBytes()) } }
                     read.onSuccess { state.screen = Screen.NewDatabase(imported = it) }
                         .onFailure { error = getString(importProblem((it as? PasswordImport.ImportException)?.reason)) }
                 }
