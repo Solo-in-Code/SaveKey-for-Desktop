@@ -28,12 +28,24 @@ data class DatabaseRef(
 /**
  * The list of databases on the start screen, newest first, as on Android. Databases stay where they
  * are: only their paths are kept, in databases.properties in [AppDirs.config].
+ *
+ * Each database's backup copy (the version before its last save, [DatabaseFile.backup]) goes when
+ * the database leaves the list, as on iPhone: no hidden copy stays behind, one that could still open
+ * with an old master password.
  */
-class DatabaseStore(private val dir: File = AppDirs.config) {
+class DatabaseStore(
+    private val dir: File = AppDirs.config,
+    private val backups: File = File(dir, "backups"),
+) {
     private val file get() = File(dir, "databases.properties")
 
     /** Observed by the start screen. */
     val databases = mutableStateListOf<DatabaseRef>().apply { addAll(load()) }
+
+    init {
+        // Copies left by databases removed or moved before SaveKey deleted them (1.0.1 and earlier).
+        runCatching { DatabaseFile.deleteOtherBackups(databases.map { it.file }, backups) }
+    }
 
     fun find(path: String): DatabaseRef? = databases.firstOrNull { it.path == path }
 
@@ -53,9 +65,11 @@ class DatabaseStore(private val dir: File = AppDirs.config) {
         return ref
     }
 
+    /** Takes [ref] off the list and deletes its backup copy. The database file itself stays. */
     fun remove(ref: DatabaseRef) {
         databases.removeAll { it.path == ref.path }
         persist()
+        DatabaseFile.backupOf(ref.file, backups).delete()
     }
 
     /** Turns quick unlock off for [ref] (its key is gone or no longer works). */
