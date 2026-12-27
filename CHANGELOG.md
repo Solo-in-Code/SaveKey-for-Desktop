@@ -4,7 +4,7 @@
 What changes in each SaveKey for Desktop release. The newest is at the top; each release page on
 GitHub shows its section from here.
 
-## Unreleased
+## 1.0.2
 
 - Removing a database from the list also deletes its backup copy (the version before its last save,
   kept in SaveKey's own folder), as on iPhone, so no hidden copy stays behind that could still open
