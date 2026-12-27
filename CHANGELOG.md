@@ -6,6 +6,13 @@ GitHub shows its section from here.
 
 ## Unreleased
 
+- Removing a database from the list also deletes its backup copy (the version before its last save,
+  kept in SaveKey's own folder), as on iPhone, so no hidden copy stays behind that could still open
+  with an old master password. The database file itself stays. Copies left by databases removed or
+  moved with 1.0.1 or earlier are deleted when SaveKey starts.
+- The engine is SaveKey for Android's latest. Website icons now follow the engine's rules, the same
+  as on iPhone and Android. One difference: an icon address with a space in it is skipped, as there,
+  instead of being tried.
 - Import keeps what it used to lose, as on iPhone:
   - Bitwarden bank accounts, driver's licences, passports and any newer item types, with their details as fields.
   - Bitwarden organisation exports, with their collections as groups.
